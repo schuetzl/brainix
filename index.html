@@ -19233,6 +19233,15 @@ const LK_DECKS = {
     cards: () => C.filter(c => c.k).map(c => ({ id: c.c, o: (lkIsEU(c) ? 0 : 1e10) - (c.a || 0), label: c.k, ans: lkCapAns(c.k), r: c.r,
       front: () => [h('div', { class: 'sub' }, LK('Wie heißt die Hauptstadt von', 'What is the capital of')), flagImg(c.c, 'lk-flag sm'), h('div', { class: 'big' }, c.n)], back: () => lkLandBack(c) })) },
 };
+// Englisch-Vokabeln (aus VOCAB: Stufe 1 Grundwortschatz … 3 Matura)
+const lkVocBack = v => h('div', { class: 'lk-back' }, h('div', { class: 'lk-elrow' }, h('b', { class: 'lk-name' }, v.de), h('span', {}, '='), h('b', { class: 'lk-name' }, v.en.join(' / '))),
+  h('p', { class: 'note' }, LK(['', 'Grundwortschatz', 'Mittelstufe', 'Matura-Niveau'][v.l], ['', 'Basic', 'Intermediate', 'Advanced'][v.l])));
+Object.assign(LK_DECKS, {
+  vok_de: { g: 'vok', t: () => LK('Deutsch → Englisch', 'German → English'),
+    cards: () => VOCAB.map((v, i) => ({ id: v.de, o: v.l * 1000 + i, label: v.en[0], ans: v.en, front: () => [h('div', { class: 'sub' }, LK('Was heißt auf Englisch', 'What is the English for')), h('div', { class: 'big' }, v.de)], back: () => lkVocBack(v) })) },
+  vok_en: { g: 'vok', t: () => LK('Englisch → Deutsch', 'English → German'),
+    cards: () => VOCAB.map((v, i) => ({ id: v.de, o: v.l * 1000 + i, label: v.de, ans: [v.de], front: () => [h('div', { class: 'sub' }, LK('Was heißt auf Deutsch', 'What is the German for')), h('div', { class: 'big' }, v.en.join(' / '))], back: () => lkVocBack(v) })) },
+});
 function lkDinoBack(x, i) {
   return h('div', { class: 'lk-back' }, h('b', { class: 'lk-name' }, x[0]),
     h('p', { class: 'lk-tip' }, `💡 ${LK('Der Name bedeutet', 'The name means')} „${x[6]}“`),
@@ -19250,6 +19259,7 @@ const LK_GROUPS = [
   { id: 'hund', t: () => LK('Hunderassen', 'Dog breeds'), e: '🐕', decks: ['hund_bild'], chunk: 10,
     extra: () => [[LK('📝 Alle aufzählen (ohne Zeit)', '📝 Name them all (no timer)'), () => lkRecall('hund_bild')], [LK('📖 Lexikon', '📖 Encyclopedia'), () => lexicon('dog')]] },
   { id: 'welt', t: () => LK('Flaggen & Hauptstädte', 'Flags & capitals'), e: '🌍', decks: ['flagge', 'haupt'], chunk: 15, extra: () => [] },
+  { id: 'vok', t: () => LK('Englisch-Vokabeln', 'English vocabulary'), e: '🇬🇧', decks: ['vok_de', 'vok_en'], chunk: 20, extra: () => [] },
 ];
 const lkGrp = id => LK_GROUPS.find(g => g.id === id);
 const lkCards = id => LK_DECKS[id].cards().sort((a, b) => a.o - b.o);
@@ -19570,13 +19580,17 @@ function lkRecall(id) {
 // ---------- Einbau in die Spiele ----------
 {
   const addMode = (t, gid) => { const gm = GAMES.find(x => x.t === t); if (gm && !gm.modes.some(m => m.lk)) { const m = [() => lkGroup(gid), LK('📚 Lernen', '📚 Learn'), () => lkSub(gid)]; m.lk = 1; gm.modes.push(m); } };
-  addMode('Periodensystem', 'pse'); addMode('Dinosaurier', 'dino'); addMode('Hunderassen', 'hund'); addMode('Flaggen', 'welt'); addMode('Hauptstädte', 'welt');
-  GAMES.push({ t: 'Lernkarten', p: 'Karteikarten mit Wiederholung: Periodensystem, Dinos, Hunderassen, Flaggen und Hauptstädte – jeden Tag ein paar Minuten, bis alles sitzt.', art: emo('🗂️'),
+  addMode('Periodensystem', 'pse'); addMode('Dinosaurier', 'dino'); addMode('Hunderassen', 'hund'); addMode('Flaggen', 'welt'); addMode('Hauptstädte', 'welt'); addMode('Vokabeln Englisch', 'vok');
+  // Einmal am Tag: Hinweis, wenn Lernkarten fällig sind
+  setTimeout(() => { try { const t = todayStr(); if (store.get('lk-hinweis') === t) return; const n = lkDueAll(); if (!n) return; store.set('lk-hinweis', t);
+    toast('🗂️', LK(`${n} Lernkarten heute fällig`, `${n} flashcards due today`), LK('Unter „Lernkarten“ – ein paar Minuten reichen.', 'Open “Flashcards” – a few minutes is enough.')); } catch (e) {} }, 2500);
+  GAMES.push({ t: 'Lernkarten', p: 'Karteikarten mit Wiederholung: Periodensystem, Dinos, Hunderassen, Flaggen, Hauptstädte und Englisch-Vokabeln – jeden Tag ein paar Minuten, bis alles sitzt.', art: emo('🗂️'),
     modes: [[() => lkHub(), 'Öffnen', () => { const n = lkDueAll(); return n ? LK(`${n} fällig`, `${n} due`) : LK('Alles erledigt', 'All done'); }]] });
   if (typeof GAME_ICO === 'object') GAME_ICO['Lernkarten'] = 'cards';
   const cat = OR_CATS['Lernen & Schule'] || OR_CATS['Schule (HTL)'];
   if (cat && !cat.includes('Lernkarten')) { const i = cat.indexOf('Fehler-Kartei'); cat.splice(i >= 0 ? i + 1 : 0, 0, 'Lernkarten'); }
   if (typeof BRX_NEW === 'object') BRX_NEW.add('Lernkarten');
+  try { renderCards(); } catch (e) {}
 }
 /*/BRX:lernkarten*/
 /*BRX:sprache*/
@@ -21781,6 +21795,7 @@ i18nApply();
 // ==================================================================
 Object.assign(I18N_EN, {
   // Spielnamen
+  'Lernkarten': 'Flashcards', 'Karteikarten mit Wiederholung: Periodensystem, Dinos, Hunderassen, Flaggen, Hauptstädte und Englisch-Vokabeln – jeden Tag ein paar Minuten, bis alles sitzt.': 'Spaced-repetition flashcards: periodic table, dinosaurs, dog breeds, flags, capitals and English vocabulary – a few minutes a day until it sticks.',
   'Lernzentrum': 'Learning hub', 'Fehler-Kartei': 'Mistake cards', 'Quiz-Baukasten': 'Quiz builder', 'Klassen-Modus': 'Class mode', 'Einmaleins': 'Times tables',
   'Plus & Minus': 'Plus & minus', 'Uhr lesen': 'Telling time', 'Geld zählen': 'Counting money', 'Silben klatschen': 'Clap the syllables', 'Kärnten-Quiz': 'Carinthia quiz',
   'Sokoban': 'Sokoban', 'Wortsuche': 'Word search', 'Winkel schätzen': 'Guess the angle', 'Farben mischen': 'Mixing colours', 'Zahlenreihen': 'Number sequences', 'Spiegelbild': 'Mirror image',
