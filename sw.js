@@ -1,6 +1,6 @@
 // Brainix Service Worker – macht die Seite installierbar und offline spielbar.
 // Die Version wird von einbauen.py bei jedem Einbau neu gesetzt → Updates kommen automatisch.
-const VERSION = 'db0b791290';
+const VERSION = 'b628f66382';
 const CORE = 'brainix-core-' + VERSION;
 const LIBS = 'brainix-libs-v1';
 const IMGS = 'brainix-img-v1';

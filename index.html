@@ -19248,13 +19248,13 @@ Object.assign(LK_DECKS, {
 });
 // Weltall (aus PLANETS und SPACE_Q)
 const lkPlanetBack = x => h('div', { class: 'lk-back' }, h('b', { class: 'lk-name' }, `${x[1]}. ${x[0]}`),
-  h('p', {}, x[6] + '.'), h('p', { class: 'note' }, `Ø ${x[2].toLocaleString('de-AT')} km · ${x[3]} ${LK('Monde', 'moons')} · ${LK('Tag', 'Day')} ${x[4]} · ${LK('Jahr', 'Year')} ${x[5]}`),
+  h('p', {}, x[6] + '.'), h('p', { class: 'note' }, `Ø ${x[2].toLocaleString('de-AT')} km · ${LK('Tag', 'Day')} ${x[4]} · ${LK('Jahr', 'Year')} ${x[5]}`),
   h('p', { class: 'lk-tip' }, '💡 ' + LK('Merkspruch: Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel.', 'Mnemonic: My Very Educated Mother Just Served Us Noodles.')));
 Object.assign(LK_DECKS, {
   planet_nr: { g: 'space', t: () => LK('Platz → Planet', 'Position → planet'), near: 1,
     cards: () => PLANETS.map(x => ({ id: x[0], o: x[1], label: x[0], ans: [x[0]], front: () => [h('div', { class: 'sub' }, LK('Welcher Planet ist von der Sonne aus Nummer', 'Which planet is number (from the Sun)')), h('div', { class: 'elbig' }, x[1])], back: () => lkPlanetBack(x) })) },
   planet_fakt: { g: 'space', t: () => LK('Steckbrief → Planet', 'Profile → planet'),
-    cards: () => PLANETS.map(x => ({ id: x[0], o: x[1], label: x[0], ans: [x[0]], front: () => [h('div', { class: 'sub' }, LK('Welcher Planet ist gemeint?', 'Which planet is it?')), h('div', { class: 'lk-fact' }, x[6]), h('p', { class: 'note' }, `${x[3]} ${LK('Monde', 'moons')} · ${LK('Umlauf', 'Orbit')} ${x[5]}`)], back: () => lkPlanetBack(x) })) },
+    cards: () => PLANETS.map(x => ({ id: x[0], o: x[1], label: x[0], ans: [x[0]], front: () => [h('div', { class: 'sub' }, LK('Welcher Planet ist gemeint?', 'Which planet is it?')), h('div', { class: 'lk-fact' }, x[6]), h('p', { class: 'note' }, `Ø ${x[2].toLocaleString('de-AT')} km · ${LK('Umlauf', 'Orbit')} ${x[5]}`)], back: () => lkPlanetBack(x) })) },
   space_q: { g: 'space', t: () => LK('Sterne & Raumfahrt', 'Stars & spaceflight'), mc: 1,
     cards: () => SPACE_Q.map((q, i) => ({ id: 'q' + i, o: i, label: q[1], ans: [q[1]], wrong: q.slice(2), front: () => [h('div', { class: 'sub' }, LK('Sterne & Weltall', 'Stars & space')), h('p', { class: 'q' }, q[0])],
       back: () => h('div', { class: 'lk-back' }, h('p', { class: 'note' }, q[0]), h('b', { class: 'lk-name' }, q[1])) })) },
