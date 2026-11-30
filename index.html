@@ -2705,6 +2705,75 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 @keyframes fxFlip { from { opacity: 0; transform: perspective(700px) rotateX(-25deg); } }
 :root:not(.fx-off) .ff-card.ff-true, :root:not(.fx-off) .ff-card.ff-false { animation: fxOk .45s cubic-bezier(.2,1.5,.4,1); }
 /*/BRX:effekte*/
+/*BRX:lernkarten*/
+/* Lernkarten (Etappe 30) */
+.lk-wrap { display: grid; gap: 14px; max-width: 760px; margin: 0 auto; text-align: left; }
+.lk-how { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.lk-deck { display: grid; gap: 10px; padding: 14px 16px; }
+.lk-dhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lk-dhead h4, .lk-h { margin: 0; font-size: 1.05rem; }
+.lk-btns, .lk-set, .lk-extra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.lk-deck .lk-btns { justify-content: flex-start; }
+.lk-deck .lk-btns .btn.main { flex: 1 1 260px; }
+.lk-sel { width: auto; min-width: 0; padding-top: 6px; padding-bottom: 6px; }
+.lk-bar { display: flex; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.lk-bar i { display: block; height: 100%; transition: width .4s; }
+.lk-bar .a { background: var(--ok); }
+.lk-bar .b { background: var(--hi); }
+/* Stufen-Farben: 0 = neu … 6 = Profi */
+.lk-b0 { background: var(--card); }
+.lk-b1 { background: color-mix(in srgb, var(--hi) 30%, var(--card)); }
+.lk-b2 { background: color-mix(in srgb, var(--hi) 55%, var(--card)); }
+.lk-b3 { background: color-mix(in srgb, var(--ok) 30%, var(--card)); }
+.lk-b4, .lk-b5 { background: color-mix(in srgb, var(--ok) 55%, var(--card)); }
+.lk-b6 { background: color-mix(in srgb, var(--ok) 85%, var(--card)); color: #fff; }
+.lk-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.lk-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lk-legend i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); display: inline-block; }
+.lk-pt .pel { cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.lk-pt .pel:hover, .lk-pt .pel:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.pel.lk-pre { opacity: .45; }
+.pel.cur { outline: 2px solid var(--accent); outline-offset: -1px; background: var(--soft, var(--card)); }
+.pel.lk-help { background: color-mix(in srgb, var(--hi) 45%, var(--card)); }
+.lk-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.lk-chip { border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; font: 600 .85rem var(--f-body, inherit); color: inherit; cursor: pointer; min-width: 38px; text-align: center; }
+span.lk-chip { cursor: default; }
+.lk-chip.lk-hid { background: var(--card); color: var(--muted); font-family: var(--f-mono, monospace); letter-spacing: .06em; }
+.lk-chip.lk-miss { background: color-mix(in srgb, var(--bad) 30%, var(--card)); }
+.lk-info:empty { display: none; }
+/* Karte */
+.lk-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 16px; display: grid; gap: 10px; text-align: center; max-width: 560px; margin: 0 auto; box-shadow: 0 6px 22px rgba(0,0,0,.06); }
+.lk-card.sm { max-width: 460px; padding: 12px; }
+.lk-card .prompt { margin: 0; }
+.lk-new { justify-self: center; font: 700 .75rem var(--f-body, inherit); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); background: var(--soft, transparent); padding: 3px 10px; border-radius: 99px; }
+.lk-back { display: grid; gap: 4px; justify-items: center; }
+.lk-back p { margin: 0; }
+.lk-elrow { display: flex; align-items: center; gap: 12px; justify-content: center; }
+.lk-sym { display: inline-grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--accent); border-radius: 10px; font: 800 1.5rem var(--f-display, inherit); position: relative; }
+.lk-sym small { position: absolute; top: 2px; left: 5px; font: 600 .6rem var(--f-mono, monospace); color: var(--muted); }
+.lk-elrow b, .lk-name { font: 800 1.25rem var(--f-display, inherit); }
+.lk-tip { color: var(--accent-d, var(--accent)); font-weight: 600; }
+.lk-fact { font: 600 1.15rem/1.4 var(--f-display, inherit); max-width: 520px; margin: 6px auto; }
+.lk-pic img { max-height: 240px; object-fit: contain; }
+.lk-flag { width: min(260px, 70vw); height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.lk-flag.sm { width: 90px; } .lk-flag.xs { width: 40px; border-radius: 3px; }
+.lk-typer { display: grid; gap: 10px; max-width: 460px; margin: 0 auto; width: 100%; }
+.lk-in { font-size: 1.15rem; text-align: center; }
+.lk-hint { min-height: 1.4em; text-align: center; font: 600 1rem var(--f-mono, monospace); letter-spacing: .04em; color: var(--muted); }
+.lk-fb { text-align: center; }
+.lk-fb .lk-back { margin-top: 6px; }
+.lk-next { display: block; margin: 12px auto 0; }
+/* Übersicht */
+.lk-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.lk-hubc { display: grid; gap: 8px; text-align: left; cursor: pointer; font: inherit; color: inherit; padding: 14px; }
+.lk-hubc .emo { font-size: 1.8rem; }
+.lk-hubc:hover { border-color: var(--accent); }
+@media (max-width: 600px) {
+  .lk-deck .lk-btns .btn.main { flex-basis: 100%; }
+  .lk-pic img { max-height: 190px; }
+  .lk-card { padding: 12px; }
+}
+/*/BRX:lernkarten*/
 /*BRX:sprache*/
 /* Sprache DE/EN (Etappe 13) */
 .themebtn.lang-btn { font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; line-height: 1; color: var(--ink); }
@@ -19075,6 +19144,441 @@ MODES.factfake = factFresh;
   document.addEventListener('pointerout', e => { const t = e.target.closest && e.target.closest('.gt'); if (t && !t.contains(e.relatedTarget)) { t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); } }, { passive: true });
 }
 /*/BRX:effekte*/
+/*BRX:lernkarten*/
+// ------------------------------------------------------------------
+//  Lernkarten (Etappe 30): Karteikarten mit Wiederholung in Abständen,
+//  Pauken, "Der Reihe nach aufzählen" (Periodensystem), Aufzählen ohne Zeit (Dinos, Hunde)
+//  Speicher: bwl-lernkarten = { deckId: { kartenId: [Stufe 0-6, fällig (Tag), gesehen, falsch] } }, bwl-lk-neu, bwl-lk-ord
+// ------------------------------------------------------------------
+const LK = (de, en) => store.get('lang') === 'en' ? en : de;
+const LK_WAIT = [0, 1, 2, 4, 8, 16, 32]; // Tage bis zur nächsten Abfrage je Stufe
+const lkAll = () => { const v = store.get('lernkarten', {}); return v && typeof v === 'object' ? v : {}; };
+const lkSt = id => lkAll()[id] || {};
+function lkSave(id, st) { const a = lkAll(); a[id] = st; store.set('lernkarten', a); }
+const lkToday = () => dayNum(todayStr());
+const lkNewN = () => +store.get('lk-neu', 8) || 8;
+const lkNorm = s => String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u').replace(/[^a-z0-9]/g, '');
+function lkLev(a, b) {
+  const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+  let p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+  return p[n];
+}
+// 2 = genau richtig, 1 = Tippfehler, 0 = falsch
+function lkCheck(card, text, exactOnly) {
+  const t = lkNorm(text); if (!t) return 0;
+  if (card.ans.some(a => lkNorm(a) === t)) return 2;
+  if (card.exact || exactOnly) return 0;
+  return card.ans.some(a => { const n = lkNorm(a); const tol = n.length >= 9 ? 2 : n.length >= 5 ? 1 : 0; return tol && lkLev(n, t) <= tol; }) ? 1 : 0;
+}
+
+// ---------- Periodensystem: Zusatzwissen ----------
+const LK_LAT = { H: 'Hydrogenium', C: 'Carboneum', N: 'Nitrogenium', O: 'Oxygenium', Na: 'Natrium', K: 'Kalium', S: 'Sulfur', Fe: 'Ferrum', Cu: 'Cuprum', Ag: 'Argentum', Sn: 'Stannum', Sb: 'Stibium', Au: 'Aurum', Hg: 'Hydrargyrum', Pb: 'Plumbum', Bi: 'Bismutum', W: 'Wolfram' };
+const LK_PER = [1, 3, 11, 19, 37, 55, 87]; // erstes Element jeder Periode
+function lkElCat(z) {
+  const inn = a => a.includes(z);
+  if (inn([3, 11, 19, 37, 55, 87])) return LK('Alkalimetall', 'Alkali metal');
+  if (inn([4, 12, 20, 38, 56, 88])) return LK('Erdalkalimetall', 'Alkaline earth metal');
+  if (inn([2, 10, 18, 36, 54, 86, 118])) return LK('Edelgas', 'Noble gas');
+  if (inn([9, 17, 35, 53, 85, 117])) return LK('Halogen', 'Halogen');
+  if (z >= 57 && z <= 71) return LK('Lanthanoid', 'Lanthanide');
+  if (z >= 89 && z <= 103) return LK('Actinoid', 'Actinide');
+  if (inn([5, 14, 32, 33, 51, 52])) return LK('Halbmetall', 'Metalloid');
+  if (inn([1, 6, 7, 8, 15, 16, 34])) return LK('Nichtmetall', 'Nonmetal');
+  const x = elPos(z)[0]; return x >= 3 && x <= 12 ? LK('Übergangsmetall', 'Transition metal') : LK('Metall', 'Metal');
+}
+function lkElBack(e) {
+  const [x, y] = elPos(e.z), per = y === 9 ? 6 : y === 10 ? 7 : y;
+  const grp = y >= 9 ? LK('f-Block', 'f-block') : LK('Gruppe ', 'group ') + x;
+  const lat = LK_LAT[e.s] && lkNorm(e.n)[0] !== e.s[0].toLowerCase() ? LK_LAT[e.s] : null;
+  const prev = ELEMENTS[e.z - 2], next = ELEMENTS[e.z];
+  return h('div', { class: 'lk-back' },
+    h('div', { class: 'lk-elrow' }, h('span', { class: 'lk-sym' }, h('small', {}, e.z), e.s), h('b', {}, e.n)),
+    h('p', { class: 'note' }, `${LK('Periode', 'Period')} ${per} · ${grp} · ${lkElCat(e.z)}`),
+    lat ? h('p', { class: 'lk-tip' }, `💡 ${e.s} ${LK('kommt vom lateinischen', 'comes from the Latin')} „${lat}“`) : null,
+    h('p', { class: 'note' }, [prev ? `◀ ${prev.n} (${prev.s})` : '', next ? `${next.n} (${next.s}) ▶` : ''].filter(Boolean).join('   ')));
+}
+
+// ---------- Kartenstapel ----------
+const LK_DINO_ALT = { 'Tyrannosaurus rex': ['T. rex', 'T-Rex', 'Tyrannosaurus'] };
+const LK_DOG_ALT = { 'Labrador Retriever': ['Labrador'], 'Deutscher Schäferhund': ['Schäferhund'], 'Golden Retriever': ['Golden'] };
+const lkIsEU = c => c.r === 'Europa' || c.r === 'Europe';
+const lkCapAns = k => [...new Set([k, k.replace(/\s*\(.*?\)/g, ''), ...k.split(/\s*[\/,;]\s*/)].map(s => s.trim()).filter(Boolean))];
+const lkPic = (kind, i) => picFigure(picFor(kind, i), 'animalpic lk-pic');
+const LK_DECKS = {
+  pse_sym: { g: 'pse', t: () => LK('Symbol → Name', 'Symbol → name'), near: 1,
+    cards: () => ELEMENTS.map(e => ({ id: e.s, o: e.z, label: e.n, ans: [e.n, ...(EL_ALT[e.n] || [])], cell: e.s,
+      front: () => [h('div', { class: 'sub' }, LK('Welches Element hat das Symbol', 'Which element has the symbol')), h('div', { class: 'elbig' }, e.s)], back: () => lkElBack(e) })) },
+  pse_name: { g: 'pse', t: () => LK('Name → Symbol', 'Name → symbol'), near: 1, exact: 1,
+    cards: () => ELEMENTS.map(e => ({ id: e.s, o: e.z, label: e.s, ans: [e.s], exact: 1, cell: e.s,
+      front: () => [h('div', { class: 'sub' }, LK('Welches Symbol hat', 'What is the symbol of')), h('div', { class: 'big' }, e.n)], back: () => lkElBack(e) })) },
+  pse_nr: { g: 'pse', t: () => LK('Ordnungszahl → Element', 'Atomic number → element'), near: 1,
+    cards: () => ELEMENTS.map(e => ({ id: e.s, o: e.z, label: e.n, ans: [e.n, ...(EL_ALT[e.n] || [])], cell: e.s,
+      front: () => [h('div', { class: 'sub' }, LK('Welches Element hat die Ordnungszahl', 'Which element has the atomic number')), h('div', { class: 'elbig' }, e.z)], back: () => lkElBack(e) })) },
+  dino_bild: { g: 'dino', t: () => LK('Bild → Name', 'Picture → name'),
+    cards: () => DINOS.map((x, i) => ({ id: x[0], o: (x[7] ? 0 : 100) + i, label: x[0], ans: [x[0], ...(LK_DINO_ALT[x[0]] || [])],
+      front: () => [h('div', { class: 'sub' }, LK('Wie heißt dieses Urzeit-Tier?', 'What is this prehistoric animal called?')), lkPic('dino', i), h('p', { class: 'note' }, `${x[1]} · ${x[4]}`)], back: () => lkDinoBack(x, i) })) },
+  dino_fakt: { g: 'dino', t: () => LK('Steckbrief → Name', 'Profile → name'),
+    cards: () => DINOS.map((x, i) => ({ id: x[0], o: (x[7] ? 0 : 100) + i, label: x[0], ans: [x[0], ...(LK_DINO_ALT[x[0]] || [])],
+      front: () => [h('div', { class: 'sub' }, LK('Welches Urzeit-Tier ist gemeint?', 'Which prehistoric animal is it?')), h('div', { class: 'lk-fact' }, x[5]), h('p', { class: 'note' }, `${x[2]} · ${x[3]} · ${x[1]}`)], back: () => lkDinoBack(x, i) })) },
+  hund_bild: { g: 'hund', t: () => LK('Bild → Rasse', 'Picture → breed'),
+    cards: () => DOGS.map((x, i) => ({ id: x[0], o: (x[6] ? 0 : 100) + i, label: x[0], ans: [x[0], ...(LK_DOG_ALT[x[0]] || [])],
+      front: () => [h('div', { class: 'sub' }, LK('Welche Hunderasse ist das?', 'Which dog breed is this?')), lkPic('dog', i), h('p', { class: 'note' }, x[1])],
+      back: () => h('div', { class: 'lk-back' }, h('b', { class: 'lk-name' }, x[0]), h('p', { class: 'note' }, `${x[1]} · ${x[2]} · ${x[3]} · ${x[4]}`), h('p', {}, x[5] + '.')) })) },
+  flagge: { g: 'welt', t: () => LK('Flagge → Land', 'Flag → country'),
+    cards: () => C.map(c => ({ id: c.c, o: (lkIsEU(c) ? 0 : 1e10) - (c.a || 0), label: c.n, ans: [c.n, ...(c.alt || [])], r: c.r,
+      front: () => [h('div', { class: 'sub' }, LK('Zu welchem Land gehört die Flagge?', 'Which country does this flag belong to?')), flagImg(c.c, 'lk-flag')], back: () => lkLandBack(c) })) },
+  haupt: { g: 'welt', t: () => LK('Land → Hauptstadt', 'Country → capital'),
+    cards: () => C.filter(c => c.k).map(c => ({ id: c.c, o: (lkIsEU(c) ? 0 : 1e10) - (c.a || 0), label: c.k, ans: lkCapAns(c.k), r: c.r,
+      front: () => [h('div', { class: 'sub' }, LK('Wie heißt die Hauptstadt von', 'What is the capital of')), flagImg(c.c, 'lk-flag sm'), h('div', { class: 'big' }, c.n)], back: () => lkLandBack(c) })) },
+};
+function lkDinoBack(x, i) {
+  return h('div', { class: 'lk-back' }, h('b', { class: 'lk-name' }, x[0]),
+    h('p', { class: 'lk-tip' }, `💡 ${LK('Der Name bedeutet', 'The name means')} „${x[6]}“`),
+    h('p', { class: 'note' }, `${x[1]} · ${x[2]} · ${x[3]} · ${x[4]}`), h('p', {}, x[5] + '.'));
+}
+function lkLandBack(c) {
+  return h('div', { class: 'lk-back' }, h('div', { class: 'lk-elrow' }, flagImg(c.c, 'lk-flag xs'), h('b', { class: 'lk-name' }, c.n)),
+    h('p', {}, `${LK('Hauptstadt', 'Capital')}: `, h('b', {}, c.k || '–')), h('p', { class: 'note' }, c.r));
+}
+const LK_GROUPS = [
+  { id: 'pse', t: () => LK('Periodensystem', 'Periodic table'), e: '⚗️', decks: ['pse_sym', 'pse_name', 'pse_nr'], chunk: 10,
+    extra: () => [[LK('🔢 Der Reihe nach aufzählen', '🔢 Name them in order'), () => lkOrder(1)], [LK('⏱ Alle aufzählen (auf Zeit)', '⏱ Name them all (timed)'), () => elementsAll(newSeed(), 's')]] },
+  { id: 'dino', t: () => LK('Dinosaurier', 'Dinosaurs'), e: '🦖', decks: ['dino_bild', 'dino_fakt'], chunk: 12,
+    extra: () => [[LK('📝 Alle aufzählen (ohne Zeit)', '📝 Name them all (no timer)'), () => lkRecall('dino_bild')], [LK('📖 Lexikon', '📖 Encyclopedia'), () => lexicon('dino')]] },
+  { id: 'hund', t: () => LK('Hunderassen', 'Dog breeds'), e: '🐕', decks: ['hund_bild'], chunk: 10,
+    extra: () => [[LK('📝 Alle aufzählen (ohne Zeit)', '📝 Name them all (no timer)'), () => lkRecall('hund_bild')], [LK('📖 Lexikon', '📖 Encyclopedia'), () => lexicon('dog')]] },
+  { id: 'welt', t: () => LK('Flaggen & Hauptstädte', 'Flags & capitals'), e: '🌍', decks: ['flagge', 'haupt'], chunk: 15, extra: () => [] },
+];
+const lkGrp = id => LK_GROUPS.find(g => g.id === id);
+const lkCards = id => LK_DECKS[id].cards().sort((a, b) => a.o - b.o);
+function lkStats(id) {
+  const st = lkSt(id), t = lkToday(), cs = lkCards(id);
+  const s = { n: cs.length, neu: 0, lern: 0, sicher: 0, due: 0 };
+  for (const c of cs) { const x = st[c.id]; if (!x) s.neu++; else { if (x[0] >= 4) s.sicher++; else s.lern++; if (x[1] <= t) s.due++; } }
+  return s;
+}
+const lkGroupStats = g => g.decks.map(lkStats).reduce((a, s) => ({ n: a.n + s.n, neu: a.neu + s.neu, lern: a.lern + s.lern, sicher: a.sicher + s.sicher, due: a.due + s.due }), { n: 0, neu: 0, lern: 0, sicher: 0, due: 0 });
+const lkDueAll = () => LK_GROUPS.reduce((a, g) => a + lkGroupStats(g).due, 0);
+function lkSub(gid) {
+  const g = lkGrp(gid), s = lkGroupStats(g), f = lkStats(g.decks[0]);
+  return s.due ? LK(`${s.due} fällig`, `${s.due} due`) : f.neu === f.n ? LK(`${f.n} Karten · mit Wiederholung`, `${f.n} cards · spaced repetition`) : LK(`${f.sicher} von ${f.n} sicher`, `${f.sicher} of ${f.n} mastered`);
+}
+function lkBar(s) {
+  const p = v => (100 * v / Math.max(1, s.n)).toFixed(1) + '%';
+  return h('div', { class: 'lk-bar', title: `${s.sicher} / ${s.lern} / ${s.neu}` }, h('i', { class: 'a', style: `width:${p(s.sicher)}` }), h('i', { class: 'b', style: `width:${p(s.lern)}` }));
+}
+const lkStatText = s => LK(`${s.sicher} sicher · ${s.lern} am Lernen · ${s.neu} neu`, `${s.sicher} mastered · ${s.lern} learning · ${s.neu} new`);
+
+// ---------- Hilfen fürs Abfragen ----------
+function lkWait(run, ms) { // Weiter per Klick/Enter/Leertaste oder nach ms
+  return new Promise(res => {
+    const b = h('button', { class: 'btn main lk-next', type: 'button' }, LK('Weiter', 'Next'));
+    stage.append(b); b.focus({ preventScroll: true });
+    let tm = null; const done = () => { clearTimeout(tm); document.onkeydown = null; res(!run.dead); };
+    b.onclick = done;
+    setTimeout(() => { if (run.dead) return; document.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); done(); } }; }, 120);
+    if (ms) tm = setTimeout(done, ms);
+  });
+}
+function lkShow(run, c) {
+  stage.replaceChildren(h('div', { class: 'lk-card' }, h('div', { class: 'lk-new' }, LK('Neue Karte – merk sie dir', 'New card – remember it')), h('div', { class: 'prompt' }, c.front()), c.back()));
+  return lkWait(run, 0);
+}
+function lkMasked(label, n) { let k = 0; return [...label].map(ch => /[\s.\-()]/.test(ch) ? ch : (k++ < n ? ch : '_')).join(''); }
+function lkMC(run, D, c, all) {
+  return new Promise(resolve => {
+    let pool = all.filter(x => x.label !== c.label);
+    if (D.near) pool = pool.sort((a, b) => Math.abs(a.o - c.o) - Math.abs(b.o - c.o)).slice(0, 10);
+    else if (c.r) { const same = pool.filter(x => x.r === c.r); if (same.length >= 6) pool = same; }
+    const opts = shuffle(Math.random, [c, ...shuffle(Math.random, pool).slice(0, 3)]);
+    const box = h('div', { class: 'choices text' });
+    const btns = opts.map((o, i) => { const b = h('button', { class: 'choice', type: 'button' }, h('span', { class: 'k' }, String(i + 1)), o.label); b.onclick = () => pickIt(i); box.append(b); return b; });
+    stage.replaceChildren(h('div', { class: 'prompt flash' }, c.front()), box);
+    let fin = false;
+    document.onkeydown = e => { const n = parseInt(e.key, 10); if (n >= 1 && n <= btns.length) { e.preventDefault(); pickIt(n - 1); } };
+    async function pickIt(i) {
+      if (fin || run.dead) return; fin = true; document.onkeydown = null;
+      const ok = opts[i] === c;
+      btns.forEach((b, j) => { b.disabled = true; if (opts[j] === c) b.classList.add('ok'); });
+      if (!ok) { btns[i].classList.add('no'); box.classList.add('shake'); } else gainCorrect();
+      stage.append(h('div', { class: 'explain lk-fb ' + (ok ? 'ok' : 'no') }, h('b', {}, ok ? LK('Richtig! ', 'Correct! ') : LK('Leider falsch. ', 'Not quite. ')), c.back()));
+      if (!(await lkWait(run, ok ? 1500 : 0))) return resolve(null);
+      resolve(ok ? 'ok' : 'no');
+    }
+  });
+}
+function lkType(run, D, c) {
+  return new Promise(resolve => {
+    const inp = h('input', { class: 'field lk-in', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off', enterkeyhint: 'done', placeholder: LK('Antwort eintippen …', 'Type your answer …'), 'aria-label': LK('Antwort', 'Answer') });
+    const hint = h('div', { class: 'lk-hint' });
+    let hints = 0, wrong = 0, fin = false;
+    const bOk = h('button', { class: 'btn main', type: 'button' }, LK('Prüfen', 'Check'));
+    const bHint = h('button', { class: 'btn ghost', type: 'button' }, LK('💡 Tipp', '💡 Hint'));
+    const bNo = h('button', { class: 'btn ghost', type: 'button' }, LK('Weiß ich nicht', "Don't know"));
+    const form = h('div', { class: 'lk-typer' }, inp, h('div', { class: 'row lk-btns' }, bOk, bHint, bNo), hint);
+    stage.replaceChildren(h('div', { class: 'prompt flash' }, c.front()), form);
+    setTimeout(() => inp.focus({ preventScroll: true }), 30);
+    const end = async (res, typed) => {
+      if (fin || run.dead) return; fin = true; inp.disabled = true; [bOk, bHint, bNo].forEach(b => b.disabled = true);
+      const ok = res !== 'no';
+      if (ok) gainCorrect(); else form.classList.add('shake');
+      const head = res === 'ok' ? LK('Richtig! ', 'Correct! ') : res === 'near' ? LK(`Fast – richtig geschrieben: ${c.label}. `, `Almost – correct spelling: ${c.label}. `)
+        : res === 'hint' ? LK('Richtig, mit Tipp. ', 'Correct, with a hint. ') : LK(`Richtig wäre: ${c.label}. `, `The answer is: ${c.label}. `);
+      stage.append(h('div', { class: 'explain lk-fb ' + (ok ? 'ok' : 'no') }, h('b', {}, head), typed && !ok ? h('span', { class: 'note' }, LK(`Du hast „${typed}“ getippt.`, `You typed “${typed}”.`)) : null, c.back()));
+      if (!(await lkWait(run, res === 'ok' ? 1500 : 0))) return resolve(null);
+      resolve(res);
+    };
+    const check = () => {
+      const v = inp.value.trim(); if (!v) { inp.focus(); return; }
+      const r = lkCheck(c, v);
+      if (r) return end(hints ? 'hint' : r === 2 ? 'ok' : 'near');
+      wrong++;
+      if (wrong >= 2) return end('no', v);
+      hint.textContent = LK('Nicht ganz – noch ein Versuch (oder 💡 Tipp).', 'Not quite – one more try (or 💡 hint).');
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); inp.select();
+    };
+    bOk.onclick = check;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    bHint.onclick = () => {
+      hints++; const letters = c.label.replace(/[\s.\-()]/g, '').length;
+      if (hints >= letters) return end('no');
+      hint.textContent = LK('Tipp: ', 'Hint: ') + lkMasked(c.label, hints) + (c.exact ? '' : LK(` (${letters} Buchstaben)`, ` (${letters} letters)`));
+      inp.focus({ preventScroll: true });
+    };
+    bNo.onclick = () => end('no');
+  });
+}
+
+// ---------- Lern-Runde ----------
+// mode 'srs' = fällige + neue Karten, 'cram' = Pauken (gewählte Karten, immer tippen, bis jede einmal sitzt)
+async function lkRun(id, mode, picked) {
+  const D = LK_DECKS[id], g = lkGrp(D.g), all = lkCards(id), st = lkSt(id), today = lkToday();
+  const run = openPlay(`${g.t()} · ${D.t()}`, null);
+  let items = [];
+  if (mode === 'srs') {
+    const due = all.filter(c => st[c.id] && st[c.id][1] <= today).sort((a, b) => st[a.id][0] - st[b.id][0] || st[a.id][1] - st[b.id][1]).slice(0, 40);
+    const fresh = all.filter(c => !st[c.id]).slice(0, lkNewN());
+    let i = 0, j = 0;
+    while (i < due.length || j < fresh.length) {
+      if (i < due.length) items.push({ c: due[i++] }); if (i < due.length) items.push({ c: due[i++] });
+      if (j < fresh.length) items.push({ c: fresh[j++], isNew: true });
+    }
+  } else items = shuffle(Math.random, picked).map(c => ({ c, isNew: !st[c.id] }));
+  if (!items.length) {
+    const s = lkStats(id);
+    stage.replaceChildren(h('div', { class: 'result' }, mascot('cheer'), h('div', { class: 'prompt' }, h('div', { class: 'sub' }, LK('Für heute alles erledigt!', 'All done for today!'))),
+      h('p', {}, LK('Die nächsten Karten kommen morgen wieder. Wenn du trotzdem weiterüben willst: Pauken.', 'More cards are due tomorrow. Want to keep going? Use Cram.')), lkBar(s), h('p', { class: 'note' }, lkStatText(s)),
+      h('div', { class: 'actions' }, h('button', { class: 'btn main', onclick: () => lkRun(id, 'cram', shuffle(Math.random, all.filter(c => st[c.id])).slice(0, 20)) }, LK('20 Karten pauken', 'Cram 20 cards')),
+        h('button', { class: 'btn', onclick: () => lkGroup(g.id) }, LK('Zur Übersicht', 'Back to overview')))));
+    return;
+  }
+  const total = items.length, q = items.slice(); let done = 0, first = 0;
+  while (q.length) {
+    if (run.dead) return;
+    const it = q.shift();
+    hud(`${done} / ${total}`, mode === 'srs' ? LK('Lernen', 'Learn') : LK('Pauken', 'Cram'));
+    if (it.isNew && !it.shown) { it.shown = true; if (!(await lkShow(run, it.c))) return; }
+    const box = st[it.c.id] ? st[it.c.id][0] : 0;
+    const typed = mode === 'cram' || box >= 2;
+    const res = typed ? await lkType(run, D, it.c) : await lkMC(run, D, it.c, all);
+    if (res == null || run.dead) return;
+    if (res === 'no') { it.bad = true; q.splice(Math.min(3, q.length), 0, it); continue; }
+    if (res === 'hint') it.hint = true;
+    done++; if (!it.bad && !it.hint) first++;
+    const cur = st[it.c.id] || [0, today, 0, 0];
+    let b = cur[0], due = cur[1];
+    if (mode === 'srs') { b = it.bad ? 1 : it.hint ? Math.max(1, b) : Math.min(6, b + 1); due = today + (it.bad || it.hint ? 1 : LK_WAIT[b]); }
+    else if (!st[it.c.id] || it.bad) { b = 1; due = today + 1; }
+    st[it.c.id] = [b, due, cur[2] + 1, cur[3] + (it.bad ? 1 : 0)];
+    lkSave(id, st);
+  }
+  hud(null, null);
+  const xp = gameDone(false, Math.min(25, Math.round(total / 2)));
+  const s = lkStats(id), more = s.due + Math.min(s.neu, 1);
+  stage.replaceChildren(h('div', { class: 'result' }, mascot(first / total >= .7 ? 'cheer' : 'happy'),
+    h('div', { class: 'prompt' }, h('div', { class: 'sub' }, `${g.t()} · ${D.t()}`)), h('div', { class: 'score' }, `${first}/${total}`),
+    h('p', {}, LK('beim ersten Versuch gewusst – die anderen hast du nachgelernt.', 'known on the first try – you re-learned the rest.')),
+    lkBar(s), h('p', { class: 'note' }, lkStatText(s)), xpLine(xp),
+    h('div', { class: 'actions' }, more ? h('button', { class: 'btn main', onclick: () => lkRun(id, 'srs') }, LK('Weiterlernen', 'Keep learning')) : null,
+      h('button', { class: 'btn', onclick: () => lkGroup(g.id) }, LK('Zur Übersicht', 'Back to overview')))));
+}
+
+// ---------- Übersicht einer Gruppe ----------
+function lkGroup(gid, sel) {
+  const g = lkGrp(gid); openPlay(`${g.t()} · ${LK('Lernen', 'Learn')}`, null); stopRun();
+  const info = h('div', { class: 'lk-info' }, h('p', { class: 'note' }, LK('Tipp: Tippe unten auf eine Karte, um sie anzusehen.', 'Tip: tap a card below to look at it.')));
+  const decks = g.decks.map(id => {
+    const D = LK_DECKS[id], s = lkStats(id), cs = lkCards(id);
+    const chunks = []; for (let i = 0; i < cs.length; i += g.chunk) chunks.push(cs.slice(i, i + g.chunk));
+    const lbl = (ch, i) => gid === 'pse' ? `${ch[0].o}–${ch[ch.length - 1].o} (${ch[0].cell}–${ch[ch.length - 1].cell})` : `${i * g.chunk + 1}–${i * g.chunk + ch.length}`;
+    const selR = h('select', { class: 'field lk-sel', 'aria-label': LK('Bereich', 'Range') },
+      chunks.map((ch, i) => h('option', { value: i }, lbl(ch, i))), h('option', { value: 'weak' }, LK('Schwache Karten', 'Weak cards')), h('option', { value: 'all' }, LK('Alle', 'All')));
+    const cram = () => {
+      const v = selR.value, st = lkSt(id);
+      let pk = v === 'all' ? cs : v === 'weak' ? cs.filter(c => st[c.id] && (st[c.id][0] <= 2 || st[c.id][3] > 0)).sort((a, b) => st[a.id][0] - st[b.id][0]).slice(0, 25) : chunks[+v];
+      if (!pk.length) { toast('✅', LK('Keine schwachen Karten', 'No weak cards'), LK('Wähl einen anderen Bereich.', 'Pick another range.')); return; }
+      lkRun(id, 'cram', pk);
+    };
+    const lernLbl = s.due || s.neu ? LK(`▶ Lernen · ${s.due} fällig · ${Math.min(s.neu, lkNewN())} neu`, `▶ Learn · ${s.due} due · ${Math.min(s.neu, lkNewN())} new`) : LK('▶ Heute alles gelernt', '▶ All done today');
+    return h('section', { class: 'panel lk-deck' },
+      h('div', { class: 'lk-dhead' }, h('h4', {}, D.t()), h('span', { class: 'note' }, lkStatText(s))), lkBar(s),
+      h('div', { class: 'row lk-btns' }, h('button', { class: 'btn main', type: 'button', onclick: () => lkRun(id, 'srs') }, lernLbl)),
+      h('div', { class: 'row lk-btns' }, h('span', { class: 'note' }, LK('Pauken:', 'Cram:')), selR, h('button', { class: 'btn', type: 'button', onclick: cram }, LK('Los', 'Go'))));
+  });
+  // Raster: Stufe = schwächste Stufe über alle Stapel der Gruppe
+  const sts = g.decks.map(lkSt), cards = lkCards(g.decks[0]);
+  const lvl = c => { const v = sts.map(st => st[c.id] ? st[c.id][0] : 0); return Math.min(...v); };
+  const showInfo = c => info.replaceChildren(h('div', { class: 'lk-card sm' }, gid === 'pse' ? null : h('div', { class: 'prompt' }, c.front().slice(1)), c.back()));
+  let grid;
+  if (gid === 'pse') {
+    grid = h('div', { class: 'ptable lk-pt' });
+    for (const e of ELEMENTS) {
+      const [x, y] = elPos(e.z), c = cards.find(k => k.id === e.s);
+      grid.append(h('button', { type: 'button', class: `pel lk-b${lvl(c)}`, style: `grid-column:${x};grid-row:${y}`, title: e.n, onclick: () => showInfo(c) }, h('small', {}, e.z), h('b', {}, e.s)));
+    }
+    grid = h('div', { class: 'ptwrap' }, grid);
+  } else grid = h('div', { class: 'lk-chips' }, cards.slice().sort((a, b) => a.label.localeCompare(b.label, 'de')).map(c => h('button', { type: 'button', class: `lk-chip lk-b${lvl(c)}`, onclick: () => showInfo(c) }, c.label)));
+  const newSel = h('select', { class: 'field lk-sel', 'aria-label': LK('Neue Karten pro Runde', 'New cards per round'), onchange: e => { store.set('lk-neu', +e.target.value); lkGroup(gid); } },
+    [5, 8, 12, 20].map(n => h('option', { value: n, selected: n === lkNewN() ? '' : null }, String(n))));
+  const extra = g.extra();
+  stage.replaceChildren(h('div', { class: 'lk-wrap' },
+    h('p', { class: 'lk-how' }, LK('So lernst du: Neue Karten kommen in kleinen Häppchen. Was du weißt, kommt nach 1, 2, 4, 8 … Tagen wieder – was du nicht weißt, sofort nochmal. Anfangs wählst du aus 4 Antworten, ab Stufe 2 tippst du selbst.',
+      'How it works: new cards come in small batches. What you know comes back after 1, 2, 4, 8 … days – what you miss comes back right away. First you pick from 4 answers, from level 2 on you type them.')),
+    ...decks,
+    extra.length ? h('div', { class: 'row lk-extra' }, extra.map(([t, fn]) => h('button', { class: 'btn', type: 'button', onclick: fn }, t))) : null,
+    h('div', { class: 'row lk-set' }, h('span', { class: 'note' }, LK('Neue Karten pro Runde:', 'New cards per round:')), newSel),
+    h('h4', { class: 'lk-h' }, LK('Dein Stand', 'Your progress')),
+    h('div', { class: 'lk-legend note' }, ...[0, 1, 2, 3, 4, 6].map(b => h('span', {}, h('i', { class: 'lk-b' + b }), b === 0 ? LK('neu', 'new') : b >= 6 ? LK('Profi', 'pro') : LK('Stufe ', 'level ') + b))),
+    grid, info,
+    h('div', { class: 'row lk-extra' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => {
+      if (!confirm(LK('Lernstand für diese Karten wirklich zurücksetzen?', 'Really reset progress for these cards?'))) return;
+      const a = lkAll(); g.decks.forEach(d => delete a[d]); store.set('lernkarten', a); lkGroup(gid);
+    } }, LK('Fortschritt zurücksetzen', 'Reset progress')))));
+}
+
+// ---------- Übersicht aller Lernkarten ----------
+function lkHub() {
+  openPlay(LK('Lernkarten', 'Flashcards'), null); stopRun();
+  const fk = typeof lnFk === 'function' && typeof lnDue === 'function' ? lnFk().filter(lnDue).length : 0;
+  stage.replaceChildren(h('div', { class: 'lk-wrap' },
+    h('p', { class: 'lk-how' }, LK('Karteikarten mit Wiederholung in Abständen: jeden Tag ein paar Minuten, bis alles sitzt.', 'Spaced-repetition flashcards: a few minutes a day until it sticks.')),
+    h('div', { class: 'lk-hub' }, LK_GROUPS.map(g => { const s = lkGroupStats(g); return h('button', { class: 'panel lk-hubc', type: 'button', onclick: () => lkGroup(g.id) },
+      h('span', { class: 'emo' }, g.e), h('b', {}, g.t()), lkBar(s), h('span', { class: 'note' }, s.due ? LK(`${s.due} fällig · ${s.sicher} sicher`, `${s.due} due · ${s.sicher} mastered`) : lkStatText(s))); })),
+    typeof lnReview === 'function' ? h('button', { class: 'btn', type: 'button', onclick: () => lnReview() }, LK(`🗂 Fehler-Kartei aus den Quizspielen (${fk} fällig)`, `🗂 Mistake box from the quizzes (${fk} due)`)) : null));
+}
+
+// ---------- Periodensystem: der Reihe nach aufzählen ----------
+function lkOrder(start = 1) {
+  const run = openPlay(LK('Periodensystem · Der Reihe nach', 'Periodic table · In order'), null);
+  let z = start, help = 0, clean = start - 1, cleanRun = true, fin = false;
+  const helped = new Set(), missed = new Set(), cells = {};
+  const table = h('div', { class: 'ptable' });
+  for (const e of ELEMENTS) {
+    const [x, y] = elPos(e.z);
+    const c = h('div', { class: 'pel' + (e.z < start ? ' lk-pre' : ''), style: `grid-column:${x};grid-row:${y}` }, h('small', {}, e.z), h('b', {}, e.z < start ? e.s : ''));
+    cells[e.z] = c; table.append(c);
+  }
+  const sub = h('div', { class: 'sub' }), big = h('div', { class: 'elbig' });
+  const hint = h('div', { class: 'lk-hint' });
+  const inp = h('input', { class: 'field vocabin lk-in', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off', placeholder: LK('Name des Elements …', 'Element name …'), 'aria-label': LK('Element', 'Element') });
+  const startSel = h('select', { class: 'field lk-sel', 'aria-label': LK('Start bei', 'Start at'), onchange: e => lkOrder(+e.target.value) },
+    LK_PER.map((p, i) => h('option', { value: p, selected: p === start ? '' : null }, `${LK('Periode', 'Period')} ${i + 1} (${LK('ab', 'from')} ${ELEMENTS[p - 1].n})`)));
+  const el = () => ELEMENTS[z - 1];
+  const upd = () => {
+    Object.values(cells).forEach(c => c.classList.remove('cur')); if (cells[z]) { cells[z].classList.add('cur'); cells[z].scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); }
+    sub.textContent = LK_PER.includes(z) && z > 1 ? LK(`Neue Periode beginnt! Nr. ${z}:`, `New period starts! No. ${z}:`) : LK(`Welches Element hat die Nr. ${z}?`, `Which element is No. ${z}?`);
+    big.textContent = z; hud(`${z - start} / ${119 - start}`, `${helped.size + missed.size} ${LK('mit Hilfe', 'with help')}`);
+    hint.textContent = help ? LK('Tipp: ', 'Hint: ') + lkMasked(el().n, help) + (help >= 2 ? `  ·  ${LK('Symbol', 'symbol')} ${el().s}` : '') : '';
+  };
+  const next = cls => {
+    const e = el(); cells[z].classList.add(cls); cells[z].lastChild.textContent = e.s;
+    if (cls !== 'hit') { cleanRun = false; (cls === 'miss' ? missed : helped).add(z); } else if (cleanRun) clean = z;
+    z++; help = 0; inp.value = '';
+    if (z > 118) return end(); upd();
+  };
+  const card = () => ({ ans: [el().n, ...(EL_ALT[el().n] || [])] });
+  inp.addEventListener('input', () => { if (!fin && lkCheck(card(), inp.value, true) === 2) next(help ? 'lk-help' : 'hit'); });
+  inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || fin) return; e.preventDefault();
+    const v = inp.value.trim(); if (!v) return;
+    if (lkCheck(card(), v)) return next(help ? 'lk-help' : 'hit');
+    const other = ELEMENTS.find(x => lkCheck({ ans: [x.n, ...(EL_ALT[x.n] || [])] }, v, true) === 2);
+    hint.textContent = other ? LK(`${other.n} ist Nr. ${other.z} – gesucht ist Nr. ${z}.`, `${other.n} is No. ${other.z} – we need No. ${z}.`) : LK('Kenne ich nicht – Tippfehler? (oder 💡 Tipp)', 'Unknown – typo? (or 💡 hint)');
+    inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.select();
+  });
+  const bHint = h('button', { class: 'btn ghost', type: 'button', onclick: () => { help++; if (help > el().n.length) return next('miss'); upd(); inp.focus({ preventScroll: true }); } }, LK('💡 Tipp', '💡 Hint'));
+  const bSkip = h('button', { class: 'btn ghost', type: 'button', onclick: () => { next('miss'); inp.focus({ preventScroll: true }); } }, LK('Weiß ich nicht', "Don't know"));
+  const bEnd = h('button', { class: 'btn ghost', type: 'button', onclick: () => end() }, LK('Beenden', 'Finish'));
+  function end() {
+    if (fin) return; fin = true; inp.disabled = true; hud(null, null);
+    const n = z - start, ok = n - helped.size - missed.size;
+    const best = store.get('lk-ord', 0) || 0; const newBest = start === 1 && clean > best;
+    if (newBest) store.set('lk-ord', clean);
+    // Elemente, die nicht saßen, kommen in die Lernkarten (Nr. → Element)
+    if (helped.size + missed.size) { const st = lkSt('pse_nr'), t = lkToday(); for (const k of [...helped, ...missed]) { const s = ELEMENTS[k - 1].s; const c = st[s] || [0, t, 0, 0]; st[s] = [1, t, c[2] + 1, c[3] + 1]; } lkSave('pse_nr', st); }
+    const xp = gameDone(newBest, Math.min(25, Math.round(ok / 4)));
+    stage.replaceChildren(h('div', { class: 'result' }, mascot(ok >= n * .8 ? 'cheer' : 'happy'),
+      h('div', { class: 'prompt' }, h('div', { class: 'sub' }, LK('Der Reihe nach aufgezählt', 'Named in order'))), h('div', { class: 'score' }, `${ok}/${n}`),
+      h('p', {}, LK('ohne Hilfe gewusst.', 'known without help.') + (start === 1 ? ' ' + LK(`Am Stück ohne Hilfe: bis Nr. ${clean}${newBest ? ' – neuer Rekord!' : ` (Rekord: ${Math.max(best, clean)})`}`, `In a row without help: up to No. ${clean}${newBest ? ' – new record!' : ` (record: ${Math.max(best, clean)})`}`) : '')),
+      helped.size + missed.size ? h('p', { class: 'note' }, LK('Diese Elemente sind jetzt in deinen Lernkarten fällig: ', 'These are now due in your flashcards: ') + [...helped, ...missed].sort((a, b) => a - b).map(k => ELEMENTS[k - 1].n).join(', ')) : null,
+      h('div', { class: 'ptwrap' }, table), xpLine(xp),
+      h('div', { class: 'actions' }, h('button', { class: 'btn main', onclick: () => lkOrder(start) }, LK('Nochmal', 'Again')), h('button', { class: 'btn', onclick: () => lkGroup('pse') }, LK('Zur Übersicht', 'Back to overview')))));
+  }
+  const best = store.get('lk-ord', 0) || 0;
+  stage.replaceChildren(h('div', { class: 'row lk-set' }, h('span', { class: 'note' }, LK('Start:', 'Start:')), startSel, best ? h('span', { class: 'note' }, LK(`Rekord am Stück: bis Nr. ${best}`, `Record in a row: up to No. ${best}`)) : null),
+    h('div', { class: 'prompt' }, sub, big), inp, h('div', { class: 'row lk-btns' }, bHint, bSkip, bEnd), hint, h('div', { class: 'ptwrap' }, table));
+  upd(); inp.focus({ preventScroll: true });
+}
+
+// ---------- Aufzählen ohne Zeit (Dinos, Hunde …) ----------
+function lkRecall(id) {
+  const D = LK_DECKS[id], g = lkGrp(D.g);
+  const run = openPlay(`${g.t()} · ${LK('Alle aufzählen', 'Name them all')}`, null);
+  const cs = lkCards(id).sort((a, b) => a.label.localeCompare(b.label, 'de'));
+  const found = new Set(); let hintLvl = 0, fin = false;
+  const chips = {}; const grid = h('div', { class: 'lk-chips' });
+  cs.forEach(c => { const b = h('span', { class: 'lk-chip lk-hid' }, '?'); chips[c.id] = b; grid.append(b); });
+  const msg = h('div', { class: 'lk-hint' });
+  const inp = h('input', { class: 'field vocabin lk-in', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off', placeholder: LK('Name eintippen …', 'Type a name …'), 'aria-label': LK('Name', 'Name') });
+  const draw = () => { hud(`${found.size} / ${cs.length}`); cs.forEach(c => { if (!found.has(c.id)) chips[c.id].textContent = hintLvl ? lkMasked(c.label, hintLvl) : '?'; }); };
+  const hit = (c, near) => { found.add(c.id); chips[c.id].textContent = c.label; chips[c.id].className = 'lk-chip ' + (hintLvl ? 'lk-b2' : 'lk-b4'); inp.value = ''; msg.textContent = near ? LK(`✓ ${c.label} (Tippfehler verziehen)`, `✓ ${c.label} (typo forgiven)`) : ''; draw(); if (found.size === cs.length) end(); };
+  inp.addEventListener('input', () => { const c = cs.find(c => !found.has(c.id) && lkCheck(c, inp.value, true) === 2); if (c) hit(c); });
+  inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return; e.preventDefault(); const v = inp.value.trim(); if (!v) return;
+    const c = cs.find(c => !found.has(c.id) && lkCheck(c, v)); if (c) return hit(c, true);
+    msg.textContent = cs.some(c => found.has(c.id) && lkCheck(c, v)) ? LK('Den hast du schon!', 'Already got that one!') : LK('Nicht in der Liste.', 'Not on the list.');
+    inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.select();
+  });
+  function end() {
+    if (fin) return; fin = true; inp.disabled = true; hud(null, null);
+    const miss = cs.filter(c => !found.has(c.id));
+    miss.forEach(c => { chips[c.id].textContent = c.label; chips[c.id].className = 'lk-chip lk-miss'; });
+    if (miss.length) { const st = lkSt(id), t = lkToday(); miss.forEach(c => { const x = st[c.id] || [0, t, 0, 0]; st[c.id] = [Math.min(x[0], 1) || 1, t, x[2] + 1, x[3] + 1]; }); lkSave(id, st); }
+    const xp = gameDone(false, Math.min(25, Math.round(found.size / 2)));
+    stage.replaceChildren(h('div', { class: 'result' }, mascot(found.size >= cs.length * .7 ? 'cheer' : 'happy'), h('div', { class: 'score' }, `${found.size}/${cs.length}`),
+      h('p', {}, miss.length ? LK('Die roten Namen sind jetzt in deinen Lernkarten fällig.', 'The red names are now due in your flashcards.') : LK('Alle gewusst – stark!', 'Got them all – great!')),
+      grid, xpLine(xp), h('div', { class: 'actions' }, h('button', { class: 'btn main', onclick: () => lkRun(id, 'srs') }, LK('Jetzt lernen', 'Learn now')), h('button', { class: 'btn', onclick: () => lkGroup(g.id) }, LK('Zur Übersicht', 'Back to overview')))));
+  }
+  stage.replaceChildren(h('div', { class: 'prompt' }, h('div', { class: 'sub' }, LK(`Wie viele der ${cs.length} kennst du? Beliebige Reihenfolge, keine Zeit.`, `How many of the ${cs.length} do you know? Any order, no timer.`))), inp,
+    h('div', { class: 'row lk-btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => { hintLvl = Math.min(hintLvl + 1, 4); draw(); inp.focus({ preventScroll: true }); } }, LK('💡 Anfangsbuchstaben zeigen', '💡 Show first letters')),
+      h('button', { class: 'btn ghost', type: 'button', onclick: end }, LK('Auflösen', 'Reveal'))), msg, grid);
+  draw(); inp.focus({ preventScroll: true });
+}
+
+// ---------- Einbau in die Spiele ----------
+{
+  const addMode = (t, gid) => { const gm = GAMES.find(x => x.t === t); if (gm && !gm.modes.some(m => m.lk)) { const m = [() => lkGroup(gid), LK('📚 Lernen', '📚 Learn'), () => lkSub(gid)]; m.lk = 1; gm.modes.push(m); } };
+  addMode('Periodensystem', 'pse'); addMode('Dinosaurier', 'dino'); addMode('Hunderassen', 'hund'); addMode('Flaggen', 'welt'); addMode('Hauptstädte', 'welt');
+  GAMES.push({ t: 'Lernkarten', p: 'Karteikarten mit Wiederholung: Periodensystem, Dinos, Hunderassen, Flaggen und Hauptstädte – jeden Tag ein paar Minuten, bis alles sitzt.', art: emo('🗂️'),
+    modes: [[() => lkHub(), 'Öffnen', () => { const n = lkDueAll(); return n ? LK(`${n} fällig`, `${n} due`) : LK('Alles erledigt', 'All done'); }]] });
+  if (typeof GAME_ICO === 'object') GAME_ICO['Lernkarten'] = 'cards';
+  const cat = OR_CATS['Lernen & Schule'] || OR_CATS['Schule (HTL)'];
+  if (cat && !cat.includes('Lernkarten')) { const i = cat.indexOf('Fehler-Kartei'); cat.splice(i >= 0 ? i + 1 : 0, 0, 'Lernkarten'); }
+  if (typeof BRX_NEW === 'object') BRX_NEW.add('Lernkarten');
+}
+/*/BRX:lernkarten*/
 /*BRX:sprache*/
 // ==================================================================
 //  Sprache Deutsch / Englisch (Etappe 13)
