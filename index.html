@@ -2763,6 +2763,10 @@ span.lk-chip { cursor: default; }
 .lk-fb { text-align: center; }
 .lk-fb .lk-back { margin-top: 6px; }
 .lk-next { display: block; margin: 12px auto 0; }
+.lk-goal { display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; max-width: 760px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.lk-goal .emo { font-size: 1.8rem; }
+.lk-goal > div { flex: 1; display: grid; gap: 6px; }
+.result .lk-goal { margin-top: 10px; }
 /* Übersicht */
 .lk-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .lk-hubc { display: grid; gap: 8px; text-align: left; cursor: pointer; font: inherit; color: inherit; padding: 14px; }
@@ -19281,6 +19285,27 @@ function lkBar(s) {
 }
 const lkStatText = s => LK(`${s.sicher} sicher · ${s.lern} am Lernen · ${s.neu} neu`, `${s.sicher} mastered · ${s.lern} learning · ${s.neu} new`);
 
+// ---------- Tagesziel + Lern-Serie ----------
+const LK_ZIEL = 10;
+function lkTag() { const t = todayStr(), v = store.get('lk-tag', null); return v && v.d === t ? v : { d: t, n: 0 }; }
+function lkSerie() { const v = store.get('lk-serie', null) || { last: '', n: 0 }; const gap = v.last ? lkToday() - dayNum(v.last) : 99; return gap <= 1 ? v.n : 0; }
+function lkCount() {
+  const v = lkTag(); v.n++; store.set('lk-tag', v);
+  if (v.n === LK_ZIEL) {
+    const s = store.get('lk-serie', null) || { last: '', n: 0 }, gap = s.last ? lkToday() - dayNum(s.last) : 99;
+    const n = gap === 0 ? s.n : gap === 1 ? s.n + 1 : 1; store.set('lk-serie', { last: v.d, n });
+    try { addXP(20); } catch (e) {}
+    toast('🎯', LK(`Lern-Tagesziel geschafft! +20 XP`, `Daily learning goal reached! +20 XP`), LK(`🔥 ${n} ${n === 1 ? 'Tag' : 'Tage'} in Folge`, `🔥 ${n} day${n === 1 ? '' : 's'} in a row`));
+  }
+}
+function lkGoal() {
+  const v = lkTag(), s = lkSerie(), p = Math.min(1, v.n / LK_ZIEL);
+  return h('div', { class: 'panel lk-goal' }, h('span', { class: 'emo' }, p >= 1 ? '🎯' : '📅'),
+    h('div', {}, h('b', {}, LK(`Heute: ${Math.min(v.n, LK_ZIEL)} / ${LK_ZIEL} Karten`, `Today: ${Math.min(v.n, LK_ZIEL)} / ${LK_ZIEL} cards`) + (p >= 1 ? ' ✓' : '')),
+      h('div', { class: 'lk-bar' }, h('i', { class: 'a', style: `width:${(p * 100).toFixed(0)}%` })),
+      h('span', { class: 'note' }, s ? LK(`🔥 Lern-Serie: ${s} ${s === 1 ? 'Tag' : 'Tage'}`, `🔥 Learning streak: ${s} day${s === 1 ? '' : 's'}`) : LK('Schaff 10 Karten am Tag für +20 XP und eine Serie.', 'Do 10 cards a day for +20 XP and a streak.'))));
+}
+
 // ---------- Hilfen fürs Abfragen ----------
 function lkWait(run, ms) { // Weiter per Klick/Enter/Leertaste oder nach ms
   return new Promise(res => {
@@ -19396,7 +19421,7 @@ async function lkRun(id, mode, picked) {
     if (res == null || run.dead) return;
     if (res === 'no') { it.bad = true; q.splice(Math.min(3, q.length), 0, it); continue; }
     if (res === 'hint') it.hint = true;
-    done++; if (!it.bad && !it.hint) first++;
+    done++; if (!it.bad && !it.hint) first++; lkCount();
     const cur = st[it.c.id] || [0, today, 0, 0];
     let b = cur[0], due = cur[1];
     if (mode === 'srs') { b = it.bad ? 1 : it.hint ? Math.max(1, b) : Math.min(6, b + 1); due = today + (it.bad || it.hint ? 1 : LK_WAIT[b]); }
@@ -19410,7 +19435,7 @@ async function lkRun(id, mode, picked) {
   stage.replaceChildren(h('div', { class: 'result' }, mascot(first / total >= .7 ? 'cheer' : 'happy'),
     h('div', { class: 'prompt' }, h('div', { class: 'sub' }, `${g.t()} · ${D.t()}`)), h('div', { class: 'score' }, `${first}/${total}`),
     h('p', {}, LK('beim ersten Versuch gewusst – die anderen hast du nachgelernt.', 'known on the first try – you re-learned the rest.')),
-    lkBar(s), h('p', { class: 'note' }, lkStatText(s)), xpLine(xp),
+    lkBar(s), h('p', { class: 'note' }, lkStatText(s)), xpLine(xp), lkGoal(),
     h('div', { class: 'actions' }, more ? h('button', { class: 'btn main', onclick: () => lkRun(id, 'srs') }, LK('Weiterlernen', 'Keep learning')) : null,
       h('button', { class: 'btn', onclick: () => lkGroup(g.id) }, LK('Zur Übersicht', 'Back to overview')))));
 }
@@ -19456,6 +19481,7 @@ function lkGroup(gid, sel) {
   stage.replaceChildren(h('div', { class: 'lk-wrap' },
     h('p', { class: 'lk-how' }, LK('So lernst du: Neue Karten kommen in kleinen Häppchen. Was du weißt, kommt nach 1, 2, 4, 8 … Tagen wieder – was du nicht weißt, sofort nochmal. Anfangs wählst du aus 4 Antworten, ab Stufe 2 tippst du selbst.',
       'How it works: new cards come in small batches. What you know comes back after 1, 2, 4, 8 … days – what you miss comes back right away. First you pick from 4 answers, from level 2 on you type them.')),
+    lkGoal(),
     ...decks,
     extra.length ? h('div', { class: 'row lk-extra' }, extra.map(([t, fn]) => h('button', { class: 'btn', type: 'button', onclick: fn }, t))) : null,
     h('div', { class: 'row lk-set' }, h('span', { class: 'note' }, LK('Neue Karten pro Runde:', 'New cards per round:')), newSel),
@@ -19474,6 +19500,7 @@ function lkHub() {
   const fk = typeof lnFk === 'function' && typeof lnDue === 'function' ? lnFk().filter(lnDue).length : 0;
   stage.replaceChildren(h('div', { class: 'lk-wrap' },
     h('p', { class: 'lk-how' }, LK('Karteikarten mit Wiederholung in Abständen: jeden Tag ein paar Minuten, bis alles sitzt.', 'Spaced-repetition flashcards: a few minutes a day until it sticks.')),
+    lkGoal(),
     h('div', { class: 'lk-hub' }, LK_GROUPS.map(g => { const s = lkGroupStats(g); return h('button', { class: 'panel lk-hubc', type: 'button', onclick: () => lkGroup(g.id) },
       h('span', { class: 'emo' }, g.e), h('b', {}, g.t()), lkBar(s), h('span', { class: 'note' }, s.due ? LK(`${s.due} fällig · ${s.sicher} sicher`, `${s.due} due · ${s.sicher} mastered`) : lkStatText(s))); })),
     typeof lnReview === 'function' ? h('button', { class: 'btn', type: 'button', onclick: () => lnReview() }, LK(`🗂 Fehler-Kartei aus den Quizspielen (${fk} fällig)`, `🗂 Mistake box from the quizzes (${fk} due)`)) : null));
