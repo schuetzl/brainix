@@ -19259,6 +19259,18 @@ Object.assign(LK_DECKS, {
     cards: () => SPACE_Q.map((q, i) => ({ id: 'q' + i, o: i, label: q[1], ans: [q[1]], wrong: q.slice(2), front: () => [h('div', { class: 'sub' }, LK('Sterne & Weltall', 'Stars & space')), h('p', { class: 'q' }, q[0])],
       back: () => h('div', { class: 'lk-back' }, h('p', { class: 'note' }, q[0]), h('b', { class: 'lk-name' }, q[1])) })) },
 });
+// Österreich & Kärnten (aus PLATES, AT_Q, SK_KTN)
+const lkMcDeck = (arr, off) => arr.map((q, i) => ({ id: 'q' + i, o: (off ? q[0] * 1000 : 0) + i, label: q[1 + off], ans: [q[1 + off]], wrong: q.slice(2 + off),
+  front: () => [h('div', { class: 'sub' }, LK('Frage', 'Question')), h('p', { class: 'q' }, q[off])],
+  back: () => h('div', { class: 'lk-back' }, h('p', { class: 'note' }, q[off]), h('b', { class: 'lk-name' }, q[1 + off])) }));
+Object.assign(LK_DECKS, {
+  kennz: { g: 'at', t: () => LK('Kennzeichen → Bezirk', 'Plate → district'),
+    cards: () => PLATES.map((x, i) => ({ id: x.c, o: (x.l === 'Kärnten' ? 0 : PLATE_EASY.includes(x.c) ? 1000 : 2000) + i, label: x.n, ans: [x.n], r: x.l,
+      front: () => [h('div', { class: 'sub' }, LK('Wofür steht dieses Kennzeichen?', 'What does this plate stand for?')), plateView(x.c), h('p', { class: 'note' }, x.l)],
+      back: () => h('div', { class: 'lk-back' }, h('div', { class: 'lk-elrow' }, h('b', { class: 'lk-name' }, x.c), h('span', {}, '='), h('b', { class: 'lk-name' }, x.n)), h('p', { class: 'note' }, x.l)) })) },
+  ktn_q: { g: 'at', t: () => LK('Kärnten-Fragen', 'Carinthia questions'), mc: 1, cards: () => lkMcDeck(SK_KTN, 0) },
+  at_q: { g: 'at', t: () => LK('Österreich-Fragen', 'Austria questions'), mc: 1, cards: () => lkMcDeck(AT_Q, 1) },
+});
 function lkDinoBack(x, i) {
   return h('div', { class: 'lk-back' }, h('b', { class: 'lk-name' }, x[0]),
     h('p', { class: 'lk-tip' }, `💡 ${LK('Der Name bedeutet', 'The name means')} „${x[6]}“`),
@@ -19277,6 +19289,7 @@ const LK_GROUPS = [
     extra: () => [[LK('📝 Alle aufzählen (ohne Zeit)', '📝 Name them all (no timer)'), () => lkRecall('hund_bild')], [LK('📖 Lexikon', '📖 Encyclopedia'), () => lexicon('dog')]] },
   { id: 'welt', t: () => LK('Flaggen & Hauptstädte', 'Flags & capitals'), e: '🌍', decks: ['flagge', 'haupt'], chunk: 15, extra: () => [] },
   { id: 'space', t: () => LK('Weltall', 'Space'), e: '🪐', decks: ['planet_nr', 'planet_fakt', 'space_q'], chunk: 8, extra: () => [] },
+  { id: 'at', t: () => LK('Österreich & Kärnten', 'Austria & Carinthia'), e: '🇦🇹', decks: ['kennz', 'ktn_q', 'at_q'], chunk: 10, extra: () => [] },
   { id: 'vok', t: () => LK('Englisch-Vokabeln', 'English vocabulary'), e: '🇬🇧', decks: ['vok_de', 'vok_en'], chunk: 20, extra: () => [] },
 ];
 const lkGrp = id => LK_GROUPS.find(g => g.id === id);
@@ -19621,7 +19634,7 @@ function lkRecall(id) {
 // ---------- Einbau in die Spiele ----------
 {
   const addMode = (t, gid) => { const gm = GAMES.find(x => x.t === t); if (gm && !gm.modes.some(m => m.lk)) { const m = [() => lkGroup(gid), LK('📚 Lernen', '📚 Learn'), () => lkSub(gid)]; m.lk = 1; gm.modes.push(m); } };
-  addMode('Periodensystem', 'pse'); addMode('Dinosaurier', 'dino'); addMode('Hunderassen', 'hund'); addMode('Flaggen', 'welt'); addMode('Hauptstädte', 'welt'); addMode('Vokabeln Englisch', 'vok'); addMode('Weltall', 'space');
+  addMode('Periodensystem', 'pse'); addMode('Dinosaurier', 'dino'); addMode('Hunderassen', 'hund'); addMode('Flaggen', 'welt'); addMode('Hauptstädte', 'welt'); addMode('Vokabeln Englisch', 'vok'); addMode('Weltall', 'space'); addMode('Österreich-Quiz', 'at'); addMode('Kärnten-Quiz', 'at'); addMode('Autokennzeichen', 'at');
   // Einmal am Tag: Hinweis, wenn Lernkarten fällig sind
   setTimeout(() => { try { const t = todayStr(); if (store.get('lk-hinweis') === t) return; const n = lkDueAll(); if (!n) return; store.set('lk-hinweis', t);
     toast('🗂️', LK(`${n} Lernkarten heute fällig`, `${n} flashcards due today`), LK('Unter „Lernkarten“ – ein paar Minuten reichen.', 'Open “Flashcards” – a few minutes is enough.')); } catch (e) {} }, 2500);
