@@ -2977,6 +2977,91 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .k-art-so i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
 .k-art-so i.on { background: var(--accent); border-color: var(--accent); }
 /*/BRX:brett2*/
+/*BRX:party*/
+/* Etappe 38: Tabu, Stadt-Land-Fluss, Wer ist es?, Mau-Mau */
+.tb-table, .slf-table, .we-table, .mm-table { display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin: 0 auto; position: relative; }
+.tb-score { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.tb-score span { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--edge); background: var(--card); font-size: .88rem; color: var(--muted); }
+.tb-score span.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+/* Tabu */
+.tb-card { padding: 22px 18px; border-radius: 20px; border: 2px solid var(--edge2); background: var(--card); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tb-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.8rem, 7vw, 2.6rem); color: var(--accent); }
+.tb-forb { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: min(100%, 320px); }
+.tb-forb li { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #E5484D 12%, var(--card2)); border: 1px solid color-mix(in srgb, #E5484D 35%, transparent); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .95rem; }
+.tb-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.tb-btns .btn { min-width: 110px; }
+.tb-bad { color: #E5484D; border-color: #E5484D; }
+.tb-clock { align-self: center; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--card2) 0); position: relative; }
+.tb-clock::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--paper); }
+.tb-clock b { position: relative; font-size: 1.3rem; }
+.tb-clock.low { --accent: #E5484D; }
+.tb-ready h3 { margin: 0; font-family: var(--f-display); }
+.tb-ready p { margin: 0; color: var(--muted); }
+.tb-log { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tb-chip { padding: 3px 9px; border-radius: 999px; background: var(--card2); font-size: .85rem; }
+.tb-chip.ok { background: color-mix(in srgb, #2E9E5B 20%, var(--card2)); } .tb-chip.bad { background: color-mix(in srgb, #E5484D 20%, var(--card2)); }
+/* Stadt, Land, Fluss */
+.slf-letter { align-self: center; width: 72px; height: 72px; border-radius: 18px; background: var(--accent); color: var(--paper); font-family: var(--f-display); font-weight: 800; font-size: 2.6rem; display: flex; align-items: center; justify-content: center; }
+.slf-bar { height: 8px; border-radius: 4px; background: var(--card2); overflow: hidden; }
+.slf-bar i { display: block; height: 100%; background: var(--accent); transition: width .25s linear; }
+.slf-bar.low i { background: #E5484D; }
+.slf-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 10px; }
+.slf-row span { color: var(--muted); font-size: .92rem; }
+.slf-in { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--edge2); background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; }
+.slf-in:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.slf-res { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden; }
+.slf-res th, .slf-res td { padding: 8px 10px; border-bottom: 1px solid var(--edge); text-align: left; }
+.slf-res thead th { color: var(--muted); font-weight: 600; }
+.slf-res tbody th { font-weight: 500; color: var(--muted); }
+.slf-res td small { color: var(--muted); }
+.slf-res td.ok { color: #2E9E5B; font-weight: 600; } .slf-res td.half { color: #C98A00; } .slf-res td.no { color: var(--muted); }
+.slf-res tr.tot th, .slf-res tr.tot td { font-weight: 700; color: var(--ink); border-bottom: 0; }
+/* Wer ist es? */
+.we-msg, .mm-msg { text-align: center; min-height: 1.4em; }
+.we-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.we-mine { display: flex; align-items: center; gap: 10px; }
+.we-face { display: block; width: 100%; }
+.we-face svg { display: block; width: 100%; height: auto; }
+.we-face.sm { width: 44px; }
+.we-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.we-card { padding: 4px 4px 6px; border-radius: 12px; border: 1px solid var(--edge2); background: var(--card); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; color: var(--ink); transition: transform .12s, opacity .2s, filter .2s; }
+.we-card b { font-size: .72rem; font-weight: 600; }
+.we-card:hover:not(:disabled) { transform: translateY(-2px); }
+.we-card.down { opacity: .22; filter: grayscale(1); }
+.we-card.g:not(.down) { border-color: var(--accent); }
+.we-qs { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); }
+.we-qg { display: flex; flex-direction: column; gap: 4px; }
+.we-qg small { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.we-qg > div { display: flex; gap: 6px; flex-wrap: wrap; }
+.we-q { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--edge2); background: var(--card2); color: var(--ink); font: inherit; font-size: .88rem; cursor: pointer; }
+.we-q:hover:not(:disabled) { border-color: var(--accent); }
+.we-q:disabled { cursor: default; opacity: .5; }
+.we-q.used { text-decoration: line-through; }
+.we-log { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; max-height: 160px; overflow: auto; }
+.we-l { padding: 6px 10px; border-radius: 10px; background: var(--card2); }
+.we-l.op { background: color-mix(in srgb, var(--accent) 10%, var(--card2)); }
+.we-l .yes { color: #2E9E5B; } .we-l .no { color: #E5484D; }
+@media (max-width: 480px) { .we-grid { grid-template-columns: repeat(4, 1fr); } .slf-row { grid-template-columns: 74px 1fr; } }
+/* Mau-Mau */
+.mm-mid { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 6px; }
+.mm-deck { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 9px; }
+.mm-deck:disabled { cursor: default; opacity: .55; }
+.mm-deck:not(:disabled) .sn-card { box-shadow: 0 0 0 2px var(--accent); }
+.mm-deck em { position: absolute; top: -8px; right: -8px; background: #E5484D; color: #fff; font-style: normal; font-weight: 700; font-size: .8rem; padding: 2px 8px; border-radius: 10px; }
+.mm-disc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mm-want { font-size: .8rem; color: var(--muted); } .mm-want.red { color: #D93A3A; }
+.mm-wish { display: flex; gap: 10px; justify-content: center; }
+.mm-wish .btn { font-size: 1.5rem; min-width: 56px; } .mm-wish .btn.red { color: #D93A3A; }
+/* Kachel-Bilder */
+.k-art-tb { position: relative; display: flex; align-items: center; justify-content: center; width: 70px; height: 48px; border-radius: 8px; background: var(--card2); border: 2px solid var(--edge2); }
+.k-art-tb b { font-size: 1rem; } .k-art-tb i { position: absolute; top: -8px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: #E5484D; color: #fff; font-style: normal; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+.k-art-slf { display: grid; grid-template-columns: auto auto; gap: 3px 6px; align-items: center; }
+.k-art-slf b { grid-row: span 3; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.k-art-slf i { font-style: normal; font-size: .62rem; color: var(--muted); border-bottom: 1px solid var(--edge2); min-width: 34px; }
+.k-art-we { display: grid; grid-template-columns: repeat(2, 20px); gap: 4px; }
+.k-art-we i { width: 20px; height: 24px; border-radius: 6px; background: var(--card2); border: 2px solid var(--edge2); box-sizing: border-box; }
+.k-art-we i:nth-child(2) { background: var(--accent); border-color: var(--accent); }
+/*/BRX:party*/
 /*BRX:effekte*/
 /* ===== Etappe 29: Effekte für alle Spiele (bei „Weniger Animation“ aus) ===== */
 :root:not(.fx-off) .prompt { animation: fxIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -21012,6 +21097,447 @@ function solitaerGame(seed, d = 'm') {
   renderCards();
 }
 /*/BRX:brett2*/
+/*BRX:party*/
+// ==================================================================
+//  Etappe 38: Tabu, Stadt-Land-Fluss, Wer ist es?, Mau-Mau (01.12.2026)
+//  Wertung: 'stadtlandfluss_*', 'werist_*', 'maumau_*' (Punkte). Tabu ist ein Partyspiel ohne Wertung.
+// ==================================================================
+
+// ==================================================================
+//  Tabu (Partyspiel, zwei Teams an einem Gerät)
+// ==================================================================
+let TB_DECK = null;
+function tbDeck() {
+  if (TB_DECK) return TB_DECK;
+  const cards = [];
+  for (const [label, set] of Object.entries(CN_MAP)) {
+    const ws = [...set].filter(w => w.length >= 3);
+    for (const w of ws) {
+      const others = shuffle(Math.random, ws.filter(x => x !== w)).slice(0, 4);
+      cards.push({ w, f: [label, ...others] });
+    }
+  }
+  return (TB_DECK = cards);
+}
+function tbSetup(d) {
+  kSetup('Tabu', d, bT('Partyspiel für zwei Teams · ein Gerät', 'Party game for two teams · one device'), [
+    { k: 'rounds', v: 3, q: bT('Runden pro Team', 'Rounds per team'), o: [[2, '2'], [3, '3'], [5, '5']] },
+    { k: 'time', v: 60, q: bT('Zeit pro Runde', 'Time per round'), o: [[45, '45 s'], [60, '60 s'], [90, '90 s']] },
+  ], bT('Ein Spieler erklärt das Wort oben, ohne die verbotenen Wörter darunter zu sagen. Das eigene Team rät. Richtig = +1, Tabu gesagt = −1, Überspringen = 0. Die Gegner passen auf und tippen „Tabu!“, wenn ein verbotenes Wort fällt. Gib das Gerät vor jeder Runde an den Erklärer des Teams weiter.',
+    'One player explains the word on top without saying the forbidden words below. Their team guesses. Correct = +1, said a taboo word = −1, skip = 0. The opponents watch and tap “Taboo!” when a forbidden word is said. Hand the device to the explainer before each round.'),
+  bT('Los geht’s', 'Let’s go'), st => tbGame(newSeed(), d, st));
+}
+function tbGame(seed, d = 'm', opt = {}) {
+  const rounds = opt.rounds || 3, secs = opt.time || 60;
+  const run = openPlay('Tabu', d), r = rng(seed);
+  document.onkeydown = null;
+  const deck = shuffle(r, tbDeck()); let di = 0;
+  const TN = ['Team A', 'Team B'], sc = [0, 0];
+  let team = 0, round = 1, left = secs, card = null, turnLog = [], skips = 0, iv = null;
+  const box = h('div', { class: 'tb-table' });
+  const next = () => { card = deck[di++ % deck.length]; };
+  const chip = () => h('div', { class: 'tb-score' }, h('span', { class: team === 0 ? 'on' : '' }, `${TN[0]}: ${sc[0]}`), h('span', { class: team === 1 ? 'on' : '' }, `${TN[1]}: ${sc[1]}`), h('span', {}, bT(`Runde ${round}/${rounds}`, `Round ${round}/${rounds}`)));
+  function ready() {
+    clearInterval(iv);
+    box.replaceChildren(chip(), h('div', { class: 'tb-card tb-ready' },
+      h('h3', {}, bT(`${TN[team]} ist dran`, `${TN[team]}, you’re up`)),
+      h('p', {}, bT('Der Erklärer nimmt das Gerät. Das andere Team schaut zu und passt auf. Alle anderen im Team raten.', 'The explainer takes the device. The other team watches for taboo words. Teammates guess.')),
+      h('button', { type: 'button', class: 'btn main', onclick: start }, bT(`Start (${secs} s)`, `Start (${secs} s)`))));
+  }
+  function start() {
+    left = secs; turnLog = []; skips = 0; next(); draw();
+    const t0 = Date.now(); clearInterval(iv);
+    run.iv = iv = setInterval(() => {
+      if (run.dead) return clearInterval(iv);
+      left = Math.max(0, secs - Math.round((Date.now() - t0) / 1000));
+      const el = box.querySelector('.tb-time'); if (el) { el.textContent = left; el.parentElement.style.setProperty('--p', left / secs); el.parentElement.classList.toggle('low', left <= 10); }
+      if (left <= 0) { clearInterval(iv); brSfx('click'); recap(); }
+    }, 250);
+  }
+  function draw() {
+    box.replaceChildren(chip(), h('div', { class: 'tb-clock' + (left <= 10 ? ' low' : ''), style: `--p:${left / secs}` }, h('b', { class: 'tb-time' }, left)),
+      h('div', { class: 'tb-card' }, h('div', { class: 'tb-word' }, card.w),
+        h('ul', { class: 'tb-forb' }, ...card.f.map(x => h('li', {}, x)))),
+      h('div', { class: 'tb-btns' },
+        h('button', { type: 'button', class: 'btn main tb-ok', onclick: () => mark(1) }, bT('✓ Richtig', '✓ Correct')),
+        h('button', { type: 'button', class: 'btn ghost tb-skip', disabled: skips >= 3, onclick: () => mark(0) }, bT(`⏭ Weiter (${3 - skips})`, `⏭ Skip (${3 - skips})`)),
+        h('button', { type: 'button', class: 'btn ghost tb-bad', onclick: () => mark(-1) }, bT('✗ Tabu!', '✗ Taboo!'))));
+  }
+  function mark(v) {
+    if (v === 0) skips++;
+    sc[team] += v; turnLog.push([card.w, v]); brSfx(v > 0 ? 'ok' : 'click');
+    next(); draw();
+  }
+  function recap() {
+    const gain = turnLog.reduce((a, x) => a + x[1], 0);
+    const last = round === rounds && team === 1;
+    box.replaceChildren(chip(), h('div', { class: 'tb-card tb-ready' },
+      h('h3', {}, bT('Zeit ist um!', 'Time’s up!')),
+      h('p', {}, bT(`${TN[team]} holt ${gain >= 0 ? '+' : ''}${gain} Punkte.`, `${TN[team]} scores ${gain >= 0 ? '+' : ''}${gain} points.`)),
+      h('div', { class: 'tb-log' }, ...turnLog.map(([w, v]) => h('span', { class: 'tb-chip ' + (v > 0 ? 'ok' : v < 0 ? 'bad' : '') }, `${w} ${v > 0 ? '+1' : v < 0 ? '−1' : '·'}`))),
+      h('button', { type: 'button', class: 'btn main', onclick: () => { if (last) return end(); if (team === 1) round++; team = 1 - team; ready(); } }, last ? bT('Ergebnis', 'Result') : bT('Weiter', 'Continue'))));
+  }
+  function end() {
+    const w = sc[0] === sc[1] ? -1 : sc[0] > sc[1] ? 0 : 1;
+    brSfx('ok');
+    klEnd(box, brEndCard(w < 0 ? bT('Unentschieden!', 'Draw!') : bT(`${TN[w]} gewinnt!`, `${TN[w]} wins!`), () => tbGame(newSeed(), d, opt), `${TN[0]}: ${sc[0]} · ${TN[1]}: ${sc[1]}`));
+  }
+  stage.replaceChildren(box); ready();
+}
+
+// ==================================================================
+//  Stadt, Land, Fluss
+// ==================================================================
+const slfFold = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
+const SLF_RAW = {
+  stadt: 'Aachen, Augsburg, Athen, Amsterdam, Ankara, Antwerpen, Alexandria, Berlin, Bern, Bonn, Bremen, Budapest, Brüssel, Bukarest, Barcelona, Belgrad, Bologna, Bratislava, Braunschweig, Basel, Bregenz, Bangkok, Boston, Chemnitz, Cannes, Cardiff, Dresden, Dortmund, Düsseldorf, Dublin, Duisburg, Den Haag, Dubai, Delhi, Erfurt, Essen, Edinburgh, Eisenstadt, Florenz, Frankfurt, Freiburg, Flensburg, Genf, Graz, Göttingen, Genua, Glasgow, Hamburg, Hannover, Heidelberg, Helsinki, Hildesheim, Havanna, Innsbruck, Istanbul, Ingolstadt, Jena, Jerusalem, Jakarta, Kairo, Karlsruhe, Kassel, Kiel, Klagenfurt, Köln, Kopenhagen, Krakau, Koblenz, Konstanz, Kiew, Leipzig, Linz, Lissabon, London, Luzern, Lübeck, Ljubljana, Lyon, Lima, Madrid, Mailand, Mainz, Mannheim, Marseille, Moskau, München, Münster, Mumbai, Neapel, Nürnberg, Nizza, New York, Nairobi, Oslo, Osnabrück, Offenbach, Oldenburg, Oberhausen, Paris, Peking, Potsdam, Prag, Passau, Porto, Rom, Rostock, Rotterdam, Riga, Regensburg, Reykjavik, Salzburg, Sevilla, Stockholm, Stuttgart, Sydney, Saarbrücken, Tallinn, Tokio, Toulouse, Trier, Turin, Tunis, Ulm, Utrecht, Uppsala, Venedig, Villach, Valencia, Vaduz, Warschau, Weimar, Wien, Wiesbaden, Würzburg, Wolfsburg, Washington, Wels, Zagreb, Zürich, Zwickau',
+  fluss: 'Aare, Alster, Amazonas, Amur, Bode, Brenz, Donau, Drau, Dnepr, Don, Elbe, Ems, Enns, Euphrat, Eder, Fulda, Gail, Ganges, Hudson, Havel, Inn, Isar, Iller, Ill, Isonzo, Jordan, Jangtse, Kamp, Kinzig, Kocher, Lahn, Lech, Leine, Loire, Lena, Main, Mosel, Mur, Mississippi, Moldau, March, Neckar, Nil, Niger, Neisse, Oder, Ob, Oka, Pegnitz, Po, Pruth, Rhein, Rhone, Ruhr, Saale, Salzach, Save, Seine, Spree, Saar, Sieg, Themse, Tiber, Traun, Theiss, Ural, Unstrut, Weser, Werra, Wolga, Weichsel, Wupper, Zambezi',
+  tier: 'Adler, Affe, Ameise, Alpaka, Biber, Bär, Biene, Büffel, Bussard, Chamäleon, Dachs, Delfin, Dackel, Dromedar, Ente, Esel, Elefant, Eichhörnchen, Eule, Eisbär, Fuchs, Frosch, Fisch, Flamingo, Fledermaus, Falke, Giraffe, Gans, Gepard, Gorilla, Hase, Hund, Hamster, Hirsch, Huhn, Hai, Igel, Iltis, Jaguar, Käfer, Katze, Kuh, Känguru, Krokodil, Koala, Kamel, Kaninchen, Löwe, Leopard, Libelle, Luchs, Lama, Maus, Marder, Maulwurf, Möwe, Murmeltier, Nashorn, Nilpferd, Narwal, Otter, Ochse, Panda, Pferd, Papagei, Pinguin, Pfau, Puma, Qualle, Reh, Robbe, Rabe, Ratte, Rentier, Schaf, Schlange, Schwan, Seehund, Spinne, Storch, Specht, Tiger, Taube, Tukan, Truthahn, Uhu, Vogel, Wal, Wolf, Wespe, Wombat, Waschbär, Wildschwein, Zebra, Ziege, Zeisig',
+  beruf: 'Arzt, Architekt, Anwalt, Bäcker, Bauer, Bankkaufmann, Busfahrer, Bibliothekar, Bademeister, Dachdecker, Dolmetscher, Drucker, Elektriker, Erzieher, Fotograf, Friseur, Feuerwehrmann, Fleischer, Florist, Gärtner, Geologe, Grafiker, Hausmeister, Hebamme, Informatiker, Ingenieur, Journalist, Juwelier, Koch, Kellner, Krankenpfleger, Klempner, Lehrer, Lokführer, Maler, Maurer, Metzger, Mechaniker, Musiker, Notar, Optiker, Pilot, Polizist, Pfarrer, Programmierer, Richter, Reporter, Schreiner, Schneider, Schauspieler, Tischler, Tierarzt, Taxifahrer, Übersetzer, Verkäufer, Wissenschaftler, Winzer, Zahnarzt, Zimmermann, Zugbegleiter',
+  name: 'Anna, Alexander, Anton, Ben, Bernd, Bea, Clara, Chris, David, Daniel, Diana, Emil, Emma, Eva, Erik, Felix, Fiona, Florian, Greta, Georg, Hannah, Hans, Helena, Ida, Ines, Jakob, Julia, Jonas, Kai, Katharina, Klara, Lea, Leon, Lukas, Laura, Max, Marie, Mia, Martin, Nina, Noah, Nico, Olivia, Oskar, Paul, Paula, Peter, Rosa, Ralf, Sophie, Simon, Sarah, Tim, Tina, Theo, Ulla, Uwe, Valentin, Vera, Viktor, Walter, Wiebke, Zoe',
+};
+let SLF_DB = null;
+function slfDb() {
+  if (SLF_DB) return SLF_DB;
+  const db = {}; for (const k in SLF_RAW) db[k] = new Map(SLF_RAW[k].split(', ').map(x => [slfFold(x), x]));
+  db.land = new Map();
+  try { DATA.countries.forEach(c => { db.land.set(slfFold(c.n), c.n); (c.alt || []).forEach(a => db.land.set(slfFold(a), a)); db.stadt.set(slfFold(c.k), c.k); }); } catch (e) {}
+  try { CITIES.forEach(c => db.stadt.set(slfFold(c[0]), c[0])); } catch (e) {}
+  try { ANIMALS.forEach(a => { const n = String(a[0]).replace(/\s*\(.*\)/, ''); if (!/ /.test(n)) db.tier.set(slfFold(n), n); }); } catch (e) {}
+  try { HANG_ANIMALS.split(' ').forEach(n => n && db.tier.set(slfFold(n), n)); } catch (e) {}
+  return (SLF_DB = db);
+}
+const SLF_CATS = [['stadt', bT('Stadt', 'City')], ['land', bT('Land', 'Country')], ['fluss', bT('Fluss', 'River')], ['tier', bT('Tier', 'Animal')], ['beruf', bT('Beruf', 'Job')], ['name', bT('Name', 'Name')]];
+function slfSetup(d) {
+  kSetup('Stadt, Land, Fluss', d, bT('Gegen Robo', 'Against Robo'), [
+    { k: 'rounds', v: 5, q: bT('Wie viele Buchstaben?', 'How many letters?'), o: [[3, '3'], [5, '5'], [8, '8']] },
+  ], bT('Zu jedem Buchstaben fällt dir zu sechs Kategorien ein Wort ein. Bekannte Wörter geben 10 Punkte, ungeprüfte 5. Hat Robo dasselbe Wort, gibt es nur 5. Die Zeit läuft oder du drückst „Stopp!“.',
+    'For each letter, think of a word in six categories. Known words score 10 points, unchecked ones 5. If Robo has the same word, it’s only 5. The clock runs, or hit “Stop!”.'),
+  bT('Los geht’s', 'Let’s go'), st => slfGame(newSeed(), d, st));
+}
+function slfGame(seed, d = 'm', opt = {}) {
+  const total = opt.rounds || 5, secs = d === 'l' ? 90 : d === 'm' ? 70 : 50;
+  const run = openPlay('Stadt, Land, Fluss', d), r = rng(seed), db = slfDb();
+  document.onkeydown = null;
+  const letters = shuffle(r, 'ABDEFGHKLMNOPRSTUVWZ'.split('')).slice(0, total);
+  const sum = [0, 0]; let rd = 0, iv = null, inputs = [];
+  const box = h('div', { class: 'slf-table' });
+  const pRobo = d === 'l' ? .5 : d === 'm' ? .75 : .95;
+  function begin() {
+    const L = letters[rd], t0 = Date.now(); inputs = [];
+    const bar = h('div', { class: 'slf-bar' }, h('i'));
+    const rows = SLF_CATS.map(([k, lab], i) => {
+      const inp = h('input', { type: 'text', class: 'slf-in', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', placeholder: L + '…', 'aria-label': lab + ' mit ' + L, enterkeyhint: i === 5 ? 'done' : 'next' });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); (inputs[i + 1] || { focus() { stop(); } }).focus(); } });
+      inputs.push(inp);
+      return h('label', { class: 'slf-row' }, h('span', {}, lab), inp);
+    });
+    box.replaceChildren(h('div', { class: 'tb-score' }, h('span', { class: 'on' }, bT(`Du: ${sum[0]}`, `You: ${sum[0]}`)), h('span', {}, `Robo: ${sum[1]}`), h('span', {}, bT(`Buchstabe ${rd + 1}/${total}`, `Letter ${rd + 1}/${total}`))),
+      h('div', { class: 'slf-letter' }, L), bar, ...rows, h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn main', onclick: stop }, bT('Stopp!', 'Stop!'))));
+    inputs[0].focus();
+    clearInterval(iv);
+    run.iv = iv = setInterval(() => {
+      if (run.dead) return clearInterval(iv);
+      const el = Math.round((Date.now() - t0) / 1000), p = Math.max(0, 1 - el / secs);
+      bar.firstChild.style.width = p * 100 + '%'; bar.classList.toggle('low', secs - el <= 10);
+      if (el >= secs) stop();
+    }, 250);
+  }
+  function stop() {
+    if (!inputs.length) return;
+    clearInterval(iv);
+    const L = letters[rd], mine = inputs.map(i => i.value.trim()); inputs = [];
+    const rob = SLF_CATS.map(([k]) => {
+      if (r() > pRobo) return '';
+      const pool = [...db[k].entries()].filter(([f]) => f[0] === slfFold(L)[0]).map(x => x[1]);
+      return pool.length ? pool[Math.floor(r() * pool.length)] : '';
+    });
+    const res = SLF_CATS.map(([k], i) => {
+      const a = mine[i], b = rob[i], fa = slfFold(a), fb = slfFold(b), same = fa && fa === fb;
+      const ok = x => x && slfFold(x)[0] === slfFold(L)[0];
+      const pt = (x, fx) => !ok(x) ? 0 : db[k].has(fx) ? (same ? 5 : 10) : fx.length >= 3 ? 5 : 0;
+      return { a, b, pa: pt(a, fa), pb: pt(b, fb), known: a && db[k].has(fa) };
+    });
+    const ga = res.reduce((x, y) => x + y.pa, 0), gb = res.reduce((x, y) => x + y.pb, 0);
+    sum[0] += ga; sum[1] += gb; brSfx('ok');
+    const last = rd === total - 1;
+    box.replaceChildren(h('div', { class: 'tb-score' }, h('span', { class: 'on' }, bT(`Du: ${sum[0]}`, `You: ${sum[0]}`)), h('span', {}, `Robo: ${sum[1]}`), h('span', {}, bT(`Buchstabe ${L}`, `Letter ${L}`))),
+      h('table', { class: 'slf-res' }, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, bT('Du', 'You')), h('th', {}, 'Robo'))),
+        h('tbody', {}, ...SLF_CATS.map(([k, lab], i) => h('tr', {}, h('th', {}, lab),
+          h('td', { class: res[i].pa >= 10 ? 'ok' : res[i].pa ? 'half' : 'no' }, res[i].a || '–', h('small', {}, ' ' + res[i].pa)),
+          h('td', { class: res[i].pb >= 10 ? 'ok' : res[i].pb ? 'half' : 'no' }, res[i].b || '–', h('small', {}, ' ' + res[i].pb)))),
+          h('tr', { class: 'tot' }, h('th', {}, bT('Runde', 'Round')), h('td', {}, ga), h('td', {}, gb)))),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn main', onclick: () => { if (last) return end(); rd++; begin(); } }, last ? bT('Ergebnis', 'Result') : bT('Nächster Buchstabe', 'Next letter'))));
+  }
+  function end() {
+    if (sum[0] > sum[1]) {
+      brSfx('ok');
+      return finish(fullKey('stadtlandfluss', d), { s: sum[0], extra: bT(`${sum[0]} : ${sum[1]} gegen Robo in ${total} Runden`, `${sum[0]} : ${sum[1]} against Robo in ${total} rounds`) }, seed);
+    }
+    klEnd(box, brEndCard(sum[0] === sum[1] ? bT('Unentschieden!', 'Draw!') : bT('Robo gewinnt.', 'Robo wins.'), () => slfGame(newSeed(), d, opt), `${sum[0]} : ${sum[1]}`));
+  }
+  stage.replaceChildren(box); begin();
+}
+
+// ==================================================================
+//  Wer ist es?
+// ==================================================================
+const WE_NAMES = ['Anna', 'Ben', 'Clara', 'David', 'Emma', 'Felix', 'Greta', 'Hans', 'Ida', 'Jonas', 'Klara', 'Leon', 'Mia', 'Noah', 'Olga', 'Paul', 'Rosa', 'Simon', 'Tina', 'Uwe', 'Vera', 'Willi', 'Yara', 'Zoe', 'Emil', 'Lena', 'Otto', 'Nina'];
+const WE_SKIN = ['#F6D5BC', '#E8BE98', '#C99068', '#8A5A3C'];
+const WE_HAIR = { black: '#23232b', brown: '#6B4226', blond: '#E3C25B', red: '#C9552B', grey: '#B7BCC4' };
+const WE_SHIRT = { red: '#E5484D', blue: '#2F6FDB', green: '#2E9E5B', yellow: '#E2AE00' };
+const WE_L = { black: bT('Schwarz', 'Black'), brown: bT('Braun', 'Brown'), blond: 'Blond', red: bT('Rot', 'Red'), grey: bT('Grau', 'Grey'), blue: bT('Blau', 'Blue'), green: bT('Grün', 'Green'), yellow: bT('Gelb', 'Yellow'), short: bT('Kurz', 'Short'), long: bT('Lang', 'Long'), curly: bT('Locken', 'Curls'), bald: bT('Glatze', 'Bald'), gl: bT('Brille', 'Glasses'), hat: bT('Hut', 'Hat'), bd: bT('Bart', 'Beard') };
+const WE_F = [
+  ...[['black', 'schwarze', 'black'], ['brown', 'braune', 'brown'], ['blond', 'blonde', 'blond'], ['red', 'rote', 'red'], ['grey', 'graue', 'grey']].map(([k, de, en]) => ({ id: 'hc' + k, de: `Hat die Person ${de} Haare?`, en: `Does the person have ${en} hair?`, lab: WE_L[k], t: c => c.hc === k, grp: 0 })),
+  ...[['short', 'kurze Haare', 'short hair'], ['long', 'lange Haare', 'long hair'], ['curly', 'Locken', 'curly hair'], ['bald', 'eine Glatze', 'a bald head']].map(([k, de, en]) => ({ id: 'st' + k, de: `Hat die Person ${de}?`, en: `Does the person have ${en}?`, lab: WE_L[k], t: c => c.st === k, grp: 1 })),
+  { id: 'gl', de: 'Trägt die Person eine Brille?', en: 'Does the person wear glasses?', lab: WE_L.gl, t: c => c.gl, grp: 2 },
+  { id: 'hat', de: 'Trägt die Person einen Hut?', en: 'Does the person wear a hat?', lab: WE_L.hat, t: c => c.hat, grp: 2 },
+  { id: 'bd', de: 'Hat die Person einen Bart?', en: 'Does the person have a beard?', lab: WE_L.bd, t: c => c.bd, grp: 2 },
+  ...[['red', 'roten', 'red'], ['blue', 'blauen', 'blue'], ['green', 'grünen', 'green'], ['yellow', 'gelben', 'yellow']].map(([k, de, en]) => ({ id: 'sh' + k, de: `Trägt die Person einen ${de} Pullover?`, en: `Does the person wear a ${en} sweater?`, lab: WE_L[k], t: c => c.sh === k, grp: 3 })),
+];
+const WE_GRP = [bT('Haarfarbe', 'Hair colour'), bT('Frisur', 'Hairstyle'), bT('Sonstiges', 'Other'), bT('Pullover', 'Sweater')];
+function weFace(c) {
+  const H = c.bd || c.st !== 'bald' ? (c.hc === 'none' ? '#2a2a30' : WE_HAIR[c.hc]) : '#2a2a30', S = WE_SKIN[c.sk];
+  let s = `<svg viewBox="0 0 80 100" aria-hidden="true">`;
+  if (c.st === 'long') s += `<path d="M17 48C13 8 67 8 63 48L67 86C54 92 26 92 13 86Z" fill="${H}"/>`;
+  s += `<path d="M6 100C6 78 22 72 40 72C58 72 74 78 74 100Z" fill="${WE_SHIRT[c.sh]}"/><rect x="33" y="62" width="14" height="14" fill="${S}"/>`;
+  s += `<ellipse cx="40" cy="46" rx="21" ry="25" fill="${S}"/>`;
+  if (c.bd) s += `<path d="M19 52C20 80 60 80 61 52C55 67 25 67 19 52Z" fill="${H}"/>`;
+  if (c.st === 'short' || c.st === 'long') s += `<path d="M19 42C17 12 63 12 61 42C56 30 48 26 40 26C32 26 24 30 19 42Z" fill="${H}"/>`;
+  if (c.st === 'curly') s += `<g fill="${H}"><circle cx="20" cy="36" r="9"/><circle cx="29" cy="22" r="10"/><circle cx="41" cy="18" r="10"/><circle cx="52" cy="22" r="10"/><circle cx="60" cy="36" r="9"/></g>`;
+  s += `<circle cx="32" cy="46" r="2.4" fill="#222"/><circle cx="48" cy="46" r="2.4" fill="#222"/><path d="M33 58Q40 63 47 58" stroke="#7a3b2e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if (c.gl) s += `<g fill="none" stroke="#222" stroke-width="1.8"><circle cx="32" cy="46" r="7"/><circle cx="48" cy="46" r="7"/><path d="M39 46h2"/></g>`;
+  if (c.hat) s += `<path d="M14 30H66V35H14Z" fill="#7a5c3a"/><path d="M23 31C23 6 57 6 57 31Z" fill="#8f6d45"/>`;
+  return s + '</svg>';
+}
+function weChars(r) {
+  const seen = new Set(), out = [], names = shuffle(r, WE_NAMES);
+  const hcs = Object.keys(WE_HAIR), shs = Object.keys(WE_SHIRT), sts = ['short', 'long', 'curly', 'bald'];
+  while (out.length < 24) {
+    const st = sts[Math.floor(r() * 4)], c = { st, hc: st === 'bald' ? 'none' : hcs[Math.floor(r() * 5)], gl: r() < .35, hat: r() < .2 && st !== 'curly', bd: r() < .3, sh: shs[Math.floor(r() * 4)], sk: Math.floor(r() * 4) };
+    const key = [c.st, c.hc, c.gl, c.hat, c.bd, c.sh].join();
+    if (seen.has(key)) continue; seen.add(key); c.n = names[out.length]; out.push(c);
+  }
+  return out;
+}
+function weGame(seed, d = 'm') {
+  const run = openPlay('Wer ist es?', d), r = rng(seed);
+  document.onkeydown = null;
+  const C = weChars(r), mine = C[Math.floor(r() * 24)];
+  let secret = C[Math.floor(r() * 24)]; while (secret === mine) secret = C[Math.floor(r() * 24)];
+  const down = new Set(), asked = new Set(), rAsked = new Set(); let cand = C.slice(), guess = false, over = false, busy = false, q = 0, lastQ = null;
+  const msg = h('div', { class: 'uno-msg we-msg' }), log = h('div', { class: 'we-log' }), grid = h('div', { class: 'we-grid' }), qs = h('div', { class: 'we-qs' }), top = h('div', { class: 'we-top' });
+  const box = h('div', { class: 'we-table' }, top, msg, grid, qs, log);
+  const say = t => kSay(msg, t);
+  const qtext = f => bT(f.de, f.en);
+  const faceEl = (c, cls = '') => { const e = h('span', { class: 'we-face ' + cls }); e.innerHTML = weFace(c); return e; };
+  function render() {
+    top.replaceChildren(h('div', { class: 'we-mine' }, faceEl(mine, 'sm'), h('span', {}, bT('Deine Person: ', 'Your person: '), h('b', {}, mine.n))), h('span', { class: 'mu-chip' }, bT(`Fragen: ${q}`, `Questions: ${q}`)));
+    grid.replaceChildren(...C.map(c => h('button', { type: 'button', class: 'we-card' + (down.has(c) ? ' down' : '') + (guess ? ' g' : ''), disabled: over || busy, 'aria-label': c.n + (down.has(c) ? bT(' (abgehakt)', ' (crossed out)') : ''), onclick: () => cardClick(c) }, faceEl(c), h('b', {}, c.n))));
+    const my = !over && !busy;
+    qs.replaceChildren(...WE_GRP.map((g, gi) => h('div', { class: 'we-qg' }, h('small', {}, g), h('div', {}, ...WE_F.filter(f => f.grp === gi).map(f => h('button', { type: 'button', class: 'we-q' + (asked.has(f.id) ? ' used' : ''), disabled: !my || asked.has(f.id) || guess, title: qtext(f), onclick: () => ask(f) }, f.lab))))),
+      h('div', { class: 'we-qg we-act' }, h('div', {},
+        h('button', { type: 'button', class: 'btn ' + (guess ? 'main' : 'ghost'), disabled: !my, onclick: () => { guess = !guess; say(guess ? bT('Tippe die Person an, die du für gesucht hältst.', 'Tap the person you think it is.') : bT('Stell eine Frage.', 'Ask a question.')); render(); } }, guess ? bT('Abbrechen', 'Cancel') : bT('🎯 Raten', '🎯 Guess')),
+        lastQ ? h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: autoOut }, bT('Aussortieren', 'Cross out')) : null)));
+  }
+  function cardClick(c) {
+    if (over || busy) return;
+    if (guess) return c === secret ? win() : lose(c);
+    down.has(c) ? down.delete(c) : down.add(c); brSfx('click'); render();
+  }
+  function autoOut() { if (!lastQ) return; C.forEach(c => { if (lastQ.f.t(c) !== lastQ.a) down.add(c); }); lastQ = null; brSfx('click'); render(); }
+  function ask(f) {
+    asked.add(f.id); q++;
+    const a = f.t(secret); lastQ = { f, a };
+    log.prepend(h('div', { class: 'we-l me' }, h('b', {}, bT('Du: ', 'You: ')), qtext(f), ' → ', h('b', { class: a ? 'yes' : 'no' }, a ? bT('Ja', 'Yes') : bT('Nein', 'No'))));
+    say(a ? bT('Ja!', 'Yes!') : bT('Nein.', 'No.')); brSfx(a ? 'ok' : 'click');
+    busy = true; render();
+    setTimeout(() => { if (!run.dead && !over) roboTurn(); }, 1100);
+  }
+  function roboTurn() {
+    if (cand.length <= 1 || (d === 'l' && cand.length === 2 && r() < .5)) {
+      const g = cand[Math.floor(r() * cand.length)];
+      log.prepend(h('div', { class: 'we-l op' }, h('b', {}, 'Robo: '), bT(`Ist es ${g.n}?`, `Is it ${g.n}?`)));
+      if (g === mine) return roboWin();
+      cand = cand.filter(x => x !== g); busy = false; say(bT(`Robo hat falsch geraten (${g.n}). Weiter!`, `Robo guessed wrong (${g.n}). Go on!`)); return render();
+    }
+    const opts = WE_F.filter(f => !rAsked.has(f.id)).map(f => { const k = cand.filter(f.t).length; return { f, k, sc: Math.abs(k - cand.length / 2) }; }).filter(o => o.k > 0 && o.k < cand.length);
+    let pick = opts.length ? null : WE_F[0];
+    if (opts.length) { opts.sort((a, b) => a.sc - b.sc); pick = (d === 'l' ? opts[Math.floor(r() * opts.length)] : d === 'm' ? opts[Math.floor(r() * Math.min(3, opts.length))] : opts[0]).f; }
+    rAsked.add(pick.id);
+    const a = pick.t(mine); cand = cand.filter(c => pick.t(c) === a);
+    log.prepend(h('div', { class: 'we-l op' }, h('b', {}, 'Robo: '), qtext(pick).replace(/die Person/, bT('deine Person', 'your person')).replace(/the person/, 'your person'), ' → ', h('b', { class: a ? 'yes' : 'no' }, a ? bT('Ja', 'Yes') : bT('Nein', 'No'))));
+    busy = false; say(bT(`Robo fragt – Antwort: ${a ? 'Ja' : 'Nein'}. Du bist dran.`, `Robo asks – answer: ${a ? 'yes' : 'no'}. Your turn.`)); render();
+  }
+  function win() {
+    over = true; render(); brSfx('ok'); say(bT(`Richtig! Es war ${secret.n}.`, `Correct! It was ${secret.n}.`));
+    setTimeout(() => !run.dead && finish(fullKey('werist', d), { s: 100 + Math.max(0, 200 - q * 10) + (d === 's' ? 40 : d === 'm' ? 20 : 0), extra: bT(`${secret.n} nach ${q} Fragen erraten`, `Guessed ${secret.n} after ${q} questions`) }, seed), 1300);
+  }
+  function lose(c) { over = true; render(); klEnd(box, brEndCard(bT('Leider falsch.', 'Wrong guess.'), () => weGame(newSeed(), d), bT(`${c.n} war es nicht – gesucht war ${secret.n}.`, `It wasn’t ${c.n} – it was ${secret.n}.`))); }
+  function roboWin() { over = true; render(); klEnd(box, brEndCard(bT('Robo hat deine Person erraten.', 'Robo found your person.'), () => weGame(newSeed(), d), bT(`Es war ${mine.n}.`, `It was ${mine.n}.`))); }
+  stage.replaceChildren(box); render(); say(bT('Ich habe mir eine Person ausgedacht. Stell Ja/Nein-Fragen, hake Karten ab und rate dann.', 'I picked a person. Ask yes/no questions, cross out cards and then guess.'));
+}
+
+// ==================================================================
+//  Mau-Mau
+// ==================================================================
+const MM_R = ['7', '8', '9', '10', 'B', 'D', 'K', 'A'], MM_RE = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+function mmCard(c, cls = '') {
+  if (!c) return h('div', { class: 'sn-card empty ' + cls });
+  const rk = bT(MM_R[c.r], MM_RE[c.r]);
+  return h('div', { class: 'sn-card ' + (c.s < 2 ? 'red ' : '') + cls }, h('span', { class: 'sn-c' }, rk, h('br'), SN_S[c.s]), h('b', {}, SN_S[c.s]), h('span', { class: 'sn-c br' }, rk));
+}
+function mmSetup(d) {
+  kSetup('Mau-Mau', d, bT('Gegen den Computer', 'Against the computer'), [
+    { k: 'n', v: 3, q: bT('Wie viele Spieler?', 'How many players?'), o: [[2, '2'], [3, '3'], [4, '4']] },
+  ], bT('Lege eine Karte mit gleicher Farbe oder gleichem Wert. 7: Der Nächste zieht 2 (oder legt eine weitere 7). 8: Der Nächste setzt aus. Ass: Du darfst nochmal. Bube: Du wünschst dir eine Farbe (nicht als letzte Karte!). Kannst du nicht legen, ziehst du eine Karte.',
+    'Play a card of the same suit or rank. 7: next player draws 2 (or plays another 7). 8: next player skips. Ace: play again. Jack: wish a suit (not as your last card!). If you can’t play, draw a card.'),
+  bT('Karten geben', 'Deal'), st => mmGame(newSeed(), d, st));
+}
+function mmGame(seed, d = 'm', opt = {}) {
+  const n = opt.n || 3, run = openPlay('Mau-Mau', d), r = rng(seed);
+  document.onkeydown = null;
+  let deck = [], disc = [];
+  for (let s = 0; s < 4; s++) for (let k = 0; k < 8; k++) deck.push({ s, r: k });
+  deck = shuffle(r, deck);
+  const draw1 = () => { if (!deck.length && disc.length > 1) { const top = disc.pop(); deck = shuffle(r, disc); disc = [top]; } return deck.length ? deck.pop() : null; };
+  const H = Array.from({ length: n }, () => []);
+  for (let i = 0; i < 5; i++) H.forEach(h2 => h2.push(draw1()));
+  let first = draw1(); while (first.r <= 1 || first.r === 4 || first.r === 7) { deck.unshift(first); first = draw1(); }
+  disc.push(first);
+  let cur = 0, pend = 0, want = null, drew = false, over = false, busy = false, turns = 1, wishing = false, extra = false;
+  const NM = ['Du', 'Robo', 'Luna', 'Max'], msg = h('div', { class: 'uno-msg mm-msg' });
+  const say = t => kSay(msg, t);
+  const top = () => disc[disc.length - 1];
+  const ok = c => pend > 0 ? c.r === 0 : c.r === 4 ? top().r !== 4 : want != null ? c.s === want : (c.s === top().s || c.r === top().r);
+  const box = h('div', { class: 'mm-table' });
+  const myTurn = () => cur === 0 && !busy && !over && !wishing;
+  function render() {
+    const play = H[0].map(c => ok(c));
+    box.replaceChildren(
+      h('div', { class: 'sb-opps' }, ...H.map((hd, p) => p === 0 ? null : h('div', { class: 'sb-opp' + (p === cur && !over ? ' on' : '') }, h('div', { class: 'sb-name' }, h('b', {}, NM[p] + ' 🤖'), h('span', {}, ` ${hd.length} ${bT('Karten', 'cards')}${hd.length === 1 ? ' · Mau!' : ''}`)), h('div', { class: 'sn-backs' }, ...hd.slice(0, 12).map(() => h('div', { class: 'sn-card back' }))))).filter(Boolean)),
+      h('div', { class: 'mm-mid' },
+        h('button', { type: 'button', class: 'mm-deck', disabled: !myTurn() || drew || (pend === 0 && H[0].some(ok)), onclick: humanDraw, 'aria-label': bT('Karte ziehen', 'Draw a card') }, h('div', { class: 'sn-card back' }, h('small', {}, deck.length)), pend ? h('em', {}, `+${pend}`) : null),
+        h('div', { class: 'mm-disc' }, mmCard(top()), want != null ? h('span', { class: 'mm-want' + (want < 2 ? ' red' : '') }, bT('Wunsch ', 'Wish '), SN_S[want]) : null)),
+      msg,
+      wishing ? h('div', { class: 'mm-wish' }, ...[0, 1, 2, 3].map(s => h('button', { type: 'button', class: 'btn ghost' + (s < 2 ? ' red' : ''), onclick: () => { wishing = false; want = s; afterPlay(0, { r: 4 }); } }, SN_S[s]))) : null,
+      h('div', { class: 'sn-me' }, h('div', { class: 'sn-name' }, h('b', {}, bT('Du', 'You')), h('span', {}, ` ${H[0].length} ${bT('Karten', 'cards')}`)),
+        h('div', { class: 'sn-hand' }, ...H[0].map((c, i) => h('button', { type: 'button', class: 'sn-hc' + (myTurn() && play[i] ? ' can' : ''), disabled: !myTurn() || !play[i], onclick: () => humanPlay(c) }, mmCard(c)))),
+        h('div', { class: 'sn-acts' }, myTurn() && drew ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { drew = false; advance(1); } }, bT('Passen', 'Pass')) : null)));
+    box.classList.toggle('myturn', myTurn());
+  }
+  function humanDraw() {
+    if (!myTurn()) return;
+    if (pend > 0) { for (let i = 0; i < pend; i++) { const x = draw1(); if (x) H[0].push(x); } const k = pend; pend = 0; brSfx('click'); return advance(1, bT('Du ziehst ' + k + ' Karten', 'You draw ' + k + ' cards')); }
+    const c = draw1(); if (!c) { say(bT('Keine Karten mehr – passe.', 'No cards left – pass.')); return advance(1); }
+    H[0].push(c); drew = true; brSfx('click');
+    if (!ok(c)) { say(bT('Nichts zum Legen – weiter.', 'Nothing to play – next.')); render(); busy = true; return setTimeout(() => { busy = false; drew = false; advance(1); }, 700); }
+    say(bT('Du kannst die gezogene Karte legen oder passen.', 'You may play the drawn card or pass.')); render();
+  }
+  function humanPlay(c) {
+    if (!myTurn() || !ok(c)) return;
+    H[0] = H[0].filter(x => x !== c); put(0, c);
+    if (c.r === 4 && H[0].length) { wishing = true; say(bT('Wünsche dir eine Farbe.', 'Wish for a suit.')); return render(); }
+    afterPlay(0, c);
+  }
+  function put(p, c) { disc.push(c); if (c.r !== 4) want = null; drew = false; brSfx('click'); }
+  function afterPlay(p, c) {
+    let note = '', step = 1;
+    if (c.r === 4 && !H[p].length) { const x = draw1(); if (x) H[p].push(x); note = bT(`${NM[p]}: Mit einem Buben darf man nicht gewinnen – Strafkarte!`, `${NM[p]}: no winning with a jack – penalty card!`); want = null; }
+    else if (c.r === 4) note = bT(`${NM[p]} wünscht ${SN_S[want]}`, `${NM[p]} wishes ${SN_S[want]}`);
+    if (c.r === 0) { pend += 2; note = bT(`${NM[p]} legt eine 7: +${pend}`, `${NM[p]} plays a 7: +${pend}`); }
+    if (c.r === 1) { step = 2; note = bT(`${NM[p]} legt eine 8: der Nächste setzt aus`, `${NM[p]} plays an 8: next player skips`); }
+    if (c.r === 7) { step = 0; note = bT(`${NM[p]} legt ein Ass: nochmal!`, `${NM[p]} plays an ace: again!`); }
+    if (!H[p].length) return end(p);
+    advance(step, note);
+  }
+  function advance(step, note = '') {
+    cur = (cur + step) % n; if (cur === 0) turns++;
+    render(); turn(note);
+  }
+  function turn(note = '') {
+    if (over || run.dead) return;
+    // Ziehzwang bei 7
+    if (pend > 0 && !H[cur].some(ok)) {
+      for (let i = 0; i < pend; i++) { const c = draw1(); if (c) H[cur].push(c); }
+      note = (note ? note + ' · ' : '') + bT(`${NM[cur]} zieht ${pend} Karten`, `${NM[cur]} draws ${pend} cards`); pend = 0; brSfx('click');
+      cur = (cur + 1) % n; if (cur === 0) turns++;
+      render();
+    }
+    if (cur === 0) return say((note ? note + ' · ' : '') + (H[0].some(ok) ? bT('Du bist dran.', 'Your turn.') : bT('Du kannst nichts legen: Karte ziehen.', 'No play: draw a card.')));
+    busy = true; say(note); render();
+    setTimeout(() => { if (run.dead || over) return; busy = false; aiPlay(); }, 900);
+  }
+  function aiPlay() {
+    const p = cur, hand = H[p], pl = hand.filter(ok);
+    if (!pl.length) {
+      const c = draw1(); if (c) hand.push(c);
+      if (c && ok(c) && d !== 'l') return aiPut(p, c);
+      return advance(1, bT(`${NM[p]} zieht eine Karte`, `${NM[p]} draws a card`));
+    }
+    let c;
+    if (d === 'l') c = pl[Math.floor(r() * pl.length)];
+    else {
+      const minOpp = Math.min(...H.filter((_, i) => i !== p).map(x => x.length));
+      const plain = pl.filter(x => x.r !== 4), spec = pl.filter(x => x.r === 0 || x.r === 1 || x.r === 7);
+      const cnt = s => hand.filter(x => x.s === s).length;
+      plain.sort((a, b) => cnt(b.s) - cnt(a.s) || a.r - b.r);
+      c = pend ? pl[0] : (minOpp <= 2 && spec.length ? spec[0] : plain.find(x => !spec.includes(x)) || plain[0] || pl[0]);
+      if (hand.length === 1 && c.r === 4) c = pl.find(x => x.r !== 4) || c;
+    }
+    aiPut(p, c);
+  }
+  function aiPut(p, c) {
+    H[p] = H[p].filter(x => x !== c); put(p, c);
+    if (c.r === 4) { const cs = [0, 1, 2, 3].map(s => [s, H[p].filter(x => x.s === s).length]).sort((a, b) => b[1] - a[1]); want = d === 'l' ? Math.floor(r() * 4) : cs[0][0]; }
+    afterPlay(p, c);
+  }
+  function end(p) {
+    over = true; render();
+    if (p === 0) {
+      const opp = H.slice(1).reduce((a, x) => a + x.length, 0), s = 100 + opp * 10 + Math.max(0, 250 - turns * 4);
+      say(bT('Mau! Gewonnen!', 'Mau! You won!')); brSfx('ok');
+      return setTimeout(() => !run.dead && finish(fullKey('maumau', d), { s, extra: bT(`Gewonnen in ${turns} Runden gegen ${n - 1} Gegner`, `Won in ${turns} rounds against ${n - 1} opponents`) }, seed), 1200);
+    }
+    klEnd(box, brEndCard(bT(`${NM[p]} hat gewonnen.`, `${NM[p]} won.`), () => mmGame(newSeed(), d, opt), bT(`Du hattest noch ${H[0].length} Karten.`, `You still had ${H[0].length} cards.`)));
+  }
+  stage.replaceChildren(box); render(); say(bT('Du beginnst: Farbe oder Wert der Karte in der Mitte bedienen.', 'You start: match the suit or rank of the middle card.'));
+}
+
+// ==================================================================
+//  Registrierung
+// ==================================================================
+{
+  Object.assign(KEYS, { stadtlandfluss: { label: 'Stadt, Land, Fluss', unit: 'Punkte' }, werist: { label: 'Wer ist es?', unit: 'Punkte' }, maumau: { label: 'Mau-Mau', unit: 'Punkte' } });
+  Object.assign(MODES, { stadtlandfluss: (s, d) => slfGame(s, d, { rounds: 5 }), werist: (s, d) => weGame(s, d), maumau: (s, d) => mmGame(s, d, { n: 3 }) });
+  ICO.tabu = '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>';
+  ICO.slf = '<path d="M4 20V8l4-4 4 4v12"/><path d="M12 20V11h8v9"/><path d="M2 20h20"/>';
+  ICO.werist = '<circle cx="12" cy="9" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M19 3l2 2-2 2"/>';
+  ICO.maumau = '<rect x="4" y="5" width="9" height="14" rx="2" transform="rotate(-10 8 12)"/><rect x="11" y="5" width="9" height="14" rx="2" transform="rotate(10 16 12)"/>';
+  Object.assign(GAME_ICO, { Tabu: 'tabu', 'Stadt, Land, Fluss': 'slf', 'Wer ist es?': 'werist', 'Mau-Mau': 'maumau' });
+  const N = [
+    ['Tabu', 'Erkläre Begriffe, ohne die verbotenen Wörter zu sagen: Zwei Teams, ein Gerät, Sanduhr-Spannung. Das Partyspiel für Freunde und Familie.',
+      [[() => tbSetup(S.diff), bT('Zwei Teams', 'Two teams'), bT('Party, ein Gerät', 'Party, one device')]],
+      () => h('span', { class: 'k-art-tb' }, h('b', {}, 'Tabu'), h('i', {}, '✗'))],
+    ['Stadt, Land, Fluss', 'Zu einem Buchstaben so schnell wie möglich Stadt, Land, Fluss, Tier, Beruf und Namen finden - mit Wörterbuch-Check und Robo als Gegner.',
+      [['stadtlandfluss', bT('5 Buchstaben', '5 letters'), bT('gegen Robo', 'vs Robo')], [() => slfSetup(S.diff), bT('Einstellen', 'Custom'), bT('3 bis 8 Buchstaben', '3 to 8 letters')]],
+      () => h('span', { class: 'k-art-slf' }, h('b', {}, 'S'), h('i', {}, 'Stadt'), h('i', {}, 'Land'), h('i', {}, 'Fluss'))],
+    ['Wer ist es?', 'Finde die gesuchte Person mit Ja/Nein-Fragen, hake Gesichter ab und rate schneller als Robo.',
+      [['werist', bT('Gegen Robo', 'Against Robo')]],
+      () => h('span', { class: 'k-art-we' }, h('i'), h('i'), h('i'), h('i'))],
+    ['Mau-Mau', 'Farbe oder Wert bedienen, 7er und 8er einsetzen, mit dem Buben eine Farbe wünschen - wer zuerst keine Karten hat, gewinnt.',
+      [['maumau', bT('3 Spieler', '3 players'), bT('gegen 2 Computer', 'vs 2 computers')], [() => mmSetup(S.diff), bT('Einstellen', 'Custom'), bT('2-4 Spieler', '2-4 players')]],
+      () => h('span', { class: 'kl-art-sn' }, h('i', { class: 'red' }, '7♥'), h('i', {}, 'B♠'))],
+  ];
+  for (const [t, p, modes, art] of N) {
+    if (GAMES.some(g => g.t === t)) continue;
+    GAMES.push({ t, p, art, modes });
+    (OR_CATS[t === 'Stadt, Land, Fluss' || t === 'Tabu' ? 'Sprache & Wörter' : 'Brett- & Duellspiele'] || Object.values(OR_CATS)[0]).push(t);
+    try { BRX_NEW.add(t); } catch (e) {}
+  }
+  renderCards();
+}
+/*/BRX:party*/
 /*BRX:frisch*/
 // ==================================================================
 //  Etappe 28: Mehr Abwechslung (26.11.2026)
