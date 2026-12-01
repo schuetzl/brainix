@@ -2919,6 +2919,64 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .kl-art-qt i { height: 4px; border-radius: 2px; background: var(--accent); }
 .kl-art-qt i:nth-child(3) { width: 70%; } .kl-art-qt i:nth-child(4) { width: 45%; }
 /*/BRX:klassik*/
+/*BRX:brett2*/
+/* Etappe 37: Mühle, Dame, Solitär */
+.mu-table, .dm-table, .so-table { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; position: relative; }
+.mu-msg, .dm-msg, .so-msg { text-align: center; min-height: 1.4em; }
+.mu-info { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.mu-chip { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--edge); background: var(--card); font-size: .88rem; color: var(--muted); }
+.mu-chip.p1 { border-color: var(--accent); color: var(--accent); }
+/* Mühle */
+.mu-board { position: relative; width: min(100%, 460px); aspect-ratio: 1; background: var(--card); border: 1px solid var(--edge); border-radius: 18px; color: var(--muted); }
+.mu-svg, .mu-svg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mu-pt { position: absolute; width: 11%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--edge2); background: var(--paper); padding: 0; cursor: default; transition: transform .15s, box-shadow .15s; }
+.mu-pt:not(.s1):not(.s2) { width: 5%; background: var(--muted); border-color: transparent; opacity: .6; }
+.mu-pt.tgt { width: 9%; opacity: 1; background: color-mix(in srgb, var(--accent) 35%, var(--paper)); border: 2px dashed var(--accent); cursor: pointer; }
+.mu-pt.s1 { background: var(--accent); border-color: color-mix(in srgb, var(--accent) 60%, #000); }
+.mu-pt.s2 { background: var(--ink); border-color: var(--paper); }
+.mu-pt.can { cursor: pointer; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.mu-pt.sel { box-shadow: 0 0 0 4px var(--accent); transform: translate(-50%, -50%) scale(1.1); }
+.mu-pt.rem { cursor: pointer; box-shadow: 0 0 0 4px #E5484D; animation: kPulse 1s infinite; }
+.mu-pt.last:not(.tgt) { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 2px; }
+/* Dame */
+.dm-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(100%, 480px); aspect-ratio: 1; border: 3px solid var(--edge2); border-radius: 10px; overflow: hidden; }
+.dm-sq { position: relative; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; min-width: 0; min-height: 0; cursor: default; }
+.dm-sq.lt { background: color-mix(in srgb, var(--card2) 70%, var(--paper)); }
+.dm-sq.dk { background: color-mix(in srgb, var(--accent) 45%, #222); }
+.dm-sq.last { box-shadow: inset 0 0 0 100px rgba(255,255,255,.12); }
+.dm-sq.sel { box-shadow: inset 0 0 0 3px #fff; }
+.dm-sq.via { box-shadow: inset 0 0 0 3px #FFD166; }
+.dm-sq.tgt { cursor: pointer; }
+.dm-sq.tgt::after { content: ''; width: 28%; height: 28%; border-radius: 50%; background: rgba(255,255,255,.75); position: absolute; }
+.dm-pc { width: 78%; height: 78%; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: min(5.5vw, 26px); line-height: 1; box-shadow: 0 2px 4px rgba(0,0,0,.4), inset 0 0 0 3px rgba(0,0,0,.12); }
+.dm-pc.p1 { background: #f4f1ea; color: #b8860b; }
+.dm-pc.p2 { background: #2b2f38; color: #f2c14e; box-shadow: 0 2px 4px rgba(0,0,0,.5), inset 0 0 0 3px rgba(255,255,255,.1); }
+.dm-table.myturn .dm-pc.can { box-shadow: 0 0 0 3px #fff, 0 2px 4px rgba(0,0,0,.4); cursor: pointer; }
+.dm-sq:not(:disabled) { cursor: pointer; }
+/* Solitär */
+.so-board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: min(100%, 420px); padding: 12px; border-radius: 20px; background: var(--card); border: 1px solid var(--edge); box-sizing: border-box; }
+.so-x { aspect-ratio: 1; }
+.so-hole { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--edge2); background: var(--card2); padding: 0; display: flex; align-items: center; justify-content: center; min-width: 0; cursor: default; transition: transform .12s; }
+.so-hole i { width: 74%; height: 74%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 40%, #fff), var(--accent)); box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.so-hole:not(:disabled) { cursor: pointer; }
+.so-hole.peg:not(:disabled):hover { transform: scale(1.08); }
+.so-hole.sel { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
+.so-hole.tgt { border-color: var(--accent); border-style: dashed; background: color-mix(in srgb, var(--accent) 18%, var(--card2)); }
+.so-hole.hf { box-shadow: 0 0 0 4px #FFD166; }
+.so-hole.ht { background: color-mix(in srgb, #FFD166 40%, var(--card2)); border-color: #FFD166; }
+.so-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+/* Kachel-Bilder */
+.k-art-mu { position: relative; display: block; width: 52px; height: 52px; border: 2px solid var(--muted); box-sizing: border-box; }
+.k-art-mu::before { content: ''; position: absolute; inset: 11px; border: 2px solid var(--muted); }
+.k-art-mu i { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+.k-art-mu i:nth-child(1) { left: 0; } .k-art-mu i:nth-child(2) { left: 50%; } .k-art-mu i:nth-child(3) { left: 100%; background: #2c3340; }
+.k-art-dm { display: flex; gap: 6px; }
+.k-art-dm i { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 16px; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.k-art-dm .p1 { background: #f4f1ea; } .k-art-dm .p2 { background: #2b2f38; color: #f2c14e; }
+.k-art-so { display: grid; grid-template-columns: repeat(3, 12px); gap: 4px; }
+.k-art-so i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+.k-art-so i.on { background: var(--accent); border-color: var(--accent); }
+/*/BRX:brett2*/
 /*BRX:effekte*/
 /* ===== Etappe 29: Effekte für alle Spiele (bei „Weniger Animation“ aus) ===== */
 :root:not(.fx-off) .prompt { animation: fxIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -20027,6 +20085,7 @@ function cnKey(code, back) {
 //  Etappe 36: Kniffel, Schnapsen, Quartett (01.12.2026)
 //  Wertung: 'kniffel_*', 'schnapsen_*', 'quartett_*' (Punkte, nur bei Sieg).
 // ==================================================================
+const klEnd = (box, el) => { el.classList.add('cn-fix'); box.append(el); };
 const klWait = ms => new Promise(res => setTimeout(res, ms));
 
 // ==================================================================
@@ -20179,7 +20238,7 @@ function knGame(seed, d = 'm', opt = {}) {
     }
     const rank = P.map((q, i) => [q.n, T[i]]).sort((a, b) => b[1] - a[1]).map(([n, t], i) => `${i + 1}. ${n}: ${t}`).join(' · ');
     say(rank);
-    wrap.append(brEndCard(win.length > 1 ? bT('Unentschieden!', 'Draw!') : bT(`${win[0].n} gewinnt!`, `${win[0].n} wins!`), () => knGame(newSeed(), d, opt), rank));
+    klEnd(wrap, brEndCard(win.length > 1 ? bT('Unentschieden!', 'Draw!') : bT(`${win[0].n} gewinnt!`, `${win[0].n} wins!`), () => knGame(newSeed(), d, opt), rank));
   }
   document.onkeydown = e => {
     if (!me() || S.run !== run) return;
@@ -20325,7 +20384,7 @@ function snGame(seed, d = 'm', opt = {}) {
     render(); say(txt);
     brSfx(w === 0 ? 'ok' : 'click');
     if (gp[0] >= goal) return setTimeout(() => !run.dead && finish(fullKey('schnapsen', d), { s: goal === 1 ? 60 + pts * 30 + eyes[0] : 100 + (goal - gp[1]) * 30, extra: goal === 1 ? txt : bT(`Bummerl ${gp[0]} : ${gp[1]}`, `Bummerl ${gp[0]} : ${gp[1]}`) }, seed), 1700);
-    if (gp[1] >= goal) box.append(brEndCard(bT('Robo gewinnt.', 'Robo wins.'), () => snGame(newSeed(), d, opt), txt));
+    if (gp[1] >= goal) klEnd(box, brEndCard(bT('Robo gewinnt.', 'Robo wins.'), () => snGame(newSeed(), d, opt), txt));
   }
   function aiLead() {
     const p = 1;
@@ -20468,7 +20527,7 @@ function qtGame(seed, d = 'm', opt = {}) {
       say(bT(`Gewonnen: ${a} : ${b} Karten!`, `You won: ${a} : ${b} cards!`)); brSfx('ok');
       return setTimeout(() => !run.dead && finish(fullKey('quartett', d), { s: a * 10 + Math.max(0, 300 - rounds * 5), extra: bT(`${deck.n}: ${a} : ${b} Karten in ${rounds} Runden`, `${deck.n}: ${a} : ${b} cards in ${rounds} rounds`) }, seed), 1300);
     }
-    box.append(brEndCard(a === b ? bT('Unentschieden!', 'Draw!') : bT('Robo gewinnt.', 'Robo wins.'), () => qtGame(newSeed(), d, opt), bT(`${a} : ${b} Karten nach ${rounds} Runden`, `${a} : ${b} cards after ${rounds} rounds`)));
+    klEnd(box, brEndCard(a === b ? bT('Unentschieden!', 'Draw!') : bT('Robo gewinnt.', 'Robo wins.'), () => qtGame(newSeed(), d, opt), bT(`${a} : ${b} Karten nach ${rounds} Runden`, `${a} : ${b} cards after ${rounds} rounds`)));
   }
   stage.replaceChildren(box); render(); step();
 }
@@ -20503,6 +20562,456 @@ function qtGame(seed, d = 'm', opt = {}) {
   renderCards();
 }
 /*/BRX:klassik*/
+/*BRX:brett2*/
+// ==================================================================
+//  Etappe 37: Mühle, Dame, Solitär (01.12.2026)
+//  Wertung: 'muehle_*', 'dame_*', 'solitaer_*' (Punkte, nur bei Sieg bzw. gutem Ergebnis).
+// ==================================================================
+
+// ==================================================================
+//  Mühle (9 Steine: setzen, ziehen, springen)
+// ==================================================================
+const MU_XY = [], MU_ADJ = Array.from({ length: 24 }, () => []), MU_MILLS = [];
+{
+  for (let k = 0; k < 3; k++) { const lo = k, hi = 6 - k, m = 3; MU_XY.push([lo, lo], [m, lo], [hi, lo], [hi, m], [hi, hi], [m, hi], [lo, hi], [lo, m]); }
+  const link = (a, b) => { MU_ADJ[a].push(b); MU_ADJ[b].push(a); };
+  for (let k = 0; k < 3; k++) {
+    for (let i = 0; i < 8; i++) link(8 * k + i, 8 * k + (i + 1) % 8);
+    for (const s of [0, 2, 4, 6]) MU_MILLS.push([8 * k + s, 8 * k + s + 1, 8 * k + (s + 2) % 8]);
+  }
+  for (const i of [1, 3, 5, 7]) { link(i, 8 + i); link(8 + i, 16 + i); MU_MILLS.push([i, 8 + i, 16 + i]); }
+}
+const MU_MO = Array.from({ length: 24 }, (_, i) => MU_MILLS.filter(m => m.includes(i)));
+const muCnt = (b, p) => { let n = 0; for (let i = 0; i < 24; i++) if (b[i] === p) n++; return n; };
+const muInMill = (b, i, p) => MU_MO[i].some(m => m.every(j => b[j] === p));
+function muGen(S, p) {
+  const o = 3 - p, b = S.b, res = [];
+  const add = (f, t) => {
+    const nb = b.slice(); if (f >= 0) nb[f] = 0; nb[t] = p;
+    if (!muInMill(nb, t, p)) return res.push({ f, t, r: -1 });
+    const opp = []; for (let i = 0; i < 24; i++) if (nb[i] === o) opp.push(i);
+    if (!opp.length) return res.push({ f, t, r: -1 });
+    let free = opp.filter(i => !muInMill(nb, i, o)); if (!free.length) free = opp;
+    free.forEach(r => res.push({ f, t, r }));
+  };
+  if (S.h[p] > 0) { for (let i = 0; i < 24; i++) if (!b[i]) add(-1, i); }
+  else if (muCnt(b, p) === 3) { for (let f = 0; f < 24; f++) if (b[f] === p) for (let t = 0; t < 24; t++) if (!b[t]) add(f, t); }
+  else for (let f = 0; f < 24; f++) if (b[f] === p) for (const t of MU_ADJ[f]) if (!b[t]) add(f, t);
+  return res;
+}
+function muApply(S, p, m) {
+  const nb = S.b.slice(), h = S.h.slice();
+  if (m.f < 0) h[p]--; else nb[m.f] = 0;
+  nb[m.t] = p; if (m.r >= 0) nb[m.r] = 0;
+  return { b: nb, h };
+}
+const muLost = (S, p) => S.h[p] === 0 && (muCnt(S.b, p) < 3 || !muGen(S, p).length);
+function muEval(S, p) {
+  const o = 3 - p, b = S.b;
+  let mob = 0, two = 0;
+  for (let i = 0; i < 24; i++) if (b[i] && !S.h[1] && !S.h[2]) for (const j of MU_ADJ[i]) if (!b[j]) mob += b[i] === p ? 1 : -1;
+  for (const m of MU_MILLS) {
+    const a = m.filter(j => b[j] === p).length, c = m.filter(j => b[j] === o).length, e = m.filter(j => !b[j]).length;
+    if (e === 1 && a === 2) two += 1; else if (e === 1 && c === 2) two -= 1;
+  }
+  return ((muCnt(b, p) + S.h[p]) - (muCnt(b, o) + S.h[o])) * 12 + mob * 1.5 + two * 3;
+}
+function muSearch(S, p, depth, alpha, beta) {
+  if (muLost(S, p)) return -9000 - depth;
+  if (depth === 0) return muEval(S, p);
+  const mv = muGen(S, p).sort((a, b) => (b.r >= 0) - (a.r >= 0));
+  let best = -1e9;
+  for (const m of mv) {
+    const v = -muSearch(muApply(S, p, m), 3 - p, depth - 1, -beta, -alpha);
+    if (v > best) best = v; if (v > alpha) alpha = v; if (alpha >= beta) break;
+  }
+  return best;
+}
+function muAI(S, p, d) {
+  const mv = muGen(S, p); if (!mv.length) return null;
+  if (d === 'l' && Math.random() < .45) return mv[Math.floor(Math.random() * mv.length)];
+  const depth = d === 'l' ? 1 : d === 'm' ? 3 : (S.h[1] + S.h[2] > 0 ? 4 : 5);
+  mv.sort((a, b) => (b.r >= 0) - (a.r >= 0));
+  let best = mv[0], bv = -1e9, alpha = -1e9;
+  for (const m of mv) {
+    const v = -muSearch(muApply(S, p, m), 3 - p, depth - 1, -1e9, -alpha) + Math.random() * .4;
+    if (v > bv) { bv = v; best = m; } if (v > alpha) alpha = v;
+  }
+  return best;
+}
+
+function muGame(seed, d = 'm') {
+  const run = openPlay('Mühle', d);
+  document.onkeydown = null;
+  let S = { b: Array(24).fill(0), h: [0, 9, 9] }, turn = 1, sel = -1, pend = null, over = false, busy = false, plies = 0, last = -1;
+  const msg = h('div', { class: 'uno-msg mu-msg' }), pts = h('div', { class: 'mu-pts' }), info = h('div', { class: 'mu-info' });
+  const board = h('div', { class: 'mu-board' }, h('div', { class: 'mu-svg' }), pts);
+  const svgLines = [0, 1, 2].map(k => `<rect x="${k}" y="${k}" width="${6 - 2 * k}" height="${6 - 2 * k}"/>`).join('') + '<path d="M3 0V2M3 4V6M0 3H2M4 3H6"/>';
+  board.firstChild.innerHTML = `<svg viewBox="-.5 -.5 7 7" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".07" stroke-linejoin="round">${svgLines}</g></svg>`;
+  const box = h('div', { class: 'mu-table' }, info, msg, board);
+  const say = t => kSay(msg, t);
+  const phaseMsg = () => S.h[1] > 0 ? bT(`Setze einen Stein (noch ${S.h[1]}).`, `Place a stone (${S.h[1]} left).`)
+    : muCnt(S.b, 1) === 3 ? bT('Nur noch 3 Steine: Du darfst springen!', 'Only 3 stones: you can fly!') : bT('Schiebe einen Stein auf einen freien Nachbarpunkt.', 'Slide a stone to a free neighbouring point.');
+
+  function render() {
+    const my = turn === 1 && !over && !busy, mv = my ? muGen(S, 1) : [];
+    const tgt = new Set(), selbl = new Set(), rem = new Set(pend ? pend.opts : []);
+    if (my && !pend) {
+      if (S.h[1] > 0) mv.forEach(m => tgt.add(m.t));
+      else if (sel >= 0) mv.filter(m => m.f === sel).forEach(m => tgt.add(m.t));
+      else mv.forEach(m => selbl.add(m.f));
+    }
+    pts.replaceChildren(...MU_XY.map(([x, y], i) => {
+      const v = S.b[i], can = tgt.has(i) || selbl.has(i) || rem.has(i) || (my && !pend && v === 1 && sel >= 0 && i !== sel && mv.some(m => m.f === i));
+      return h('button', { type: 'button', class: 'mu-pt' + (v ? ' s' + v : '') + (sel === i ? ' sel' : '') + (tgt.has(i) ? ' tgt' : '') + (rem.has(i) ? ' rem' : '') + (selbl.has(i) ? ' can' : '') + (last === i ? ' last' : ''),
+        style: `left:${(x / 7 + .0714) * 100}%;top:${(y / 7 + .0714) * 100}%`, disabled: !can && !(pend && rem.has(i)), 'aria-label': bT(`Punkt ${i + 1}`, `Point ${i + 1}`) + (v ? (v === 1 ? bT(', dein Stein', ', your stone') : ', Robo') : ''),
+        onclick: () => click(i) });
+    }));
+    info.replaceChildren(h('span', { class: 'mu-chip p1' }, bT(`Du: ${muCnt(S.b, 1)} + ${S.h[1]} zu setzen`, `You: ${muCnt(S.b, 1)} + ${S.h[1]} to place`)),
+      h('span', { class: 'mu-chip p2' }, bT(`Robo: ${muCnt(S.b, 2)} + ${S.h[2]} zu setzen`, `Robo: ${muCnt(S.b, 2)} + ${S.h[2]} to place`)));
+    box.classList.toggle('myturn', my);
+  }
+  function click(i) {
+    if (turn !== 1 || over || busy) return;
+    if (pend) { if (!pend.opts.includes(i)) return; S.b[i] = 0; pend = null; brSfx('ok'); return endTurn(); }
+    const mv = muGen(S, 1);
+    if (S.h[1] > 0) { const c = mv.filter(m => m.t === i); return c.length && doHuman(c); }
+    if (S.b[i] === 1 && mv.some(m => m.f === i)) { sel = i; brSfx('click'); return render(); }
+    if (sel >= 0) { const c = mv.filter(m => m.f === sel && m.t === i); if (c.length) doHuman(c); }
+  }
+  function doHuman(c) {
+    const m = c[0];
+    if (m.f < 0) S.h[1]--; else S.b[m.f] = 0;
+    S.b[m.t] = 1; last = m.t; sel = -1; brSfx('click');
+    if (m.r >= 0) { pend = { opts: c.map(x => x.r) }; say(bT('Mühle! Tippe einen Stein von Robo zum Entfernen an.', 'Mill! Tap one of Robo’s stones to remove it.')); brSfx('ok'); return render(); }
+    endTurn();
+  }
+  function endTurn() {
+    plies++; sel = -1; turn = 3 - turn; render();
+    if (muLost(S, turn)) return finishGame(3 - turn);
+    if (plies >= 160) return finishGame(0);
+    if (turn === 2) { busy = true; say(bT('Robo überlegt …', 'Robo is thinking …')); return setTimeout(aiMove, 650); }
+    say(phaseMsg());
+  }
+  function aiMove() {
+    if (run.dead || over) return;
+    const m = muAI(S, 2, d); busy = false;
+    if (!m) return finishGame(1);
+    if (m.f < 0) S.h[2]--; else S.b[m.f] = 0;
+    S.b[m.t] = 2; last = m.t; brSfx('click'); render();
+    if (m.r >= 0) {
+      busy = true; say(bT('Robo schließt eine Mühle!', 'Robo closes a mill!'));
+      return setTimeout(() => { if (run.dead) return; busy = false; S.b[m.r] = 0; brSfx('ok'); endTurn(); }, 800);
+    }
+    endTurn();
+  }
+  function finishGame(w) {
+    over = true; busy = false; render();
+    if (w === 1) {
+      const pts2 = 200 + muCnt(S.b, 1) * 20 + Math.max(0, 300 - plies * 3);
+      say(bT('Gewonnen!', 'You won!')); brSfx('ok');
+      return setTimeout(() => !run.dead && finish(fullKey('muehle', d), { s: pts2, extra: bT(`${muCnt(S.b, 1)} Steine übrig nach ${Math.ceil(plies / 2)} Zügen`, `${muCnt(S.b, 1)} stones left after ${Math.ceil(plies / 2)} moves`) }, seed), 1200);
+    }
+    klEnd(box, brEndCard(w === 0 ? bT('Remis.', 'Draw.') : bT('Robo gewinnt.', 'Robo wins.'), () => muGame(newSeed(), d),
+      w === 0 ? bT('Nach 80 Zügen pro Seite ohne Sieger.', 'No winner after 80 moves each.') : (S.h[1] === 0 && muCnt(S.b, 1) < 3 ? bT('Du hast nur noch 2 Steine.', 'You have only 2 stones left.') : bT('Du kannst dich nicht mehr bewegen.', 'You can no longer move.'))));
+  }
+  stage.replaceChildren(box); render(); say(bT('Du beginnst. ', 'You start. ') + phaseMsg());
+}
+
+// ==================================================================
+//  Dame (russische Regeln: Schlagzwang, Damen fliegen, Steine schlagen auch rückwärts)
+// ==================================================================
+const DM_DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+const dmOwn = v => v === 1 || v === 3 ? 1 : v ? 2 : 0;
+const dmIn = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+function dmCapOpts(bb, pos, king, caps, p) { // mögliche Schläge von pos: [{m, lands}]
+  const res = [], r0 = pos >> 3, c0 = pos & 7;
+  for (const [dr, dc] of DM_DIRS) {
+    if (!king) {
+      const r2 = r0 + 2 * dr, c2 = c0 + 2 * dc; if (!dmIn(r2, c2)) continue;
+      const m = (r0 + dr) * 8 + c0 + dc, l = r2 * 8 + c2;
+      if (dmOwn(bb[m]) === 3 - p && !caps.includes(m) && bb[l] === 0) res.push({ m, lands: [l] });
+    } else {
+      let r = r0 + dr, c = c0 + dc;
+      while (dmIn(r, c) && bb[r * 8 + c] === 0) { r += dr; c += dc; }
+      if (!dmIn(r, c)) continue;
+      const m = r * 8 + c; if (dmOwn(bb[m]) !== 3 - p || caps.includes(m)) continue;
+      const lands = []; let lr = r + dr, lc = c + dc;
+      while (dmIn(lr, lc) && bb[lr * 8 + lc] === 0) { lands.push(lr * 8 + lc); lr += dr; lc += dc; }
+      if (lands.length) res.push({ m, lands });
+    }
+  }
+  return res;
+}
+function dmCaps(b, from) {
+  const p = dmOwn(b[from]), bb = b.slice(); bb[from] = 0;
+  const out = [];
+  (function rec(pos, king, caps, path) {
+    const opts = dmCapOpts(bb, pos, king, caps, p);
+    if (!opts.length) { if (caps.length) out.push({ from, to: pos, path, caps, king, cap: true }); return; }
+    for (const { m, lands } of opts) {
+      const nc = [...caps, m];
+      let use = lands;
+      if (king) { const more = lands.filter(l => dmCapOpts(bb, l, true, nc, p).length); if (more.length) use = more; }
+      for (const l of use) rec(l, king || (p === 1 ? l >> 3 === 0 : l >> 3 === 7), nc, [...path, l]);
+    }
+  })(from, dmKing(b[from]), [], []);
+  return out;
+}
+const dmKing = v => v >= 3;
+function dmMoves(b, p) {
+  const caps = [];
+  for (let s = 0; s < 64; s++) if (dmOwn(b[s]) === p) caps.push(...dmCaps(b, s));
+  if (caps.length) return caps;
+  const res = [];
+  for (let s = 0; s < 64; s++) {
+    if (dmOwn(b[s]) !== p) continue;
+    const r0 = s >> 3, c0 = s & 7, king = dmKing(b[s]);
+    for (const [dr, dc] of DM_DIRS) {
+      if (!king && dr !== (p === 1 ? -1 : 1)) continue;
+      let r = r0 + dr, c = c0 + dc;
+      while (dmIn(r, c) && b[r * 8 + c] === 0) { res.push({ from: s, to: r * 8 + c, path: [r * 8 + c], caps: [], king, cap: false }); if (!king) break; r += dr; c += dc; }
+    }
+  }
+  return res;
+}
+function dmApply(b, m) {
+  const nb = b.slice(), v = nb[m.from], p = dmOwn(v);
+  nb[m.from] = 0; m.caps.forEach(c => nb[c] = 0);
+  const promote = m.king || (p === 1 ? m.to >> 3 === 0 : m.to >> 3 === 7);
+  nb[m.to] = promote ? (p === 1 ? 3 : 4) : v;
+  return nb;
+}
+function dmEval(b, p) {
+  let e = 0;
+  for (let s = 0; s < 64; s++) {
+    const v = b[s]; if (!v) continue;
+    const o = dmOwn(v), r = s >> 3, c = s & 7, sg = o === p ? 1 : -1;
+    let x = dmKing(v) ? 330 : 100 + (o === 1 ? 7 - r : r) * 4;
+    if (c === 0 || c === 7) x += 2;
+    if (r >= 2 && r <= 5 && c >= 2 && c <= 5) x += 2;
+    e += sg * x;
+  }
+  return e;
+}
+function dmSearch(b, p, depth, alpha, beta) {
+  const mv = dmMoves(b, p);
+  if (!mv.length) return -50000 - depth;
+  if (depth === 0) return dmEval(b, p);
+  mv.sort((x, y) => y.caps.length - x.caps.length);
+  let best = -1e9;
+  for (const m of mv) {
+    const v = -dmSearch(dmApply(b, m), 3 - p, depth - 1, -beta, -alpha);
+    if (v > best) best = v; if (v > alpha) alpha = v; if (alpha >= beta) break;
+  }
+  return best;
+}
+function dmAI(b, p, d) {
+  const mv = dmMoves(b, p); if (!mv.length) return null;
+  if (d === 'l' && Math.random() < .35) return mv[Math.floor(Math.random() * mv.length)];
+  const depth = d === 'l' ? 2 : d === 'm' ? 4 : 6;
+  let best = mv[0], bv = -1e9, alpha = -1e9;
+  for (const m of mv.sort((x, y) => y.caps.length - x.caps.length)) {
+    const v = -dmSearch(dmApply(b, m), 3 - p, depth - 1, -1e9, -alpha) + Math.random() * 1.5;
+    if (v > bv) { bv = v; best = m; } if (v > alpha) alpha = v;
+  }
+  return best;
+}
+function dameGame(seed, d = 'm') {
+  const run = openPlay('Dame', d);
+  document.onkeydown = null;
+  let b = Array(64).fill(0);
+  for (let s = 0; s < 64; s++) { const r = s >> 3, c = s & 7; if ((r + c) % 2 === 1) { if (r < 3) b[s] = 2; else if (r > 4) b[s] = 1; } }
+  let turn = 1, sel = -1, path = [], over = false, busy = false, plies = 0, quiet = 0, lastMv = null;
+  const msg = h('div', { class: 'uno-msg dm-msg' }), info = h('div', { class: 'mu-info' }), grid = h('div', { class: 'dm-board' });
+  const box = h('div', { class: 'dm-table' }, info, msg, grid);
+  const say = t => kSay(msg, t);
+  const cnt = p => b.filter(v => dmOwn(v) === p).length;
+  const myMoves = () => turn === 1 && !over && !busy ? dmMoves(b, 1) : [];
+  function render() {
+    const mv = myMoves(), selable = new Set(mv.map(m => m.from));
+    const cands = sel >= 0 ? mv.filter(m => m.from === sel && path.every((q, i) => m.path[i] === q)) : [];
+    const nxt = new Set(cands.map(m => m.path[path.length]));
+    grid.replaceChildren(...Array.from({ length: 64 }, (_, s) => {
+      const r = s >> 3, c = s & 7, v = b[s], dark = (r + c) % 2 === 1;
+      const cls = 'dm-sq ' + (dark ? 'dk' : 'lt') + (sel === s ? ' sel' : '') + (nxt.has(s) ? ' tgt' : '') + (path.includes(s) ? ' via' : '') + (lastMv && (lastMv.from === s || lastMv.to === s) ? ' last' : '');
+      const piece = v ? h('i', { class: 'dm-pc p' + dmOwn(v) + (dmKing(v) ? ' k' : '') + (selable.has(s) && sel < 0 ? ' can' : '') }, dmKing(v) ? '♛' : '') : null;
+      const active = dark && (nxt.has(s) || (selable.has(s) && !(sel >= 0 && path.length)));
+      return h('button', { type: 'button', class: cls, disabled: !active, 'aria-label': bT(`Feld ${'abcdefgh'[c]}${8 - r}`, `Square ${'abcdefgh'[c]}${8 - r}`) + (v ? (dmOwn(v) === 1 ? bT(', dein ', ', your ') : ', Robo ') + (dmKing(v) ? bT('Dame', 'king') : bT('Stein', 'man')) : ''), onclick: () => click(s) }, piece);
+    }));
+    info.replaceChildren(h('span', { class: 'mu-chip p1' }, bT(`Du: ${cnt(1)}`, `You: ${cnt(1)}`)), h('span', { class: 'mu-chip p2' }, `Robo: ${cnt(2)}`));
+    box.classList.toggle('myturn', mv.length > 0);
+  }
+  function click(s) {
+    const mv = myMoves(); if (!mv.length) return;
+    if (sel >= 0) {
+      const cands = mv.filter(m => m.from === sel && path.every((q, i) => m.path[i] === q));
+      const ext = cands.filter(m => m.path[path.length] === s);
+      if (ext.length) {
+        const full = ext.find(m => m.path.length === path.length + 1);
+        if (full) return play(full);
+        path = [...path, s]; brSfx('click'); say(bT('Weiter schlagen!', 'Keep capturing!')); return render();
+      }
+      if (path.length) return;
+    }
+    if (mv.some(m => m.from === s)) { sel = s; path = []; brSfx('click'); return render(); }
+    sel = -1; path = []; render();
+  }
+  function play(m) {
+    b = dmApply(b, m); lastMv = m; sel = -1; path = []; plies++;
+    quiet = m.cap || !m.king ? 0 : quiet + 1;
+    brSfx(m.cap ? 'ok' : 'click');
+    turn = 3 - turn; render();
+    if (!dmMoves(b, turn).length) return end(3 - turn);
+    if (quiet >= 30) return end(0);
+    if (turn === 2) { busy = true; say(bT('Robo überlegt …', 'Robo is thinking …')); return setTimeout(aiMove, 600); }
+    const forced = dmMoves(b, 1).some(x => x.cap);
+    say(forced ? bT('Du bist dran – du musst schlagen!', 'Your turn – you must capture!') : bT('Du bist dran.', 'Your turn.'));
+  }
+  function aiMove() {
+    if (run.dead || over) return;
+    busy = false;
+    const m = dmAI(b, 2, d); if (!m) return end(1);
+    play(m);
+  }
+  function end(w) {
+    over = true; busy = false; render();
+    if (w === 1) {
+      const s = 200 + cnt(1) * 15 + Math.max(0, 300 - plies * 2);
+      say(bT('Gewonnen!', 'You won!')); brSfx('ok');
+      return setTimeout(() => !run.dead && finish(fullKey('dame', d), { s, extra: bT(`${cnt(1)} Steine übrig nach ${Math.ceil(plies / 2)} Zügen`, `${cnt(1)} pieces left after ${Math.ceil(plies / 2)} moves`) }, seed), 1200);
+    }
+    klEnd(box, brEndCard(w === 0 ? bT('Remis.', 'Draw.') : bT('Robo gewinnt.', 'Robo wins.'), () => dameGame(newSeed(), d), w === 0 ? bT('30 Züge ohne Schlag oder Steinzug.', '30 plies without a capture or man move.') : bT('Du hast keine Züge mehr.', 'You have no moves left.')));
+  }
+  stage.replaceChildren(box); render(); say(bT('Du beginnst (unten). Schlagen ist Pflicht, Damen ziehen beliebig weit.', 'You start (bottom). Captures are mandatory, kings move any distance.'));
+}
+
+// ==================================================================
+//  Solitär (33 Löcher) mit Rückgängig und Tipp
+// ==================================================================
+const SO_SHAPE = ['  xxx  ', '  xxx  ', 'xxxxxxx', 'xxxxxxx', 'xxxxxxx', '  xxx  ', '  xxx  '];
+const SO_OK = SO_SHAPE.join('').split('').map(c => c === 'x');
+function soMoves(b) {
+  const res = [];
+  for (let s = 0; s < 49; s++) {
+    if (b[s] !== 1) continue;
+    const r = s / 7 | 0, c = s % 7;
+    for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      const r2 = r + 2 * dr, c2 = c + 2 * dc; if (r2 < 0 || r2 > 6 || c2 < 0 || c2 > 6) continue;
+      const m = (r + dr) * 7 + c + dc, t = r2 * 7 + c2;
+      if (SO_OK[t] && b[m] === 1 && b[t] === 0) res.push({ f: s, m, t });
+    }
+  }
+  return res;
+}
+function soSolve(b0, cap = 350000) {
+  const seen = new Set(); let nodes = 0;
+  const key = a => { let k = ''; for (let i = 0; i < 49; i++) if (SO_OK[i]) k += a[i]; return k; };
+  function dfs(a, n) {
+    if (n === 1) return [];
+    if (++nodes > cap) return null;
+    const k = key(a); if (seen.has(k)) return null; seen.add(k);
+    const mv = soMoves(a);
+    for (const mm of mv) {
+      a[mm.f] = 0; a[mm.m] = 0; a[mm.t] = 1;
+      const r = dfs(a, n - 1);
+      a[mm.f] = 1; a[mm.m] = 1; a[mm.t] = 0;
+      if (r) { r.unshift(mm); return r; }
+      if (nodes > cap) return null;
+    }
+    return null;
+  }
+  return dfs(b0.slice(), b0.filter(v => v === 1).length);
+}
+function solitaerGame(seed, d = 'm') {
+  const run = openPlay('Solitär', d);
+  document.onkeydown = null;
+  let b = SO_OK.map((ok, i) => ok ? (i === 24 ? 0 : 1) : -1);
+  const hist = []; let sel = -1, hint = null, done = false;
+  const msg = h('div', { class: 'uno-msg so-msg' }), grid = h('div', { class: 'so-board' }), acts = h('div', { class: 'so-acts' }), info = h('div', { class: 'mu-info' });
+  const box = h('div', { class: 'so-table' }, info, msg, grid, acts);
+  const say = t => kSay(msg, t);
+  const left = () => b.filter(v => v === 1).length;
+  function render() {
+    const mv = done ? [] : soMoves(b), tg = new Set(sel >= 0 ? mv.filter(m => m.f === sel).map(m => m.t) : []), fr = new Set(mv.map(m => m.f));
+    grid.replaceChildren(...b.map((v, s) => {
+      if (v < 0) return h('span', { class: 'so-x' });
+      const ok = !done && (tg.has(s) || (v === 1 && fr.has(s)));
+      return h('button', { type: 'button', class: 'so-hole' + (v === 1 ? ' peg' : '') + (sel === s ? ' sel' : '') + (tg.has(s) ? ' tgt' : '') + (hint && (hint.f === s) ? ' hf' : '') + (hint && hint.t === s ? ' ht' : ''),
+        disabled: !ok, 'aria-label': bT(`Reihe ${(s / 7 | 0) + 1}, Spalte ${s % 7 + 1}`, `Row ${(s / 7 | 0) + 1}, column ${s % 7 + 1}`) + (v === 1 ? bT(', Stein', ', peg') : bT(', leer', ', empty')), onclick: () => click(s) }, v === 1 ? h('i') : null);
+    }));
+    info.replaceChildren(h('span', { class: 'mu-chip p1' }, bT(`Steine: ${left()}`, `Pegs: ${left()}`)), h('span', { class: 'mu-chip' }, bT(`Züge: ${hist.length}`, `Moves: ${hist.length}`)));
+    acts.replaceChildren(
+      h('button', { type: 'button', class: 'btn ghost', disabled: !hist.length || done, onclick: undo }, bT('↶ Zurück', '↶ Undo')),
+      h('button', { type: 'button', class: 'btn ghost', disabled: done, onclick: tip }, bT('💡 Tipp', '💡 Hint')),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => solitaerGame(newSeed(), d) }, bT('Neu', 'Restart')));
+  }
+  function click(s) {
+    if (done) return;
+    const mv = soMoves(b);
+    if (sel >= 0) { const m = mv.find(x => x.f === sel && x.t === s); if (m) return move(m); }
+    if (b[s] === 1 && mv.some(x => x.f === s)) { sel = sel === s ? -1 : s; brSfx('click'); return render(); }
+    sel = -1; render();
+  }
+  function move(m) {
+    hist.push(b.slice()); b[m.f] = 0; b[m.m] = 0; b[m.t] = 1; sel = -1; hint = null; brSfx('ok');
+    render();
+    if (!soMoves(b).length) return end();
+    say(bT(`${left()} Steine übrig.`, `${left()} pegs left.`));
+  }
+  function undo() { if (!hist.length) return; b = hist.pop(); sel = -1; hint = null; render(); say(bT('Zug zurückgenommen.', 'Move undone.')); }
+  function tip() {
+    say(bT('Ich suche …', 'Searching …'));
+    setTimeout(() => {
+      if (run.dead) return;
+      const sol = soSolve(b);
+      if (sol && sol.length) { hint = sol[0]; sel = -1; render(); say(bT('Tipp: Springe mit dem markierten Stein auf das markierte Loch.', 'Hint: jump the marked peg to the marked hole.')); }
+      else say(bT('Von hier aus finde ich keinen Weg zu einem einzigen Stein. Mach einen Zug zurück!', 'I can’t find a way to a single peg from here. Undo a move!'));
+    }, 30);
+  }
+  function end() {
+    done = true; const n = left(); render();
+    if (n <= 5) {
+      const s = (6 - n) * 50 + (n === 1 ? 100 : 0) + (n === 1 && b[24] === 1 ? 100 : 0) + Math.max(0, 100 - hist.length);
+      say(n === 1 ? bT('Perfekt! Nur noch ein Stein' + (b[24] === 1 ? ' – sogar in der Mitte!' : '.'), 'Perfect! One peg left' + (b[24] === 1 ? ' – even in the centre!' : '.')) : bT(`Nur noch ${n} Steine!`, `Only ${n} pegs left!`)); brSfx('ok');
+      return setTimeout(() => !run.dead && finish(fullKey('solitaer', d), { s, extra: bT(`${n} Steine übrig in ${hist.length} Zügen`, `${n} pegs left in ${hist.length} moves`) }, seed), 1300);
+    }
+    say(bT(`${n} Steine übrig.`, `${n} pegs left.`));
+    klEnd(box, brEndCard(bT(`Noch ${n} Steine – das geht besser!`, `${n} pegs left – you can do better!`), () => solitaerGame(newSeed(), d), bT('Ziel: nur ein Stein, am besten in der Mitte. Ab 5 Steinen oder weniger gibt es Punkte.', 'Goal: a single peg, ideally in the centre. 5 pegs or fewer score points.')));
+  }
+  stage.replaceChildren(box); render(); say(bT('Tippe einen Stein, dann das Loch dahinter: Er springt über einen Nachbarn und entfernt ihn.', 'Tap a peg, then the hole beyond: it jumps a neighbour and removes it.'));
+}
+
+// ==================================================================
+//  Registrierung
+// ==================================================================
+{
+  Object.assign(KEYS, { muehle: { label: 'Mühle', unit: 'Punkte' }, dame: { label: 'Dame', unit: 'Punkte' }, solitaer: { label: 'Solitär', unit: 'Punkte' } });
+  Object.assign(MODES, { muehle: (s, d) => muGame(s, d), dame: (s, d) => dameGame(s, d), solitaer: (s, d) => solitaerGame(s, d) });
+  ICO.muehle = '<rect x="3" y="3" width="18" height="18"/><rect x="7" y="7" width="10" height="10"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>';
+  ICO.dame = '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h6V3M15 3v6h6M9 21v-6H3M21 15h-6v6"/><circle cx="12" cy="12" r="2.5"/>';
+  ICO.solitaer = '<circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>';
+  Object.assign(GAME_ICO, { 'Mühle': 'muehle', Dame: 'dame', 'Solitär': 'solitaer' });
+  const N = [
+    ['Mühle', 'Setze neun Steine, schiebe sie und bilde Dreierreihen: Mit jeder Mühle nimmst du dem Computer einen Stein weg. Mit nur drei Steinen darfst du springen.',
+      [['muehle', bT('Gegen Robo', 'Against Robo')]],
+      () => h('span', { class: 'k-art-mu' }, h('i'), h('i'), h('i'))],
+    ['Dame', 'Der Klassiker auf 8x8 Feldern: Schlagzwang, rückwärts schlagen und Damen, die beliebig weit ziehen - gegen Robo.',
+      [['dame', bT('Gegen Robo', 'Against Robo')]],
+      () => h('span', { class: 'k-art-dm' }, h('i', { class: 'p1' }), h('i', { class: 'p2 k' }, '♛'))],
+    ['Solitär', 'Springe mit Steinen über Nachbarn und räume das Brett, bis nur einer übrig bleibt. Mit Rückgängig und Tipp.',
+      [['solitaer', bT('Klassisch (33 Löcher)', 'Classic (33 holes)')]],
+      () => h('span', { class: 'k-art-so' }, ...[0, 1, 1, 1, 0, 1, 1, 1, 1].map(v => h('i', { class: v ? 'on' : '' })))],
+  ];
+  for (const [t, p, modes, art] of N) {
+    if (GAMES.some(g => g.t === t)) continue;
+    GAMES.push({ t, p, art, modes });
+    (OR_CATS['Brett- & Duellspiele'] || Object.values(OR_CATS)[0]).push(t);
+    try { BRX_NEW.add(t); } catch (e) {}
+  }
+  renderCards();
+}
+/*/BRX:brett2*/
 /*BRX:frisch*/
 // ==================================================================
 //  Etappe 28: Mehr Abwechslung (26.11.2026)
