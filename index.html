@@ -19231,10 +19231,24 @@ function sbGame(seed, d = 'm', opt = {}) {
       return b;
     });
     const endBtn = myTurn() && !me.hand.length ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { sel = null; next(); } }, bT('Zug beenden', 'End turn')) : null;
+    const tippBtn = myTurn() ? h('button', { type: 'button', class: 'btn ghost', onclick: sbTipp }, bT('Tipp', 'Hint')) : null;
     mine.replaceChildren(
       h('div', { class: 'sb-myrow' }, stockBtn, h('div', { class: 'sb-discs' }, h('span', { class: 'sb-lab' }, bT('Deine Ablagen', 'Your discards')), h('div', { class: 'sb-discrow' }, ...discs))),
-      h('div', { class: 'sb-hand' }, ...hand, endBtn));
+      h('div', { class: 'sb-hand' }, ...hand, endBtn, tippBtn));
     table.classList.toggle('myturn', cur === 0 && !over);
+  }
+  // Tipp: bester Zug nach der Computer-Strategie (immer ohne Zufall)
+  function sbTipp() {
+    if (!myTurn()) return;
+    const dd = d; d = 'm';
+    let mv; try { mv = aiMove(0); } finally { d = dd; }
+    if (mv) {
+      sel = mv.s; brSfx('click'); render();
+      const from = mv.s.t === 's' ? bT('Stapelkarte', 'stock card') : mv.s.t === 'd' ? bT('Ablage-Karte', 'discard card') : bT('Handkarte', 'hand card');
+      return say(bT('Tipp: ' + from + ' auf Bauhaufen ' + (mv.i + 1) + ' legen.', 'Hint: play the ' + from + ' on building pile ' + (mv.i + 1) + '.'));
+    }
+    sel = null; render();
+    say(bT('Tipp: Nichts passt mehr – lege eine Handkarte ab (am besten auf eine Ablage mit höherer Karte).', 'Hint: nothing fits – discard a hand card (ideally on a pile with a higher card).'));
   }
   function humanPlace(i) {
     if (!myTurn() || !sel || !fits(valOf(0, sel), i)) return;
@@ -19756,9 +19770,26 @@ function scrabbleGame(seed, d = 'm') {
       h('button', { type: 'button', class: 'btn ghost', disabled: !my || !pend.length, onclick: () => { pend = []; sel = -1; preview(); drawAll(); } }, bT('Zurück', 'Recall')),
       h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: () => { pend = []; sel = -1; const rk = racks[0]; for (let i = rk.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rk[i], rk[j]] = [rk[j], rk[i]]; } preview(); drawAll(); } }, bT('Mischen', 'Shuffle')),
       h('button', { type: 'button', class: 'btn ghost' + (swapMode ? ' on' : ''), disabled: !my || bag.length < 7, onclick: () => { swapMode = !swapMode; swapSel.clear(); pend = []; sel = -1; preview(); drawAll(); if (swapMode) say(bT('Tippe die Steine an, die du tauschen willst.', 'Tap the tiles you want to swap.')); } }, swapMode ? bT('Abbrechen', 'Cancel') : bT('Tauschen', 'Swap')),
+      h('button', { type: 'button', class: 'btn ghost', disabled: !my || swapMode, onclick: scTipp }, bT('Tipp', 'Hint')),
       h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: () => { pend = []; say(bT('Du passt.', 'You pass.')); log.push(bT('Du: gepasst', 'You: pass')); endTurn(0, 0); } }, bT('Passen', 'Pass')));
   }
   const drawAll = () => { drawBoard(); drawRack(); drawSide(); drawBtns(); wrap.classList.toggle('myturn', cur === 0 && !over); };
+  // Tipp: bestes Wort aus dem eigenen Rack als Vorschlag auf das Brett legen
+  function scTipp() {
+    if (cur !== 0 || over || busy || swapMode) return;
+    pend = []; sel = -1;
+    const mv = scAI(B, racks[0], first(), 's');
+    if (!mv) { preview(); drawAll(); return say(bT('Kein Wort gefunden – tausche Steine oder passe.', 'No word found – swap tiles or pass.')); }
+    const used = new Set();
+    for (const p of mv.pl) {
+      const want = p.blank ? '?' : p.l;
+      const ri = racks[0].findIndex((l, k) => l === want && !used.has(k));
+      if (ri < 0) continue; used.add(ri);
+      pend.push({ i: p.i, l: p.l, blank: !!p.blank, ri });
+    }
+    brSfx('click'); preview(); drawAll();
+    say(bT('Tipp: ' + mv.words.map(x => x.w).join(', ') + ' (' + mv.real + ' Punkte). Tippe auf Legen.', 'Hint: ' + mv.words.map(x => x.w).join(', ') + ' (' + mv.real + ' points). Tap Play.'));
+  }
   function preview() {
     if (!pend.length) return prev.replaceChildren();
     const res = scEval(B, pend.map(p => ({ i: p.i, l: p.l, blank: p.blank })), first());
