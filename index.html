@@ -2653,6 +2653,166 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
   .uno-hand .uno-card { margin-left: clamp(-40px, calc(20px - var(--n) * 5px), -4px); }
 }
 /*/BRX:brett*/
+/*BRX:karten*/
+/* ===== Etappe 35: Skip-Bo, Skyjo, Scrabble, Codenames ===== */
+.k-row { display: grid; gap: 8px; justify-items: center; }
+.k-lab { margin: 0; font-size: 1.05rem; }
+.sb-msg.pop, .sj-msg.pop, .sc-msg.pop, .cn-msg.pop { animation: brPop .3s; }
+/* Kachel-Bilder */
+.k-art-sb, .k-art-sj, .k-art-sc { display: flex; gap: 3px; align-items: center; }
+.k-art-sb i, .k-art-sb b { width: 17px; height: 25px; border-radius: 4px; background: #fff; border: 2px solid #2F6FDB; color: #2F6FDB; font: 800 .62rem/21px var(--f-display); text-align: center; font-style: normal; }
+.k-art-sb i:nth-child(2) { border-color: #2E9E5B; color: #2E9E5B; transform: translateY(-3px); }
+.k-art-sb b { border-color: #D9731A; background: #D9731A; color: #fff; transform: rotate(8deg); }
+.k-art-sj { display: grid; grid-template-columns: repeat(2, 17px); gap: 3px; }
+.k-art-sj i { height: 19px; border-radius: 4px; background: var(--sc); color: #fff; font: 800 .55rem/19px var(--f-display); text-align: center; font-style: normal; }
+.k-art-sc i { position: relative; width: 19px; height: 19px; border-radius: 4px; background: #F3DFAF; color: #3b2f1a; box-shadow: inset 0 -2px 0 rgba(0,0,0,.18); font: 800 .7rem/19px var(--f-display); text-align: center; font-style: normal; }
+.k-art-sc small { position: absolute; right: 1px; bottom: -3px; font-size: .4rem; }
+.k-art-cn { display: grid; grid-template-columns: repeat(3, 11px); gap: 2px; }
+.k-art-cn i { height: 8px; border-radius: 2px; background: var(--cc); }
+
+/* ---------- Skip-Bo ---------- */
+.sb-table { position: relative; display: grid; gap: 14px; max-width: 760px; margin: 0 auto; }
+.sb-card { --sc: #2F6FDB; position: relative; width: 58px; aspect-ratio: 5 / 7.4; border-radius: 9px; background: #fff; border: 2px solid var(--sc); color: var(--sc); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.14); flex: none; }
+.sb-card b { font: 800 1.45rem var(--f-display); }
+.sb-card .sb-c { position: absolute; font: 800 .62rem var(--f-display); line-height: 1; }
+.sb-card .tl { left: 5px; top: 4px; } .sb-card .br { right: 5px; bottom: 4px; transform: rotate(180deg); }
+.sb-card.joker { background: linear-gradient(135deg, #F08A2A, #D9731A); color: #fff; border-color: #c4600f; }
+.sb-card.joker b { font-size: 1.1rem; letter-spacing: .04em; }
+.sb-card.wasj::after { content: '★'; position: absolute; top: 3px; right: 5px; font-size: .62rem; color: #D9731A; }
+.sb-card.empty { background: transparent; border: 2px dashed var(--edge2); box-shadow: none; }
+.sb-card.back { background: repeating-linear-gradient(45deg, #D9731A 0 6px, #e98a33 6px 12px); border-color: #fff; color: #fff; }
+.sb-card.back b { font-size: .9rem; background: rgba(0,0,0,.18); padding: 2px 5px; border-radius: 5px; }
+.sb-card.sm { width: 38px; border-radius: 7px; } .sb-card.sm b { font-size: 1rem; } .sb-card.sm .sb-c { display: none; }
+.sb-opps { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.sb-opp { padding: 8px 10px; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); transition: box-shadow .2s; }
+.sb-opp.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.sb-name { font-size: .82rem; color: var(--muted); margin-bottom: 6px; } .sb-name b { color: var(--ink); }
+.sb-row { display: flex; gap: 5px; align-items: center; }
+.sb-stk { display: grid; justify-items: center; font-size: .7rem; color: var(--muted); } .sb-gap { width: 6px; }
+.sb-mid { display: flex; gap: 12px; justify-content: center; align-items: flex-end; padding: 14px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); border: 1px solid var(--edge); }
+.sb-deck { display: grid; justify-items: center; gap: 3px; font-size: .75rem; color: var(--muted); margin-right: 8px; }
+.sb-build { display: grid; justify-items: center; gap: 4px; border: 0; background: none; padding: 4px; border-radius: 12px; font-size: .72rem; color: var(--muted); cursor: default; }
+.sb-build.can { cursor: pointer; background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: 0 0 0 2px var(--accent); animation: kPulse 1.2s infinite; }
+.sb-build.land .sb-card { animation: kLand .35s cubic-bezier(.2,1.4,.4,1); }
+@keyframes kPulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); } }
+@keyframes kLand { from { transform: translateY(-26px) scale(1.08) rotate(-6deg); opacity: .4; } }
+.sb-me { display: grid; gap: 12px; padding: 12px; border-radius: 18px; border: 1px solid var(--edge); background: var(--card); }
+.sb-table.myturn .sb-me { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.sb-myrow { display: flex; gap: 16px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+.sb-mystock, .sb-hc, .sb-pile { border: 0; background: none; padding: 3px; border-radius: 12px; cursor: pointer; display: grid; justify-items: center; gap: 3px; color: var(--muted); font-size: .72rem; }
+.sb-mystock:disabled, .sb-hc:disabled, .sb-pile:disabled { cursor: default; }
+.sb-mystock.sel, .sb-hc.sel, .sb-pile.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 2px var(--accent); }
+.sb-hc.sel .sb-card, .sb-mystock.sel .sb-card { transform: translateY(-8px); }
+.sb-card { transition: transform .18s; }
+.sb-hc.can .sb-card, .sb-mystock.hint .sb-card { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent), 0 2px 6px rgba(0,0,0,.14); }
+.sb-discs { display: grid; gap: 4px; justify-items: center; } .sb-lab { font-size: .72rem; color: var(--muted); }
+.sb-discrow { display: flex; gap: 6px; }
+.sb-pile { position: relative; height: calc(58px * 7.4 / 5 + (var(--n) - 1) * 16px + 8px); display: block; width: 64px; }
+.sb-pile .sb-card { position: absolute; left: 3px; top: calc(var(--k, 0) * 16px + 3px); }
+.sb-pile.drop { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: 0 0 0 2px dashed var(--accent); outline: 2px dashed var(--accent); }
+.sb-pile.hint .sb-card:last-child { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
+.sb-hand { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; align-items: center; }
+@media (max-width: 600px) {
+  .sb-card { width: 46px; } .sb-card b { font-size: 1.15rem; }
+  .sb-card.sm { width: 28px; } .sb-card.sm b { font-size: .8rem; }
+  .sb-pile { width: 52px; height: calc(46px * 7.4 / 5 + (var(--n) - 1) * 13px + 8px); } .sb-pile .sb-card { top: calc(var(--k, 0) * 13px + 3px); }
+  .sb-mid { gap: 6px; padding: 10px 6px; } .sb-deck { margin-right: 2px; }
+  .sb-discrow { gap: 3px; } .sb-myrow { gap: 8px; }
+}
+
+/* ---------- Skyjo ---------- */
+.sj-table { position: relative; display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
+.sj-card { --sc: #2E9E5B; position: relative; width: 100%; aspect-ratio: 5 / 7; border-radius: 9px; background: var(--sc); color: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 3px rgba(255,255,255,.55), 0 2px 5px rgba(0,0,0,.15); }
+.sj-card b { font: 800 1.5rem var(--f-display); text-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.sj-card .sj-c { position: absolute; font: 800 .6rem var(--f-display); } .sj-card .tl { left: 5px; top: 4px; } .sj-card .br { right: 5px; bottom: 4px; transform: rotate(180deg); }
+.sj-card.back { background: linear-gradient(160deg, #36477f, #1f2b55); }
+.sj-card.back b { font-size: .55rem; letter-spacing: .12em; opacity: .75; transform: rotate(-30deg); }
+.sj-card.gone { background: transparent; box-shadow: none; border: 2px dashed var(--edge2); opacity: .45; }
+.sj-card.big { width: 70px; }
+.sj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; width: min(340px, 100%); margin: 0 auto; }
+.sj-grid.sm { width: 150px; gap: 3px; } .sj-grid.sm .sj-card { border-radius: 5px; } .sj-grid.sm .sj-card b { font-size: .8rem; } .sj-grid.sm .sj-c { display: none; } .sj-grid.sm .sj-card.back b { display: none; }
+.sj-slot { border: 0; background: none; padding: 0; border-radius: 10px; cursor: default; transition: transform .15s; }
+.sj-slot.can { cursor: pointer; } .sj-slot.can:hover { transform: translateY(-3px); }
+.sj-slot.can .sj-card { box-shadow: 0 0 0 3px var(--accent), 0 4px 10px rgba(0,0,0,.18); }
+.sj-slot.land .sj-card { animation: kFlip .4s; }
+@keyframes kFlip { from { transform: rotateY(90deg); } }
+.sj-opps { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.sj-opp { padding: 8px; border-radius: 14px; border: 1px solid var(--edge); background: var(--card); }
+.sj-opp.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.sj-name { font-size: .82rem; color: var(--muted); margin-bottom: 6px; text-align: center; } .sj-name b { color: var(--ink); }
+.sj-mid { display: flex; gap: 14px; justify-content: center; align-items: flex-end; padding: 12px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); border: 1px solid var(--edge); }
+.sj-pile { width: 64px; border: 0; background: none; padding: 0; display: grid; gap: 4px; justify-items: center; color: var(--muted); font-size: .72rem; border-radius: 10px; }
+.sj-pile.can { cursor: pointer; } .sj-pile.can .sj-card { box-shadow: 0 0 0 3px var(--accent), 0 4px 10px rgba(0,0,0,.18); animation: kPulse 1.2s infinite; }
+.sj-hold { width: 74px; display: grid; justify-items: center; gap: 4px; font-size: .72rem; color: var(--muted); min-height: 1px; }
+.sj-hold.on .sj-card { animation: kLand .35s cubic-bezier(.2,1.4,.4,1); }
+.sj-me { padding: 12px; border-radius: 18px; border: 1px solid var(--edge); background: var(--card); }
+.sj-table.myturn .sj-me { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.sj-score { min-width: 240px; }
+.sj-tab { width: 100%; border-collapse: collapse; margin: 6px 0 12px; } .sj-tab td, .sj-tab th { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--edge); }
+.sj-tab td:first-child, .sj-tab th:first-child { text-align: left; } .sj-tab tr.win td { color: var(--accent); font-weight: 800; }
+@media (max-width: 600px) { .sj-grid.sm { width: 104px; gap: 2px; } .sj-grid.sm .sj-card b { font-size: .62rem; } .sj-opp { padding: 5px; } .sj-card b { font-size: 1.2rem; } }
+
+/* ---------- Scrabble ---------- */
+.sc-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 600px) 200px; gap: 18px; justify-content: center; align-items: start; }
+.sc-main { display: grid; gap: 10px; min-width: 0; }
+.sc-board { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, #2E7D6B 30%, var(--card)); border: 1px solid var(--edge); aspect-ratio: 1; }
+.sc-cell { position: relative; border: 0; padding: 0; border-radius: 3px; background: color-mix(in srgb, var(--card) 88%, #2E7D6B); display: grid; place-items: center; cursor: pointer; min-width: 0; min-height: 0; overflow: hidden; }
+.sc-cell i { font: 700 clamp(.34rem, 1.3vw, .55rem) var(--f-display); font-style: normal; color: #fff; opacity: .95; letter-spacing: -.02em; }
+.sc-cell.DL { background: #7FB8E0; } .sc-cell.TL { background: #2F6FDB; } .sc-cell.DW { background: #EFA3A3; } .sc-cell.TW { background: #D94848; }
+.sc-cell.star { background: #EFA3A3; } .sc-cell.star i { font-size: clamp(.6rem, 2vw, 1rem); }
+.sc-cell.drop:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sc-tile { position: relative; width: 100%; height: 100%; display: grid; place-items: center; border-radius: 3px; background: #F3DFAF; color: #3b2f1a; box-shadow: inset 0 -2px 0 rgba(0,0,0,.16); }
+.sc-tile b { font: 800 clamp(.6rem, 2.3vw, 1.05rem) var(--f-display); }
+.sc-tile small { position: absolute; right: 2px; bottom: 0; font: 700 clamp(.3rem, 1vw, .5rem) var(--f-display); }
+.sc-tile.blank b { color: #8a6d2c; } .sc-tile.pend { background: #FFE58A; box-shadow: 0 0 0 2px var(--accent) inset; } .sc-tile.last { background: #F8E9C4; animation: kLand .35s; }
+.sc-rack { display: flex; gap: 6px; justify-content: center; padding: 8px; border-radius: 12px; background: color-mix(in srgb, #8a6d2c 18%, var(--card)); min-height: 58px; }
+.sc-rb, .sc-slot { width: 44px; height: 44px; border: 0; padding: 0; border-radius: 6px; background: none; cursor: pointer; transition: transform .15s; }
+.sc-slot { background: color-mix(in srgb, var(--ink) 6%, transparent); cursor: default; }
+.sc-rb .sc-tile b { font-size: 1.25rem; } .sc-rb .sc-tile small { font-size: .55rem; right: 3px; bottom: 2px; }
+.sc-rb.sel { transform: translateY(-6px); } .sc-rb.sel .sc-tile { box-shadow: 0 0 0 3px var(--accent); }
+.sc-rb.swap .sc-tile { opacity: .45; outline: 2px dashed var(--accent); }
+.sc-rb:disabled { cursor: default; }
+.sc-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; } .sc-btns .btn.on { border-color: var(--accent); }
+.sc-prev { min-height: 1.4em; text-align: center; font-size: .9rem; color: var(--muted); }
+.sc-prev b.ok { color: var(--accent); } .sc-prev b.unk { color: #C77700; } .sc-prev .bad { color: #E5484D; }
+.sc-side { display: grid; gap: 8px; }
+.sc-score { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--edge); background: var(--card); }
+.sc-score b { font: 800 1.4rem var(--f-display); } .sc-score.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.sc-bag { font-size: .82rem; color: var(--muted); }
+.sc-log { display: grid; gap: 3px; font-size: .8rem; color: var(--muted); } .sc-log b { color: var(--ink); font-size: .85rem; }
+.sc-pick { max-width: 420px; } .sc-letters { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 8px 0; } .sc-letters .sc-rb { width: 36px; height: 36px; }
+@media (max-width: 820px) {
+  .sc-wrap { grid-template-columns: 1fr; } .sc-side { grid-template-columns: 1fr 1fr; } .sc-bag, .sc-log { grid-column: 1 / -1; }
+  .sc-board { gap: 1px; padding: 3px; } .sc-rb, .sc-slot { width: 40px; height: 40px; } .sc-rack { gap: 4px; }
+}
+
+/* ---------- Codenames ---------- */
+.cn-wrap { position: relative; display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+.cn-top { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.cn-clue { padding: 10px 16px; border-radius: 14px; border: 1px solid var(--edge); background: var(--card); min-width: 200px; }
+.cn-clue small { color: var(--muted); font-size: .75rem; display: block; }
+.cn-word { font: 800 1.6rem var(--f-display); display: flex; gap: 10px; align-items: baseline; }
+.cn-word b { font-size: 1.1rem; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+.cn-code { font: 800 1.8rem var(--f-display); letter-spacing: .2em; }
+.cn-info { display: flex; gap: 8px; }
+.cn-cnt { padding: 8px 12px; border-radius: 12px; font-size: .85rem; color: #fff; } .cn-cnt b { font-size: 1.15rem; }
+.cn-cnt.b { background: #2F6FDB; } .cn-cnt.r { background: #E5484D; } .cn-cnt.on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px currentColor; outline: 3px solid var(--ink); outline-offset: 2px; }
+.cn-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.cn-card { position: relative; min-height: 64px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--card); color: var(--ink); font: 700 clamp(.7rem, 2.2vw, 1.05rem) var(--f-display); padding: 6px 4px; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; transition: transform .15s, background .3s; box-shadow: inset 0 -3px 0 var(--edge); }
+.cn-card:not(:disabled):hover { transform: translateY(-2px); border-color: var(--accent); }
+.cn-card:disabled { cursor: default; }
+.cn-card.rev { background: var(--cc); color: #fff; border-color: transparent; animation: kFlip .4s; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
+.cn-card.rev.c-n { color: #3b2f1a; }
+.cn-card.key { background: var(--cc); color: #fff; border-color: transparent; } .cn-card.key.c-n { color: #3b2f1a; }
+.cn-card i { position: absolute; top: 3px; right: 6px; font-style: normal; }
+.cn-wrap.party .cn-grid { padding: 8px; border-radius: 16px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--team) 45%, transparent); }
+.cn-bot { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.cn-inp { font: 800 1.5rem var(--f-display); letter-spacing: .25em; text-align: center; text-transform: uppercase; width: 170px; padding: 8px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--card); color: var(--ink); }
+.cn-inp.bad { border-color: #E5484D; }
+.br-over.cn-fix { position: fixed; z-index: 120; border-radius: 0; }
+.cn-keycard { max-width: min(820px, 94vw); max-height: 90vh; overflow: auto; }
+@media (max-width: 600px) { .cn-grid { gap: 4px; } .cn-card { min-height: 52px; border-radius: 8px; padding: 4px 2px; } .cn-word { font-size: 1.3rem; } }
+/*/BRX:karten*/
 /*BRX:effekte*/
 /* ===== Etappe 29: Effekte für alle Spiele (bei „Weniger Animation“ aus) ===== */
 :root:not(.fx-off) .prompt { animation: fxIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -18700,6 +18860,1062 @@ function unoGame(seed, d = 'm', nP = 3) {
   renderCards();
 }
 /*/BRX:brett*/
+/*BRX:karten*/
+// ==================================================================
+//  Etappe 35: Skip-Bo, Skyjo, Scrabble, Codenames (01.12.2026)
+//  Alle gegen den Computer (Leicht/Mittel/Schwer), Codenames auch als Party (ein Gerät + Spielleiter-Code).
+//  Wertung: 'skipbo_*', 'skyjo_*', 'scrabble_*', 'codenames_*' (Punkte, nur bei Sieg).
+// ==================================================================
+const kSay = (el, t) => { el.textContent = t; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+const kTop = a => a.length ? a[a.length - 1] : null;
+const K_NAMES = [bT('Du', 'You'), 'Robo', 'Luna', 'Max'];
+
+// Einstellungs-Bildschirm (wie bei UNO)
+function kSetup(title, d, sub, rows, note, startLabel, start) {
+  openPlay(title, d);
+  const st = {}; rows.forEach(x => st[x.k] = x.v);
+  const wrap = h('div', { class: 'br-setup' });
+  const draw = () => wrap.replaceChildren(
+    h('div', { class: 'prompt' }, h('div', { class: 'sub' }, sub)),
+    ...rows.map(x => h('div', { class: 'k-row' }, h('p', { class: 'q k-lab' }, x.q),
+      h('div', { class: 'br-seg' }, x.o.map(([v, lab]) => h('button', { type: 'button', class: 'br-segb' + (v === st[x.k] ? ' on' : ''), onclick: () => { st[x.k] = v; draw(); } }, lab))))),
+    note ? h('p', { class: 'note' }, note) : null,
+    h('div', { class: 'actions' }, h('button', { class: 'btn main', type: 'button', onclick: () => start(st) }, startLabel)));
+  draw();
+  stage.replaceChildren(wrap);
+}
+
+// ==================================================================
+//  Skip-Bo
+// ==================================================================
+const SB_COL = v => v === 0 ? '#D9731A' : v <= 4 ? '#2F6FDB' : v <= 8 ? '#2E9E5B' : '#E5484D';
+function sbCard(v, cls = '', jok = false) {
+  if (v == null) return h('div', { class: 'sb-card empty ' + cls });
+  const s = v === 0 ? '★' : String(v);
+  return h('div', { class: 'sb-card ' + cls + (v === 0 ? ' joker' : '') + (jok ? ' wasj' : ''), style: `--sc:${SB_COL(jok ? 0 : v)}` },
+    h('span', { class: 'sb-c tl' }, s), h('b', {}, v === 0 ? 'SB' : v), h('span', { class: 'sb-c br' }, s));
+}
+
+function sbSetup(d) {
+  kSetup('Skip-Bo', d, bT('Gegen den Computer', 'Against the computer'), [
+    { k: 'n', v: 2, q: bT('Wie viele Spieler?', 'How many players?'), o: [[2, '2'], [3, '3'], [4, '4']] },
+    { k: 'stock', v: 20, q: bT('Karten im Stapel', 'Stock pile size'), o: [[10, bT('10 · kurz', '10 · short')], [20, '20'], [30, bT('30 · lang', '30 · long')]] },
+  ], bT('Lege Karten von 1 bis 12 auf die vier Bauhaufen in der Mitte. ★ (Skip-Bo) ist ein Joker. Wer zuerst seinen Stapel leer hat, gewinnt. Am Ende des Zugs legst du eine Handkarte auf einen deiner vier Ablagestapel.',
+    'Play cards 1 to 12 onto the four building piles. ★ (Skip-Bo) is wild. Empty your stock pile first to win. End your turn by putting a hand card on one of your four discard piles.'),
+  bT('Karten austeilen', 'Deal cards'), st => sbGame(newSeed(), d, st));
+}
+
+function sbGame(seed, d = 'm', opt = {}) {
+  const nP = opt.n || 2, stockN = opt.stock || 20;
+  const run = openPlay('Skip-Bo', d), r = rng(seed);
+  document.onkeydown = null;
+  let deck = [];
+  for (let v = 1; v <= 12; v++) for (let k = 0; k < 12; k++) deck.push(v);
+  for (let k = 0; k < 18; k++) deck.push(0);
+  deck = shuffle(r, deck);
+  let done = [];
+  const draw1 = () => { if (!deck.length && done.length) { deck = shuffle(r, done); done = []; } return deck.length ? deck.pop() : null; };
+  const P = Array.from({ length: nP }, () => ({ stock: [], hand: [], disc: [[], [], [], []] }));
+  for (let i = 0; i < stockN; i++) P.forEach(p => p.stock.push(draw1()));
+  const build = [[], [], [], []];
+  const need = i => build[i].length + 1;
+  const fits = (v, i) => v != null && (v === 0 || v === need(i));
+  let cur = 0, sel = null, busy = false, over = false, turns = 1, flash = -1;
+  const fill = p => { while (P[p].hand.length < 5) { const c = draw1(); if (c == null) break; P[p].hand.push(c); } };
+  const valOf = (p, s) => { const pl = P[p]; return s.t === 'h' ? pl.hand[s.i] : s.t === 's' ? kTop(pl.stock) : kTop(pl.disc[s.i]); };
+  const take = (p, s) => { const pl = P[p]; return s.t === 'h' ? pl.hand.splice(s.i, 1)[0] : s.t === 's' ? pl.stock.pop() : pl.disc[s.i].pop(); };
+  function place(p, s, i) {
+    const v = take(p, s);
+    build[i].push(v);
+    flash = i;
+    if (build[i].length === 12) { done.push(...build[i]); build[i] = []; brSfx('ok'); }
+    if (!P[p].hand.length) fill(p);
+  }
+
+  const oppBox = h('div', { class: 'sb-opps' });
+  const mid = h('div', { class: 'sb-mid' });
+  const mine = h('div', { class: 'sb-me' });
+  const msg = h('div', { class: 'uno-msg sb-msg' });
+  const table = h('div', { class: 'sb-table' }, oppBox, mid, msg, mine);
+  const say = t => kSay(msg, t);
+  const canAny = v => [0, 1, 2, 3].some(i => fits(v, i));
+  const myTurn = () => cur === 0 && !busy && !over;
+
+  function pileStack(arr, cls, onclick, on) {
+    const show = arr.slice(-4);
+    const el = h('button', { type: 'button', class: 'sb-pile ' + cls + (on ? ' sel' : ''), disabled: !onclick, onclick },
+      show.length ? show.map((v, k) => { const c = sbCard(v, 'st'); c.style.setProperty('--k', k); return c; }) : sbCard(null, 'st'));
+    el.style.setProperty('--n', Math.max(1, show.length));
+    return el;
+  }
+  function render() {
+    oppBox.replaceChildren(...P.map((pl, p) => p === 0 ? null : h('div', { class: 'sb-opp' + (p === cur && !over ? ' on' : '') },
+      h('div', { class: 'sb-name' }, h('b', {}, K_NAMES[p] + ' 🤖'), h('span', {}, ` ${bT('Stapel', 'Stock')} ${pl.stock.length} · ${bT('Hand', 'Hand')} ${pl.hand.length}`)),
+      h('div', { class: 'sb-row' }, h('div', { class: 'sb-stk' }, sbCard(kTop(pl.stock), 'sm'), h('small', {}, pl.stock.length)), h('i', { class: 'sb-gap' }),
+        ...pl.disc.map(dp => sbCard(kTop(dp), 'sm'))))).filter(Boolean));
+    const sv = sel ? valOf(0, sel) : null;
+    mid.replaceChildren(
+      h('div', { class: 'sb-deck' }, h('div', { class: 'sb-card back' }, h('b', {}, 'SB')), h('small', {}, deck.length)),
+      ...build.map((b, i) => {
+        const ok = myTurn() && sel && fits(sv, i);
+        const t = kTop(b);
+        const el = h('button', { type: 'button', class: 'sb-build' + (ok ? ' can' : '') + (flash === i ? ' land' : ''), disabled: !ok, 'aria-label': bT(`Bauhaufen ${i + 1}, als Nächstes ${need(i)}`, `Building pile ${i + 1}, next ${need(i)}`),
+          onclick: () => humanPlace(i) }, b.length ? sbCard(b.length, '', t === 0) : sbCard(null), h('small', {}, bT('nächste ', 'next ') + need(i)));
+        return el;
+      }));
+    flash = -1;
+    const me = P[0], st = kTop(me.stock);
+    const pickable = s => myTurn() && valOf(0, s) != null;
+    const isSel = s => sel && sel.t === s.t && sel.i === s.i;
+    const selBtn = s => () => { if (!pickable(s)) return; sel = isSel(s) ? null : s; brSfx('click'); render(); };
+    const stockBtn = h('button', { type: 'button', class: 'sb-mystock' + (isSel({ t: 's' }) ? ' sel' : '') + (myTurn() && canAny(st) ? ' hint' : ''), disabled: !pickable({ t: 's' }), onclick: selBtn({ t: 's' }) },
+      sbCard(st), h('small', {}, bT(`Stapel · ${me.stock.length}`, `Stock · ${me.stock.length}`)));
+    const discs = me.disc.map((dp, i) => {
+      const canDrop = myTurn() && sel && sel.t === 'h';
+      const s = { t: 'd', i };
+      return pileStack(dp, 'disc' + (canDrop ? ' drop' : '') + (myTurn() && !sel && canAny(kTop(dp)) ? ' hint' : ''),
+        canDrop ? () => humanDiscard(i) : dp.length && myTurn() ? selBtn(s) : null, isSel(s));
+    });
+    const hand = me.hand.map((v, i) => {
+      const s = { t: 'h', i };
+      const b = h('button', { type: 'button', class: 'sb-hc' + (isSel(s) ? ' sel' : '') + (myTurn() && canAny(v) ? ' can' : ''), disabled: !myTurn(), onclick: selBtn(s) }, sbCard(v));
+      return b;
+    });
+    const endBtn = myTurn() && !me.hand.length ? h('button', { type: 'button', class: 'btn ghost', onclick: () => { sel = null; next(); } }, bT('Zug beenden', 'End turn')) : null;
+    mine.replaceChildren(
+      h('div', { class: 'sb-myrow' }, stockBtn, h('div', { class: 'sb-discs' }, h('span', { class: 'sb-lab' }, bT('Deine Ablagen', 'Your discards')), h('div', { class: 'sb-discrow' }, ...discs))),
+      h('div', { class: 'sb-hand' }, ...hand, endBtn));
+    table.classList.toggle('myturn', cur === 0 && !over);
+  }
+  function humanPlace(i) {
+    if (!myTurn() || !sel || !fits(valOf(0, sel), i)) return;
+    place(0, sel, i); sel = null; brSfx('click');
+    if (!P[0].stock.length) return end(0);
+    say(P[0].hand.length === 5 && !busy ? bT('Weiter legen oder eine Handkarte ablegen.', 'Keep playing or discard a hand card.') : bT('Weiter legen oder ablegen.', 'Play on or discard.'));
+    render();
+  }
+  function humanDiscard(i) {
+    if (!myTurn() || !sel || sel.t !== 'h') return;
+    P[0].disc[i].push(take(0, sel)); sel = null; brSfx('tick');
+    next();
+  }
+  function next() {
+    if (over || run.dead) return;
+    cur = (cur + 1) % nP;
+    if (cur === 0) { turns++; fill(0); render(); say(bT('Du bist dran: Karte wählen, dann auf einen Bauhaufen tippen.', 'Your turn: pick a card, then tap a building pile.')); }
+    else { render(); aiTurn(cur); }
+  }
+  function aiMove(p) {
+    const pl = P[p], st = kTop(pl.stock);
+    if (st != null && st !== 0) for (let i = 0; i < 4; i++) if (need(i) === st) return { s: { t: 's' }, i };
+    if (st === 0) { let bi = 0; for (let i = 1; i < 4; i++) if (need(i) > need(bi)) bi = i; return { s: { t: 's' }, i: bi }; }
+    const opts = [];
+    pl.disc.forEach((dp, i) => { if (dp.length) opts.push({ s: { t: 'd', i }, v: kTop(dp) }); });
+    pl.hand.forEach((v, i) => opts.push({ s: { t: 'h', i }, v }));
+    if (d === 'l') {
+      if (r() < .3) return null;
+      const any = opts.filter(o => o.v !== 0 && canAny(o.v));
+      if (!any.length) return null;
+      const o = pick(r, any); return { s: o.s, i: [0, 1, 2, 3].find(i => fits(o.v, i)) };
+    }
+    // Weg zur Stapelkarte bauen
+    if (st != null) {
+      let best = null;
+      for (let i = 0; i < 4; i++) {
+        const gap = st - need(i); if (gap <= 0) continue;
+        const hc = {}; pl.hand.forEach(v => hc[v] = (hc[v] || 0) + 1);
+        const used = new Set(), tops = pl.disc.map(kTop);
+        let jok = hc[0] || 0, ok = true;
+        for (let v = need(i); v < st; v++) {
+          if (hc[v]) { hc[v]--; continue; }
+          const di = tops.findIndex((t, k) => t === v && !used.has(k)); if (di >= 0) { used.add(di); continue; }
+          if (jok) { jok--; continue; }
+          ok = false; break;
+        }
+        if (ok && (!best || gap < best.gap)) best = { i, gap };
+      }
+      if (best) {
+        const v = need(best.i);
+        const di = pl.disc.findIndex(dp => kTop(dp) === v); if (di >= 0) return { s: { t: 'd', i: di }, i: best.i };
+        const hi = pl.hand.indexOf(v); if (hi >= 0) return { s: { t: 'h', i: hi }, i: best.i };
+        return { s: { t: 'h', i: pl.hand.indexOf(0) }, i: best.i };
+      }
+    }
+    // sonst Karten loswerden (keine Joker verschwenden)
+    for (const o of opts) {
+      if (o.v === 0) continue;
+      for (let i = 0; i < 4; i++) if (fits(o.v, i)) {
+        if (d === 's') { const ns = kTop(P[(p + 1) % nP].stock); if (ns && ns === o.v + 1) continue; }
+        return { s: o.s, i };
+      }
+    }
+    return null;
+  }
+  function aiDiscard(p) {
+    const pl = P[p];
+    let best = [0, 0], bs = -1e9;
+    const free = pl.disc.filter(x => !x.length).length;
+    pl.hand.forEach((v, i) => {
+      if (v === 0 && pl.hand.some(x => x !== 0)) return;
+      for (let k = 0; k < 4; k++) {
+        const t = kTop(pl.disc[k]);
+        let s;
+        if (d === 'l') s = r();
+        else {
+          if (t == null) s = free > 1 ? 6 : 1;
+          else if (t === v) s = 9; else if (t === v + 1) s = 8; else s = t > v ? 3 - (t - v) * .3 : -2 - (v - t) * .4;
+          s += v * .08 + r() * .1;
+        }
+        if (s > bs) { bs = s; best = [i, k]; }
+      }
+    });
+    return best;
+  }
+  async function aiTurn(p) {
+    busy = true;
+    const pl = P[p];
+    fill(p); render(); say(bT(`${K_NAMES[p]} ist dran …`, `${K_NAMES[p]} is playing …`));
+    await sleep(550);
+    let guard = 0;
+    while (!run.dead && !over && guard++ < 80) {
+      const mv = aiMove(p);
+      if (!mv) break;
+      place(p, mv.s, mv.i); brSfx('click'); render();
+      if (!pl.stock.length) { busy = false; return end(p); }
+      await sleep(d === 'l' ? 520 : 400);
+    }
+    if (run.dead || over) return;
+    if (pl.hand.length) { const [hi, di] = aiDiscard(p); pl.disc[di].push(pl.hand.splice(hi, 1)[0]); }
+    render(); await sleep(380);
+    busy = false;
+    if (!run.dead) next();
+  }
+  function end(p) {
+    over = true; render();
+    if (p === 0) {
+      brBurst(...brCenter(mid), 60); brSfx('win');
+      const pts = stockN * 12 + Math.max(0, 400 - turns * 8) + P.slice(1).reduce((a, x) => a + x.stock.length * 6, 0);
+      say(bT('Stapel leer – gewonnen!', 'Stock empty – you win!'));
+      return setTimeout(() => finish(fullKey('skipbo', d), { s: pts, extra: bT(`Gewonnen in ${turns} Runden gegen ${nP - 1} Gegner`, `Won in ${turns} rounds against ${nP - 1} opponents`) }, seed), 1100);
+    }
+    brSfx('lose');
+    table.append(brEndCard(bT(`${K_NAMES[p]} hat gewonnen.`, `${K_NAMES[p]} won.`), () => sbGame(newSeed(), d, opt), bT(`In deinem Stapel waren noch ${P[0].stock.length} Karten.`, `You still had ${P[0].stock.length} stock cards.`)));
+  }
+  fill(0);
+  stage.replaceChildren(table);
+  render();
+  say(bT('Du fängst an: Karte wählen, dann auf einen Bauhaufen tippen. Zum Schluss eine Handkarte ablegen.', 'You start: pick a card, then tap a building pile. End by discarding a hand card.'));
+}
+
+// ==================================================================
+//  Skyjo
+// ==================================================================
+const SJ_COL = v => v < 0 ? '#4B4FC4' : v === 0 ? '#2FA3D6' : v <= 4 ? '#2E9E5B' : v <= 8 ? '#E2AE00' : '#E5484D';
+function sjCard(c, cls = '') {
+  if (!c) return h('div', { class: 'sj-card gone ' + cls });
+  if (!c.up) return h('div', { class: 'sj-card back ' + cls }, h('b', {}, 'SKYJO'));
+  return h('div', { class: 'sj-card ' + cls, style: `--sc:${SJ_COL(c.v)}` }, h('span', { class: 'sj-c tl' }, c.v), h('b', {}, c.v), h('span', { class: 'sj-c br' }, c.v));
+}
+function sjSetup(d) {
+  kSetup('Skyjo', d, bT('Gegen den Computer', 'Against the computer'), [
+    { k: 'n', v: 3, q: bT('Wie viele Spieler?', 'How many players?'), o: [[2, '2'], [3, '3'], [4, '4']] },
+    { k: 'full', v: false, q: bT('Wie lange?', 'How long?'), o: [[false, bT('1 Runde', '1 round')], [true, bT('Bis 100 Punkte', 'To 100 points')]] },
+  ], bT('Ziel: möglichst wenig Punkte. Zieh vom Stapel oder nimm die offene Karte und tausche sie gegen eine deiner 12 Karten. Drei gleiche in einer Spalte verschwinden. Wer zuerst alles aufgedeckt hat, beendet die Runde – hat er dann nicht die wenigsten Punkte, zählen sie doppelt.',
+    'Goal: as few points as possible. Draw or take the open card and swap it with one of your 12 cards. Three equal cards in a column vanish. Revealing all cards ends the round – without the lowest score, the finisher’s points double.'),
+  bT('Los geht’s', 'Start'), st => skyjoGame(newSeed(), d, st));
+}
+
+function skyjoGame(seed, d = 'm', opt = {}) {
+  const nP = opt.n || 3, full = !!opt.full;
+  const run = openPlay('Skyjo', d), r = rng(seed);
+  document.onkeydown = null;
+  const tot = Array(nP).fill(0);
+  let round = 0, starter = 0, deck, disc, G, cur, hold, state, finisher, flips, over = false, last = -1;
+  const oppBox = h('div', { class: 'sj-opps' });
+  const mid = h('div', { class: 'sj-mid' });
+  const mineBox = h('div', { class: 'sj-me' });
+  const msg = h('div', { class: 'uno-msg sj-msg' });
+  const table = h('div', { class: 'sj-table' }, oppBox, mid, msg, mineBox);
+  const say = t => kSay(msg, t);
+  const draw1 = () => { if (!deck.length) { const t = disc.pop(); deck = shuffle(r, disc); disc = [t]; } return deck.pop(); };
+  const upSum = g => g.reduce((a, c) => a + (c && c.up ? c.v : 0), 0);
+  const hidden = g => g.map((c, i) => c && !c.up ? i : -1).filter(i => i >= 0);
+  const allUp = g => g.every(c => !c || c.up);
+  const est = g => upSum(g) + hidden(g).length * 5;
+
+  function newRound() {
+    round++;
+    deck = [];
+    for (let k = 0; k < 5; k++) deck.push(-2);
+    for (let k = 0; k < 10; k++) deck.push(-1);
+    for (let k = 0; k < 15; k++) deck.push(0);
+    for (let v = 1; v <= 12; v++) for (let k = 0; k < 10; k++) deck.push(v);
+    deck = shuffle(r, deck);
+    G = Array.from({ length: nP }, () => Array.from({ length: 12 }, () => ({ v: deck.pop(), up: false })));
+    disc = [deck.pop()];
+    finisher = -1; hold = null; flips = 0; last = -1;
+    for (let p = 1; p < nP; p++) shuffle(r, [...Array(12).keys()]).slice(0, 2).forEach(i => G[p][i].up = true);
+    state = 'flip0'; cur = 0;
+    render();
+    say(bT(`Runde ${round}: Decke zwei deiner Karten auf.`, `Round ${round}: reveal two of your cards.`));
+  }
+  function columns(p) {
+    const g = G[p]; let gone = false;
+    for (let k = 0; k < 4; k++) {
+      const c = [g[k], g[k + 4], g[k + 8]];
+      if (c.every(x => x && x.up) && c[0].v === c[1].v && c[1].v === c[2].v) {
+        c.forEach(x => disc.push(x.v)); g[k] = g[k + 4] = g[k + 8] = null; gone = true;
+      }
+    }
+    if (gone) { brSfx('ok'); say(bT(`${p ? K_NAMES[p] : 'Du'}: Spalte weg!`, `${p ? K_NAMES[p] : 'You'}: column cleared!`)); }
+  }
+  function render(anim = -1) {
+    const cardGrid = (p, small) => h('div', { class: 'sj-grid' + (small ? ' sm' : '') }, G[p].map((c, i) => {
+      const can = p === 0 && !over && ((state === 'flip0' || state === 'flip') ? c && !c.up : (state === 'drawn' || state === 'took') ? !!c : false);
+      const el = h('button', { type: 'button', class: 'sj-slot' + (can ? ' can' : '') + (anim === i && p === last ? ' land' : ''), disabled: !can, onclick: () => humanCard(i) }, sjCard(c));
+      return el;
+    }));
+    oppBox.replaceChildren(...G.map((g, p) => p === 0 ? null : h('div', { class: 'sj-opp' + (p === cur && !over && state !== 'flip0' ? ' on' : '') },
+      h('div', { class: 'sj-name' }, h('b', {}, K_NAMES[p] + ' 🤖'), h('span', {}, ` ${upSum(g)}${hidden(g).length ? '+?' : ''}` + (full ? ` · Σ ${tot[p]}` : ''))),
+      cardGrid(p, true))).filter(Boolean));
+    const myT = cur === 0 && !over;
+    const deckBtn = h('button', { type: 'button', class: 'sj-pile' + (myT && state === 'turn' ? ' can' : ''), disabled: !(myT && state === 'turn'), onclick: humanDraw, 'aria-label': bT('Vom Stapel ziehen', 'Draw') }, sjCard({ up: false }), h('small', {}, deck.length));
+    const dTop = kTop(disc);
+    const discBtn = h('button', { type: 'button', class: 'sj-pile' + (myT && (state === 'turn' || state === 'drawn') ? ' can' : ''), disabled: !(myT && (state === 'turn' || state === 'drawn')), onclick: humanDisc, 'aria-label': bT('Offene Karte', 'Discard pile') },
+      dTop == null ? sjCard(null) : sjCard({ v: dTop, up: true }), h('small', {}, state === 'drawn' && myT ? bT('hier ablegen', 'discard here') : bT('offen', 'open')));
+    const holdBox = h('div', { class: 'sj-hold' + (hold != null ? ' on' : '') }, hold != null ? sjCard({ v: hold, up: true }, 'big') : null, hold != null ? h('small', {}, cur === 0 ? bT('deine Karte', 'your card') : K_NAMES[cur]) : null);
+    mid.replaceChildren(deckBtn, discBtn, holdBox);
+    mineBox.replaceChildren(h('div', { class: 'sj-name me' }, h('b', {}, bT('Du', 'You')), h('span', {}, ` ${upSum(G[0])}${hidden(G[0]).length ? '+?' : ''}` + (full ? ` · Σ ${tot[0]}` : '') + (finisher >= 0 ? bT(' · letzte Runde!', ' · last turn!') : ''))), cardGrid(0, false));
+    table.classList.toggle('myturn', myT);
+  }
+  function humanCard(i) {
+    const g = G[0], c = g[i];
+    if (cur !== 0 || over) return;
+    if (state === 'flip0') {
+      if (!c || c.up) return; c.up = true; flips++; brSfx('click');
+      if (flips < 2) return render();
+      // Wer die höchste Summe offen hat, beginnt (ab Runde 2: wer die letzte Runde beendet hat)
+      if (round === 1) { let b = 0; for (let p = 1; p < nP; p++) if (upSum(G[p]) > upSum(G[b])) b = p; starter = b; }
+      cur = starter; state = 'turn';
+      say(starter === 0 ? bT('Du fängst an: Stapel oder offene Karte?', 'You start: draw or take the open card?') : bT(`${K_NAMES[starter]} fängt an.`, `${K_NAMES[starter]} starts.`));
+      render();
+      if (cur !== 0) setTimeout(() => aiTurn(cur), 700);
+      return;
+    }
+    if ((state === 'drawn' || state === 'took') && c) {
+      disc.push(c.v); g[i] = { v: hold, up: true }; hold = null; brSfx('click'); last = 0;
+      return after(0, i);
+    }
+    if (state === 'flip' && c && !c.up) { c.up = true; brSfx('click'); last = 0; return after(0, i); }
+  }
+  function humanDraw() { if (cur !== 0 || state !== 'turn' || over) return; hold = draw1(); state = 'drawn'; brSfx('click'); say(bT('Tauschen (eigene Karte antippen) oder auf den offenen Stapel legen.', 'Swap (tap one of your cards) or put it on the open pile.')); render(); }
+  function humanDisc() {
+    if (cur !== 0 || over) return;
+    if (state === 'turn') { hold = disc.pop(); state = 'took'; brSfx('click'); say(bT('Mit welcher Karte tauschen?', 'Swap with which card?')); return render(); }
+    if (state === 'drawn') {
+      disc.push(hold); hold = null; brSfx('tick');
+      if (hidden(G[0]).length) { state = 'flip'; say(bT('Decke jetzt eine verdeckte Karte auf.', 'Now reveal a face-down card.')); return render(); }
+      return after(0, -1);
+    }
+  }
+  function after(p, i) {
+    state = 'wait';
+    columns(p);
+    if (finisher < 0 && allUp(G[p])) { finisher = p; say(p === 0 ? bT('Alles aufgedeckt – die anderen haben noch einen Zug.', 'All revealed – everyone else gets one more turn.') : bT(`${K_NAMES[p]} hat alles aufgedeckt – letzter Zug!`, `${K_NAMES[p]} revealed everything – last turn!`)); }
+    render(i);
+    setTimeout(nextTurn, p === 0 ? 350 : 650);
+  }
+  function nextTurn() {
+    if (run.dead || over) return;
+    cur = (cur + 1) % nP;
+    if (finisher >= 0 && cur === finisher) return roundEnd();
+    if (cur === 0) { state = 'turn'; render(); if (finisher < 0) say(bT('Du bist dran: Stapel oder offene Karte?', 'Your turn: draw or take the open card?')); return; }
+    render(); aiTurn(cur);
+  }
+  function colIdx(i) { const k = i % 4; return [k, k + 4, k + 8]; }
+  function aiSpot(p, v) {
+    const g = G[p];
+    // 1) Spalte voll machen
+    for (let k = 0; k < 4; k++) {
+      const ix = [k, k + 4, k + 8]; if (ix.some(i => !g[i])) continue;
+      const same = ix.filter(i => g[i].up && g[i].v === v);
+      if (same.length === 2) return ix.find(i => !same.includes(i));
+    }
+    let hi = -1; g.forEach((c, i) => { if (c && c.up && (hi < 0 || c.v > g[hi].v)) hi = i; });
+    // 2) Schwer: Paar in einer Spalte anfangen
+    if (d === 's' && v <= 6) for (let k = 0; k < 4; k++) {
+      const ix = [k, k + 4, k + 8]; if (ix.some(i => !g[i])) continue;
+      if (ix.some(i => g[i].up && g[i].v === v)) { const t = ix.find(i => !g[i].up || (g[i].v !== v && g[i].v > v)); if (t != null) return t; }
+    }
+    if (hi >= 0 && g[hi].v - v >= (d === 's' ? 3 : 4)) return hi;
+    const hd = hidden(g);
+    if (v <= (d === 's' ? 4 : 3) && hd.length) return pick(r, hd);
+    return -1;
+  }
+  function badFinish(p, gAfter) { // würde Ausmachen schaden?
+    if (d === 'l') return false;
+    const mine = gAfter.reduce((a, c) => a + (c ? c.v : 0), 0);
+    return G.some((g, q) => q !== p && est(g) <= mine);
+  }
+  async function aiTurn(p) {
+    if (run.dead || over) return;
+    const g = G[p];
+    say(bT(`${K_NAMES[p]} ist dran …`, `${K_NAMES[p]} is playing …`));
+    await sleep(650); if (run.dead) return;
+    const t = kTop(disc);
+    let spot = aiSpot(p, t);
+    let takeOpen = d === 'l' ? r() < .4 : spot >= 0;
+    if (takeOpen && d !== 'l' && hidden(g).length === 1 && spot === hidden(g)[0]) { const sim = g.map((c, i) => i === spot ? { v: t, up: true } : c); if (badFinish(p, sim)) takeOpen = false; }
+    if (takeOpen) {
+      hold = disc.pop(); render(); await sleep(500); if (run.dead) return;
+      if (spot < 0) { spot = hidden(g).length ? pick(r, hidden(g)) : g.findIndex(c => c); }
+      disc.push(g[spot].v); g[spot] = { v: hold, up: true }; hold = null; last = p;
+      return after(p, spot);
+    }
+    hold = draw1(); render(); await sleep(650); if (run.dead) return;
+    let s2 = d === 'l' ? (r() < .5 ? pick(r, g.map((c, i) => c ? i : -1).filter(i => i >= 0)) : -1) : aiSpot(p, hold);
+    const hd = hidden(g);
+    if (s2 >= 0 && d !== 'l' && hd.length === 1 && s2 === hd[0]) { const sim = g.map((c, i) => i === s2 ? { v: hold, up: true } : c); if (badFinish(p, sim)) s2 = -1; }
+    if (s2 >= 0) { disc.push(g[s2].v); g[s2] = { v: hold, up: true }; hold = null; last = p; return after(p, s2); }
+    // ablegen und aufdecken
+    if (hd.length === 1 && d !== 'l') {
+      const sim = g.map((c, i) => i === hd[0] ? { v: 5, up: true } : c);
+      if (badFinish(p, sim)) { // lieber die höchste offene Karte tauschen
+        let hi = -1; g.forEach((c, i) => { if (c && c.up && (hi < 0 || c.v > g[hi].v)) hi = i; });
+        if (hi >= 0 && g[hi].v > hold) { disc.push(g[hi].v); g[hi] = { v: hold, up: true }; hold = null; last = p; return after(p, hi); }
+      }
+    }
+    disc.push(hold); hold = null;
+    if (hd.length) {
+      // verdeckte Karte in einer Spalte mit Paar bevorzugen
+      let f = hd.find(i => { const ix = colIdx(i).filter(j => j !== i && g[j] && g[j].up); return ix.length === 2 && g[ix[0]].v === g[ix[1]].v; });
+      if (f == null) f = pick(r, hd);
+      g[f].up = true; last = p;
+      return after(p, f);
+    }
+    after(p, -1);
+  }
+  function roundEnd() {
+    state = 'end';
+    G.forEach(g => g.forEach(c => { if (c) c.up = true; }));
+    const sc = G.map(g => g.reduce((a, c) => a + (c ? c.v : 0), 0));
+    const raw = sc.slice();
+    if (finisher >= 0 && sc[finisher] > 0 && sc.some((v, q) => q !== finisher && v <= sc[finisher])) sc[finisher] *= 2;
+    sc.forEach((v, p) => tot[p] += v);
+    render();
+    const done = !full || tot.some(v => v >= 100);
+    const best = Math.min(...tot), winner = tot.indexOf(best);
+    const rows = G.map((_, p) => h('tr', { class: p === winner && done ? 'win' : '' }, h('td', {}, p ? K_NAMES[p] : bT('Du', 'You')),
+      h('td', {}, String(raw[p]) + (sc[p] !== raw[p] ? ' ×2' : '')), full ? h('td', {}, String(tot[p])) : null));
+    const box = h('div', { class: 'br-over' }, h('div', { class: 'br-over-card sj-score' },
+      h('div', { class: 'br-over-t' }, done ? (winner === 0 && tot.filter(v => v === best).length === 1 ? bT('Gewonnen!', 'You win!') : bT(`${winner ? K_NAMES[winner] : 'Du'} gewinnt`, `${winner ? K_NAMES[winner] : 'You'} win${winner ? 's' : ''}`)) : bT(`Runde ${round} vorbei`, `Round ${round} over`)),
+      h('table', { class: 'sj-tab' }, h('tr', {}, h('th', {}, ''), h('th', {}, bT('Runde', 'Round')), full ? h('th', {}, bT('Gesamt', 'Total')) : null), ...rows),
+      h('div', { class: 'actions' }, done ? null : h('button', { class: 'btn main', type: 'button', onclick: () => { box.remove(); starter = finisher; newRound(); } }, bT('Nächste Runde', 'Next round')))));
+    if (!done) return table.append(box);
+    over = true;
+    const iWin = winner === 0 && tot.filter(v => v === best).length === 1;
+    if (iWin) {
+      brBurst(...brCenter(mineBox), 60); brSfx('win');
+      const opp = Math.min(...tot.slice(1));
+      const pts = full ? Math.max(50, 300 - tot[0] + (opp - tot[0]) * 2) : Math.max(20, 100 + (opp - tot[0]) * 5);
+      box.querySelector('.actions').append(h('p', { class: 'note' }, bT('Gleich geht’s zur Wertung …', 'Scoring …')));
+      table.append(box);
+      return setTimeout(() => finish(fullKey('skyjo', d), { s: pts, extra: bT(`${tot[0]} Punkte gegen ${opp} · ${round} Runde${round > 1 ? 'n' : ''}`, `${tot[0]} points vs ${opp} · ${round} round${round > 1 ? 's' : ''}`) }, seed), 2200);
+    }
+    brSfx('lose');
+    box.querySelector('.actions').append(h('button', { class: 'btn main', type: 'button', onclick: () => skyjoGame(newSeed(), d, opt) }, bT('Nochmal', 'Play again')),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => showTab('spiele') }, bT('Übersicht', 'Overview')));
+    table.append(box);
+  }
+  stage.replaceChildren(table);
+  newRound();
+}
+
+// ==================================================================
+//  Scrabble (deutsche Buchstabenverteilung, 102 Steine)
+// ==================================================================
+const SC_VAL = { E: 1, N: 1, S: 1, I: 1, R: 1, T: 1, U: 1, A: 1, D: 1, H: 2, G: 2, L: 2, O: 2, M: 3, B: 3, W: 3, Z: 3, C: 4, F: 4, K: 4, P: 4, 'Ä': 6, J: 6, 'Ü': 6, V: 6, 'Ö': 8, X: 8, Q: 10, Y: 10, '?': 0 };
+const SC_CNT = 'E15N9S7I6R6T6U6A5D4H4G3L3O3M4B2W1Z1C2F2K2P1Ä1J1Ü1V1Ö1X1Q1Y1?2';
+const SC_LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ'.split('');
+const SC_2 = 'AB AD AH AL AM AN AS AU BE DA DU EH EI EM EN ER ES EU FA GE HA HE HM HO IA ID IM IN IR IS JA JE JO KO LA LE LI LO MA ME MI MO MU NA NE NU OB OD OH OM ON OP OS PI PO RE SE SO TE TO UM UN UR US WE WO ZU ÄH ÖD'.split(' ');
+function scBag(r) { const b = []; SC_CNT.replace(/(\D)(\d+)/g, (_, l, n) => { for (let i = 0; i < +n; i++) b.push(l); }); return shuffle(r, b); }
+const SC_PREM = (() => {
+  const q = {}, set = (t, a) => a.forEach(([y, x]) => q[y + ',' + x] = t);
+  set('TW', [[0, 0], [0, 7], [7, 0]]); set('DW', [[1, 1], [2, 2], [3, 3], [4, 4], [7, 7]]); set('TL', [[1, 5], [5, 1], [5, 5]]);
+  set('DL', [[0, 3], [3, 0], [2, 6], [6, 2], [3, 7], [7, 3], [6, 6]]);
+  return Array.from({ length: 225 }, (_, i) => { const y = Math.floor(i / 15), x = i % 15; return q[Math.min(y, 14 - y) + ',' + Math.min(x, 14 - x)] || ''; });
+})();
+const SC_PLAB = { TW: bT('3×W', '3×W'), DW: bT('2×W', '2×W'), TL: bT('3×B', '3×L'), DL: bT('2×B', '2×L') };
+let SC_DICT = null, SC_BYLEN = null;
+function scDict() {
+  if (SC_DICT) return SC_DICT;
+  const S2 = new Set(SC_2);
+  const add = w => { w = String(w || '').toUpperCase().replace(/ß/g, 'SS'); if (/^[A-ZÄÖÜ]{2,15}$/.test(w)) S2.add(w); };
+  try { wspData(); for (const L of WSP_LENS) for (const w of WSP_DICT[L]) S2.add(w); } catch (e) {}
+  try { WORDS.forEach(add); } catch (e) {}
+  try { MORSE_WORDS.forEach(add); } catch (e) {}
+  try { TYPE_WORDS.forEach(add); } catch (e) {}
+  try { HANG_WORDS.forEach(x => add(x[0])); } catch (e) {}
+  try { Object.values(WS_WORDS).forEach(v => (Array.isArray(v) ? v : [v]).forEach(s => String(s).split(/[\s:,]+/).forEach(add))); } catch (e) {}
+  CN_ALL.forEach(add);
+  SC_DICT = S2; SC_BYLEN = {};
+  for (const w of S2) if (w.length <= 8) (SC_BYLEN[w.length] ||= []).push(w);
+  return S2;
+}
+const scPrev = (j, st) => st === 1 ? (j % 15 ? j - 1 : -1) : (j >= 15 ? j - 15 : -1);
+const scNext = (j, st) => st === 1 ? (j % 15 < 14 ? j + 1 : -1) : (j + 15 < 225 ? j + 15 : -1);
+const scNb = i => [scPrev(i, 1), scNext(i, 1), scPrev(i, 15), scNext(i, 15)].filter(j => j >= 0);
+// Prüft eine Legung: pl = [{i, l, blank}] → {err} oder {words:[{w,s}], score}
+function scEval(B, pl, first) {
+  if (!pl.length) return { err: bT('Leg zuerst Steine aufs Brett.', 'Place some tiles first.') };
+  const M = new Map(pl.map(p => [p.i, p]));
+  const get = i => M.get(i) || B[i];
+  const ys = new Set(pl.map(p => Math.floor(p.i / 15))), xs = new Set(pl.map(p => p.i % 15));
+  let st;
+  if (pl.length === 1) { const i = pl[0].i; st = (scPrev(i, 1) >= 0 && B[scPrev(i, 1)]) || (scNext(i, 1) >= 0 && B[scNext(i, 1)]) ? 1 : 15; }
+  else if (ys.size === 1) st = 1; else if (xs.size === 1) st = 15; else return { err: bT('Alle Steine müssen in einer Reihe oder Spalte liegen.', 'All tiles must be in one row or column.') };
+  const word = (i, s) => {
+    let a = i; while (scPrev(a, s) >= 0 && get(scPrev(a, s))) a = scPrev(a, s);
+    const cells = []; for (let j = a; j >= 0 && get(j); j = scNext(j, s)) cells.push(j);
+    return cells;
+  };
+  const main = word(pl[0].i, st);
+  if (!pl.every(p => main.includes(p.i))) return { err: bT('Zwischen deinen Steinen darf keine Lücke sein.', 'No gaps between your tiles.') };
+  const score = cells => {
+    let s = 0, m = 1;
+    for (const j of cells) {
+      const t = get(j), v = t.blank ? 0 : SC_VAL[t.l];
+      if (M.has(j)) { const pr = SC_PREM[j]; s += v * (pr === 'DL' ? 2 : pr === 'TL' ? 3 : 1); if (pr === 'DW') m *= 2; if (pr === 'TW') m *= 3; }
+      else s += v;
+    }
+    return s * m;
+  };
+  const words = [];
+  if (main.length > 1) words.push(main);
+  for (const p of pl) { const c = word(p.i, st === 1 ? 15 : 1); if (c.length > 1) words.push(c); }
+  if (!words.length) return { err: bT('Ein Wort braucht mindestens zwei Buchstaben.', 'A word needs at least two letters.') };
+  if (first) { if (!M.has(112)) return { err: bT('Das erste Wort muss über die Mitte ★ gehen.', 'The first word must cover the centre ★.') }; }
+  else if (!words.some(c => c.some(j => !M.has(j)))) return { err: bT('Dein Wort muss an liegende Steine anschließen.', 'Your word must connect to tiles on the board.') };
+  const out = words.map(c => ({ w: c.map(j => get(j).l).join(''), s: score(c) }));
+  const total = out.reduce((a, x) => a + x.s, 0) + (pl.length === 7 ? 50 : 0);
+  return { words: out, score: total, bingo: pl.length === 7 };
+}
+// Computer-Zug: alle passenden Wörter durchprobieren
+function scAI(B, rack, first, d) {
+  const dict = scDict();
+  const cnt = {}; let blanks = 0;
+  rack.forEach(l => l === '?' ? blanks++ : cnt[l] = (cnt[l] || 0) + 1);
+  const maxL = d === 'l' ? 5 : 8;
+  // Wörter, deren fehlende Buchstaben (nicht auf der Hand) höchstens 5 sind
+  const cand = [];
+  for (let L = 2; L <= maxL; L++) for (const w of SC_BYLEN[L] || []) {
+    const c = Object.assign({}, cnt); let miss = '';
+    for (const ch of w) { if (c[ch]) c[ch]--; else miss += ch; }
+    if (miss.length - blanks <= (first ? 0 : Math.min(5, L - 1))) cand.push([w, miss]);
+  }
+  const moves = []; const filled = i => !!B[i];
+  for (const st of [1, 15]) for (let ln = 0; ln < 15; ln++) {
+    const cells = Array.from({ length: 15 }, (_, k) => st === 1 ? ln * 15 + k : k * 15 + ln);
+    const lets = cells.map(i => B[i] ? B[i].l : null);
+    const adj = cells.map(i => !B[i] && scNb(i).some(filled));
+    if (first ? !cells.includes(112) : !lets.some(Boolean) && !adj.some(Boolean)) continue;
+    const lc = {}; lets.forEach(l => { if (l) lc[l] = (lc[l] || 0) + 1; });
+    for (const [w, miss] of cand) {
+      if (miss.length > blanks) { let short = 0; const t = Object.assign({}, lc); for (const ch of miss) { if (t[ch]) t[ch]--; else short++; } if (short > blanks) continue; }
+      const L = w.length;
+      for (let s = 0; s + L <= 15; s++) {
+        if (s > 0 && lets[s - 1]) continue; if (s + L < 15 && lets[s + L]) continue;
+        const c = Object.assign({}, cnt); let bl = blanks, fixed = 0, touch = false, ok = true; const pl = [];
+        for (let k = 0; k < L; k++) {
+          const l0 = lets[s + k], ch = w[k];
+          if (l0) { if (l0 !== ch) { ok = false; break; } fixed++; continue; }
+          if (adj[s + k]) touch = true;
+          if (c[ch]) { c[ch]--; pl.push({ i: cells[s + k], l: ch }); }
+          else if (bl) { bl--; pl.push({ i: cells[s + k], l: ch, blank: true }); }
+          else { ok = false; break; }
+        }
+        if (!ok || !pl.length) continue;
+        if (first ? !pl.some(p => p.i === 112) : !(fixed || touch)) continue;
+        const res = scEval(B, pl, first);
+        if (res.err || !res.words.every(x => dict.has(x.w))) continue;
+        moves.push({ pl, score: res.score - (d === 's' && !res.bingo ? pl.filter(p => p.blank).length * 8 : 0), real: res.score, words: res.words });
+        if (moves.length > 6000) break;
+      }
+    }
+  }
+  if (!moves.length) return null;
+  moves.sort((a, b) => b.score - a.score);
+  if (d === 's') return moves[0];
+  if (d === 'm') return moves[Math.floor(Math.random() * Math.min(5, moves.length))];
+  const lo = moves.slice(Math.floor(moves.length * .4));
+  return lo[Math.floor(Math.random() * lo.length)] || moves[moves.length - 1];
+}
+
+function scrabbleGame(seed, d = 'm') {
+  const run = openPlay('Scrabble', d), r = rng(seed);
+  document.onkeydown = null;
+  const dict = scDict();
+  let bag = scBag(r);
+  const B = Array(225).fill(null);
+  const racks = [[], []], score = [0, 0];
+  let pend = [], sel = -1, cur = 0, over = false, busy = false, passes = 0, swapMode = false, swapSel = new Set(), lastIdx = new Set();
+  const refill = p => { while (racks[p].length < 7 && bag.length) racks[p].push(bag.pop()); };
+  refill(0); refill(1);
+  const first = () => !B[112];
+  const boardEl = h('div', { class: 'sc-board' });
+  const rackEl = h('div', { class: 'sc-rack' });
+  const btns = h('div', { class: 'sc-btns' });
+  const side = h('div', { class: 'sc-side' });
+  const msg = h('div', { class: 'uno-msg sc-msg' });
+  const prev = h('div', { class: 'sc-prev' });
+  const log = [];
+  const wrap = h('div', { class: 'sc-wrap' }, h('div', { class: 'sc-main' }, h('div', { class: 'sc-boardbox' }, boardEl), prev, rackEl, btns, msg), side);
+  const say = t => kSay(msg, t);
+  const tile = (l, blank, cls = '') => h('span', { class: 'sc-tile ' + cls + (blank ? ' blank' : '') }, h('b', {}, l === '?' ? '' : l), h('small', {}, blank || l === '?' ? '' : SC_VAL[l]));
+  const cells = Array.from({ length: 225 }, (_, i) => {
+    const el = h('button', { type: 'button', class: 'sc-cell ' + (SC_PREM[i] || '') + (i === 112 ? ' star' : ''), 'aria-label': `${String.fromCharCode(65 + i % 15)}${Math.floor(i / 15) + 1}`, onclick: () => cellClick(i) });
+    boardEl.append(el); return el;
+  });
+  function drawBoard() {
+    const pm = new Map(pend.map(p => [p.i, p]));
+    cells.forEach((el, i) => {
+      const t = B[i], p = pm.get(i);
+      if (t) el.replaceChildren(tile(t.l, t.blank, lastIdx.has(i) ? 'last' : ''));
+      else if (p) el.replaceChildren(tile(p.l, p.blank, 'pend'));
+      else el.replaceChildren(i === 112 ? h('i', {}, '★') : SC_PREM[i] ? h('i', {}, SC_PLAB[SC_PREM[i]]) : '');
+      el.classList.toggle('full', !!(t || p));
+      el.classList.toggle('drop', !t && !p && sel >= 0 && cur === 0);
+    });
+  }
+  function drawRack() {
+    const used = new Set(pend.map(p => p.ri));
+    rackEl.replaceChildren(...racks[0].map((l, k) => used.has(k) ? h('span', { class: 'sc-slot' }) :
+      h('button', { type: 'button', class: 'sc-rb' + (sel === k ? ' sel' : '') + (swapSel.has(k) ? ' swap' : ''), disabled: cur !== 0 || over || busy, onclick: () => rackClick(k) }, tile(l, false))));
+  }
+  function drawSide() {
+    side.replaceChildren(
+      h('div', { class: 'sc-score' + (cur === 0 && !over ? ' on' : '') }, h('span', {}, bT('Du', 'You')), h('b', {}, score[0])),
+      h('div', { class: 'sc-score' + (cur === 1 && !over ? ' on' : '') }, h('span', {}, 'Robo 🤖'), h('b', {}, score[1])),
+      h('div', { class: 'sc-bag' }, bT(`Im Beutel: ${bag.length}`, `In the bag: ${bag.length}`), h('small', {}, bT(` · Robo hat ${racks[1].length} Steine`, ` · Robo has ${racks[1].length} tiles`))),
+      h('div', { class: 'sc-log' }, h('b', {}, bT('Letzte Züge', 'Last moves')), ...log.slice(-7).reverse().map(x => h('div', {}, x))));
+  }
+  function drawBtns() {
+    const my = cur === 0 && !over && !busy;
+    btns.replaceChildren(
+      swapMode ? h('button', { type: 'button', class: 'btn main', disabled: !my || !swapSel.size, onclick: doSwap }, bT(`${swapSel.size} tauschen`, `Swap ${swapSel.size}`))
+        : h('button', { type: 'button', class: 'btn main', disabled: !my || !pend.length, onclick: submit }, bT('Legen', 'Play')),
+      h('button', { type: 'button', class: 'btn ghost', disabled: !my || !pend.length, onclick: () => { pend = []; sel = -1; preview(); drawAll(); } }, bT('Zurück', 'Recall')),
+      h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: () => { pend = []; sel = -1; const rk = racks[0]; for (let i = rk.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rk[i], rk[j]] = [rk[j], rk[i]]; } preview(); drawAll(); } }, bT('Mischen', 'Shuffle')),
+      h('button', { type: 'button', class: 'btn ghost' + (swapMode ? ' on' : ''), disabled: !my || bag.length < 7, onclick: () => { swapMode = !swapMode; swapSel.clear(); pend = []; sel = -1; preview(); drawAll(); if (swapMode) say(bT('Tippe die Steine an, die du tauschen willst.', 'Tap the tiles you want to swap.')); } }, swapMode ? bT('Abbrechen', 'Cancel') : bT('Tauschen', 'Swap')),
+      h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: () => { pend = []; say(bT('Du passt.', 'You pass.')); log.push(bT('Du: gepasst', 'You: pass')); endTurn(0, 0); } }, bT('Passen', 'Pass')));
+  }
+  const drawAll = () => { drawBoard(); drawRack(); drawSide(); drawBtns(); wrap.classList.toggle('myturn', cur === 0 && !over); };
+  function preview() {
+    if (!pend.length) return prev.replaceChildren();
+    const res = scEval(B, pend.map(p => ({ i: p.i, l: p.l, blank: p.blank })), first());
+    prev.replaceChildren(res.err ? h('span', { class: 'bad' }, res.err) : h('span', {}, ...res.words.map(x => h('b', { class: dict.has(x.w) ? 'ok' : 'unk' }, x.w + ' ')), `= ${res.score} ${bT('Punkte', 'points')}` + (res.bingo ? ' (+50 Bingo!)' : '')));
+  }
+  function rackClick(k) {
+    if (cur !== 0 || over || busy) return;
+    if (swapMode) { swapSel.has(k) ? swapSel.delete(k) : swapSel.add(k); return drawAll(); }
+    sel = sel === k ? -1 : k; brSfx('click'); drawAll();
+  }
+  function pickLetter() {
+    return new Promise(res => {
+      const box = h('div', { class: 'br-over' }, h('div', { class: 'br-over-card sc-pick' }, h('div', { class: 'br-over-t' }, bT('Joker: welcher Buchstabe?', 'Blank: which letter?')),
+        h('div', { class: 'sc-letters' }, ...SC_LET.map(l => h('button', { type: 'button', class: 'sc-rb', onclick: () => { box.remove(); res(l); } }, tile(l, true)))),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', onclick: () => { box.remove(); res(null); } }, bT('Abbrechen', 'Cancel')))));
+      wrap.append(box);
+    });
+  }
+  async function cellClick(i) {
+    if (cur !== 0 || over || busy || swapMode) return;
+    const pi = pend.findIndex(p => p.i === i);
+    if (pi >= 0) { pend.splice(pi, 1); brSfx('tick'); preview(); return drawAll(); }
+    if (B[i] || sel < 0) return;
+    const l = racks[0][sel], ri = sel;
+    let real = l, blank = false;
+    if (l === '?') { real = await pickLetter(); if (!real) return; blank = true; }
+    pend.push({ i, l: real, blank, ri }); brSfx('click');
+    // nächsten freien Stein automatisch wählen
+    const used = new Set(pend.map(p => p.ri));
+    sel = racks[0].findIndex((_, k) => !used.has(k) && k > ri); if (sel < 0) sel = racks[0].findIndex((_, k) => !used.has(k));
+    preview(); drawAll();
+  }
+  function confirmUnknown(ws) {
+    return new Promise(res => {
+      const box = h('div', { class: 'br-over' }, h('div', { class: 'br-over-card' },
+        h('div', { class: 'br-over-t' }, bT('Unbekanntes Wort', 'Unknown word')),
+        h('p', {}, bT(`„${ws.join(', ')}“ steht nicht in Brainix’ Wörterbuch. Das kennt nicht jede Form – trotzdem legen?`, `“${ws.join(', ')}” isn’t in Brainix’s (German) word list. Play it anyway?`)),
+        h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn main', onclick: () => { box.remove(); res(true); } }, bT('Trotzdem legen', 'Play anyway')),
+          h('button', { type: 'button', class: 'btn ghost', onclick: () => { box.remove(); res(false); } }, bT('Ändern', 'Change')))));
+      wrap.append(box);
+    });
+  }
+  function commit(p, pl, res) {
+    lastIdx = new Set(pl.map(x => x.i));
+    pl.forEach(x => B[x.i] = { l: x.l, blank: !!x.blank });
+    if (p === 0) { const used = new Set(pend.map(x => x.ri)); racks[0] = racks[0].filter((_, k) => !used.has(k)); pend = []; }
+    else pl.forEach(x => racks[1].splice(racks[1].indexOf(x.blank ? '?' : x.l), 1));
+    score[p] += res.score;
+    log.push(`${p ? 'Robo' : bT('Du', 'You')}: ${res.words.map(x => x.w).join(', ')} +${res.score}`);
+    refill(p);
+  }
+  async function submit() {
+    if (cur !== 0 || busy || over || !pend.length) return;
+    const pl = pend.map(p => ({ i: p.i, l: p.l, blank: p.blank }));
+    const res = scEval(B, pl, first());
+    if (res.err) { brSfx('bad'); return say(res.err); }
+    const unk = res.words.map(x => x.w).filter(w => !dict.has(w));
+    if (unk.length) { busy = true; const ok = await confirmUnknown(unk); busy = false; if (!ok) return drawAll(); }
+    commit(0, pl, res); sel = -1; prev.replaceChildren();
+    brSfx(res.bingo ? 'win' : 'ok');
+    if (res.bingo) brBurst(...brCenter(boardEl), 40);
+    say(bT(`${res.words.map(x => x.w).join(', ')}: +${res.score} Punkte`, `${res.words.map(x => x.w).join(', ')}: +${res.score} points`));
+    endTurn(0, res.score);
+  }
+  function doSwap() {
+    if (!swapSel.size || bag.length < 7) return;
+    const out = [...swapSel].map(k => racks[0][k]);
+    racks[0] = racks[0].filter((_, k) => !swapSel.has(k));
+    refill(0); bag = shuffle(r, bag.concat(out));
+    swapMode = false; swapSel.clear(); log.push(bT(`Du: ${out.length} getauscht`, `You: swapped ${out.length}`));
+    say(bT('Getauscht.', 'Swapped.')); endTurn(0, 0);
+  }
+  function endTurn(p, pts) {
+    passes = pts ? 0 : passes + 1;
+    if (!racks[p].length && !bag.length) return end(p);
+    if (passes >= 4) return end(-1);
+    cur = 1 - p; drawAll();
+    if (cur === 1) setTimeout(aiTurn, 450);
+  }
+  async function aiTurn() {
+    if (run.dead || over) return;
+    busy = true; say(bT('Robo überlegt …', 'Robo is thinking …')); drawAll();
+    await sleep(500); if (run.dead) return;
+    const mv = scAI(B, racks[1], first(), d);
+    if (mv) {
+      const res = scEval(B, mv.pl, first());
+      commit(1, mv.pl, res); busy = false;
+      say(bT(`Robo legt ${res.words.map(x => x.w).join(', ')} für ${res.score} Punkte.`, `Robo plays ${res.words.map(x => x.w).join(', ')} for ${res.score} points.`));
+      brSfx('click');
+      return endTurn(1, res.score);
+    }
+    busy = false;
+    if (bag.length >= 7) {
+      const out = racks[1].filter(l => SC_VAL[l] >= 4 || 'Q X Y'.includes(l)).slice(0, 4); if (!out.length) out.push(...racks[1].slice(0, 3));
+      out.forEach(l => racks[1].splice(racks[1].indexOf(l), 1)); refill(1); bag = shuffle(r, bag.concat(out));
+      log.push(bT(`Robo: ${out.length} getauscht`, `Robo: swapped ${out.length}`)); say(bT('Robo tauscht Steine.', 'Robo swaps tiles.'));
+    } else { log.push(bT('Robo: gepasst', 'Robo: pass')); say(bT('Robo passt.', 'Robo passes.')); }
+    endTurn(1, 0);
+  }
+  function end(p) {
+    over = true;
+    const rest = racks.map(rk => rk.reduce((a, l) => a + SC_VAL[l], 0));
+    if (p >= 0) { score[p] += rest[1 - p]; score[1 - p] -= rest[1 - p]; } else { score[0] -= rest[0]; score[1] -= rest[1]; }
+    drawAll();
+    if (score[0] > score[1]) {
+      brBurst(...brCenter(boardEl), 60); brSfx('win');
+      return setTimeout(() => finish(fullKey('scrabble', d), { s: Math.max(1, score[0]), extra: bT(`${score[0]} : ${score[1]} gegen Robo`, `${score[0]} : ${score[1]} against Robo`) }, seed), 1200);
+    }
+    brSfx('lose');
+    wrap.append(brEndCard(score[0] === score[1] ? bT('Unentschieden!', 'A draw!') : bT('Robo hat gewonnen.', 'Robo won.'), () => scrabbleGame(newSeed(), d), `${score[0]} : ${score[1]}`));
+  }
+  document.onkeydown = e => {
+    if (cur !== 0 || over || busy || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Enter' && pend.length) { e.preventDefault(); submit(); return; }
+    if (e.key === 'Escape' && pend.length) { pend = []; sel = -1; preview(); drawAll(); return; }
+    const k = e.key.toUpperCase(), used = new Set(pend.map(p => p.ri));
+    const ri = racks[0].findIndex((l, i) => l === k && !used.has(i));
+    if (ri >= 0) { sel = ri; drawAll(); }
+  };
+  stage.replaceChildren(wrap);
+  drawAll();
+  say(bT('Stein antippen, dann ein Feld. Erstes Wort über die Mitte ★.', 'Tap a tile, then a square. First word covers the centre ★.'));
+}
+
+// ==================================================================
+//  Codenames (Wortdetektive): Solo gegen Computer + Party mit Spielleiter-Code
+// ==================================================================
+// Hinweiswort → passende Begriffe. Daraus entstehen das Spielfeld und die Computer-Hinweise.
+const CN_THEMES = {
+  Meer: 'Welle Strand Schiff Hai Insel Anker Pirat Wal Muschel Koralle Leuchtturm Fisch',
+  Weltall: 'Stern Mond Rakete Planet Komet Astronaut Satellit Sonne Mars',
+  Wald: 'Baum Fuchs Pilz Eule Hirsch Moos Förster Specht Zapfen',
+  Winter: 'Schnee Eis Ski Schal Schlitten Pinguin Iglu Frost',
+  Schule: 'Lehrer Tafel Heft Pause Zeugnis Prüfung Kreide Lineal Klasse',
+  Küche: 'Messer Gabel Topf Herd Löffel Pfanne Ofen Kühlschrank',
+  Mittelalter: 'Ritter Burg König Schwert Drache Turm Krone Schild Prinzessin',
+  Musik: 'Gitarre Klavier Note Trommel Band Konzert Oper Takt',
+  Fußball: 'Tor Ball Elfmeter Trainer Stadion Pokal Netz Karte Schiedsrichter',
+  Zirkus: 'Clown Zelt Löwe Elefant Akrobat Manege Zauberer Seil',
+  Zeit: 'Uhr Kalender Sekunde Sanduhr Wecker Jahr Woche Minute',
+  Geld: 'Bank Münze Schein Gold Tresor Börse Euro Kasse',
+  Krankenhaus: 'Arzt Spritze Pflaster Bett Kittel Herz Notfall Pille',
+  Garten: 'Blume Rose Gießkanne Zaun Biene Rasen Wurm Baum Beet',
+  Bauernhof: 'Kuh Schwein Traktor Stall Huhn Pferd Ei Heu Milch',
+  Wüste: 'Kamel Sand Kaktus Oase Pyramide Skorpion Sonne Durst',
+  Ägypten: 'Pyramide Mumie Pharao Nil Kamel Sphinx Sand',
+  Computer: 'Maus Tastatur Bildschirm Virus Netz Code Drucker Chip Cloud',
+  Märchen: 'Hexe Prinzessin Drache Frosch Zwerg Wolf Schloss Apfel Spiegel',
+  Feuer: 'Kerze Rauch Asche Vulkan Funke Drache Feuerwehr Holz Grill',
+  Wasser: 'Regen Fluss Welle Brunnen Eis Wolke Dusche See Tropfen',
+  Wetter: 'Regen Wolke Blitz Schnee Sonne Sturm Nebel Regenbogen Wind',
+  Reise: 'Koffer Pass Flugzeug Hotel Karte Strand Zug Ticket',
+  Verkehr: 'Auto Ampel Zug Bus Rad Stau Brücke Tunnel Reifen',
+  Halloween: 'Kürbis Hexe Geist Spinne Fledermaus Skelett Maske Vampir Kerze',
+  Weihnachten: 'Stern Krippe Engel Geschenk Baum Kerze Schnee Glocke Keks',
+  Detektiv: 'Lupe Spur Dieb Polizei Rätsel Schloss Schlüssel Maske Code',
+  Gefängnis: 'Gitter Zelle Dieb Schlüssel Wache Flucht Mauer',
+  Savanne: 'Löwe Elefant Giraffe Zebra Nashorn Krokodil Affe',
+  Insekten: 'Biene Ameise Käfer Fliege Mücke Raupe Schmetterling Heuschrecke',
+  Kino: 'Film Popcorn Leinwand Star Kamera Ticket Held',
+  Theater: 'Bühne Vorhang Maske Rolle Applaus Oper Clown',
+  Körper: 'Herz Hand Kopf Nase Auge Zahn Knie Ohr',
+  Gesicht: 'Nase Auge Mund Ohr Bart Brille Zahn',
+  Berg: 'Gipfel Schnee Ski Hütte Kreuz Seil Fels Adler Lawine',
+  Kirche: 'Glocke Kreuz Engel Orgel Turm Kerze Pfarrer',
+  Hochzeit: 'Ring Braut Kuss Torte Kleid Blume Tanz Glocke',
+  Licht: 'Lampe Kerze Sonne Blitz Stern Taschenlampe Leuchtturm Mond',
+  Strom: 'Kabel Batterie Blitz Stecker Lampe Chip',
+  Werkzeug: 'Hammer Säge Nagel Schraube Zange Bohrer',
+  Schatz: 'Gold Pirat Truhe Karte Insel Münze Krone Schlüssel',
+  Post: 'Brief Paket Marke Bote Kasten',
+  Schach: 'König Turm Springer Dame Bauer Läufer Brett',
+  Poker: 'König Dame Bube Ass Herz Joker Chip Bluff',
+  Hund: 'Knochen Leine Hütte Ball Pfote Wolf',
+  Katze: 'Maus Pfote Milch Kralle Löwe Tiger',
+  Vogel: 'Adler Eule Feder Nest Ei Flügel Specht Pinguin',
+  Luft: 'Ballon Flugzeug Wolke Wind Drachen Feder',
+  Nacht: 'Mond Stern Eule Traum Bett Fledermaus Vampir Wecker',
+  Schlaf: 'Bett Traum Kissen Decke Wecker Pyjama',
+  Party: 'Ballon Torte Geschenk Tanz Kerze Konfetti',
+  Obst: 'Apfel Banane Kirsche Zitrone Birne Traube',
+  Gelb: 'Zitrone Banane Sonne Gold Biene Käse Taxi',
+  Rot: 'Rose Kirsche Herz Feuerwehr Blut Tomate Ampel Erdbeere',
+  Grün: 'Frosch Gras Moos Kaktus Blatt Ampel Gurke',
+  Italien: 'Pizza Nudel Gondel Oper Eis Vulkan',
+  Frühstück: 'Ei Brot Kaffee Milch Honig Toast Müsli',
+  Bäckerei: 'Brot Brezel Kuchen Mehl Ofen Keks Torte',
+  Glück: 'Kleeblatt Hufeisen Schwein Würfel Lotto Stern Marienkäfer',
+  Magie: 'Zauberstab Hut Hase Hexe Trick Karte Umhang Zauberer',
+  Superheld: 'Umhang Maske Held Kraft Spinne Fledermaus Schild',
+  Urzeit: 'Dinosaurier Knochen Vulkan Höhle Mammut Fossil',
+  Höhle: 'Fledermaus Stein Bär Schatz Drache Fackel',
+  Schmuck: 'Ring Kette Diamant Gold Perle Krone',
+  Kleidung: 'Hut Schal Kleid Jeans Mantel Schuh Knopf',
+  Fahrrad: 'Rad Reifen Kette Klingel Helm Pedal',
+  Fahren: 'Auto Reifen Motor Lenkrad Tank Stau Ampel Garage',
+  Spiel: 'Würfel Karte Ball Puppe Figur Brett',
+  Tanz: 'Musik Walzer Ball Paar Schuh Bühne',
+  Honig: 'Biene Bär Wabe Brot Gold Glas',
+};
+const CN_MAP = (() => { const m = {}; for (const [k, v] of Object.entries(CN_THEMES)) m[k] = new Set(v.split(' ')); return m; })();
+const CN_ALL = (() => { const s = new Set(); Object.values(CN_MAP).forEach(v => v.forEach(w => s.add(w))); Object.keys(CN_MAP).forEach(k => s.delete(k)); return [...s]; })();
+const CN_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const cnCode = () => Array.from({ length: 4 }, () => CN_ABC[Math.floor(Math.random() * 32)]).join('');
+const cnSeed = code => [...code].reduce((a, ch) => a * 32 + Math.max(0, CN_ABC.indexOf(ch)), 0) + 777001;
+const CN_C = { b: '#2F6FDB', r: '#E5484D', n: '#C9B48A', a: '#1d2229' };
+// 25 Begriffe + Farben (start: 'b' | 'r' | null = zufällig)
+function cnDeal(seed, start = null) {
+  const r = rng(seed), words = [];
+  const th = shuffle(r, Object.keys(CN_MAP));
+  for (const t of th) {
+    for (const w of shuffle(r, [...CN_MAP[t]]).slice(0, randInt(r, 2, 3))) if (CN_ALL.includes(w) && !words.includes(w) && words.length < 25) words.push(w);
+    if (words.length >= 25) break;
+  }
+  const st = start || (r() < .5 ? 'b' : 'r'), ot = st === 'b' ? 'r' : 'b';
+  const col = shuffle(r, [...Array(9).fill(st), ...Array(8).fill(ot), ...Array(7).fill('n'), 'a']);
+  return { words, col, start: st };
+}
+// Computer-Spielleiter: Hinweiswort, das viele eigene und keine gefährlichen Begriffe trifft
+function cnClue(deal, rev, team, d, used, rr) {
+  const open = deal.words.map((w, i) => rev[i] ? null : w);
+  const clash = lab => { const L = lab.toLowerCase(); return open.some(w => w && w.length >= 3 && (L.includes(w.toLowerCase()) || w.toLowerCase().includes(L))); };
+  let best = null;
+  for (const pass of [0, 1]) {
+    for (const [lab, set] of Object.entries(CN_MAP)) {
+      if ((pass === 0 && used.has(lab)) || clash(lab)) continue;
+      let own = [], opp = 0, neu = 0, ass = 0;
+      open.forEach((w, i) => { if (!w || !set.has(w)) return; const c = deal.col[i]; if (c === team) own.push(i); else if (c === 'a') ass++; else if (c === 'n') neu++; else opp++; });
+      if (!own.length) continue;
+      if (ass && d !== 'l') continue;
+      const s = own.length * 10 - opp * (d === 's' ? 9 : 5) - neu * 3 - ass * 25 + rr() * (d === 's' ? 1 : 5);
+      if (!best || s > best.s) best = { s, t: lab, n: d === 'l' ? Math.min(own.length, 2) : own.length };
+    }
+    if (best) break;
+  }
+  return best || { t: '?', n: 1 };
+}
+function cnCardEl(w, col, shown, key, onclick) {
+  return h('button', { type: 'button', class: 'cn-card' + (shown ? ' rev c-' + col : '') + (key ? ' key c-' + col : ''), disabled: !onclick || shown, onclick, style: `--cc:${CN_C[col] || ''}` },
+    h('span', {}, w), shown && col === 'a' ? h('i', {}, '☠') : null);
+}
+
+function cnGame(seed, d = 'm') {
+  const run = openPlay('Codenames', d), rr = rng(seed);
+  document.onkeydown = null;
+  const deal = cnDeal(seed, 'b');
+  const rev = Array(25).fill(false), used = new Set();
+  let clue = null, left = 0, round = 0, over = false, busy = false;
+  const grid = h('div', { class: 'cn-grid' });
+  const clueBox = h('div', { class: 'cn-clue' });
+  const info = h('div', { class: 'cn-info' });
+  const msg = h('div', { class: 'uno-msg cn-msg' });
+  const passBtn = h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (!busy && !over && clue) redTurn(); } }, bT('Runde beenden', 'End turn'));
+  const wrap = h('div', { class: 'cn-wrap' }, h('div', { class: 'cn-top' }, clueBox, info), grid, h('div', { class: 'cn-bot' }, msg, passBtn));
+  const say = t => kSay(msg, t);
+  const leftOf = c => deal.col.filter((x, i) => x === c && !rev[i]).length;
+  function render() {
+    grid.replaceChildren(...deal.words.map((w, i) => cnCardEl(w, deal.col[i], rev[i], false, !over && !busy && clue ? () => guess(i) : null)));
+    info.replaceChildren(h('span', { class: 'cn-cnt b' }, bT('Blau (du) ', 'Blue (you) '), h('b', {}, leftOf('b'))), h('span', { class: 'cn-cnt r' }, bT('Rot ', 'Red '), h('b', {}, leftOf('r'))));
+    clueBox.replaceChildren(clue ? h('div', {}, h('small', {}, bT('Hinweis vom Spielleiter', 'Spymaster’s clue')), h('div', { class: 'cn-word' }, clue.t, h('b', {}, clue.n)),
+      h('small', {}, bT(`Noch ${left} Tipp${left === 1 ? '' : 's'}`, `${left} guess${left === 1 ? '' : 'es'} left`))) : h('small', {}, bT('Rot ist dran …', 'Red is playing …')));
+    passBtn.disabled = !clue || busy || over;
+  }
+  function giveClue() {
+    round++;
+    clue = cnClue(deal, rev, 'b', d, used, rr); used.add(clue.t);
+    left = clue.n + 1;
+    say(bT(`Finde Begriffe zu „${clue.t}“ (${clue.n}).`, `Find words for “${clue.t}” (${clue.n}).`));
+    render();
+  }
+  function guess(i) {
+    if (over || busy || !clue || rev[i]) return;
+    rev[i] = true;
+    const c = deal.col[i];
+    if (c === 'a') { brSfx('lose'); say(bT('Der Attentäter! Verloren.', 'The assassin! You lose.')); return lose(); }
+    if (c === 'b') {
+      brSfx('ok'); left--;
+      if (!leftOf('b')) return win();
+      if (left <= 0) { say(bT('Richtig – keine Tipps mehr.', 'Correct – no guesses left.')); render(); return setTimeout(redTurn, 700); }
+      say(bT('Richtig! Weiter oder Runde beenden.', 'Correct! Keep going or end the turn.')); return render();
+    }
+    brSfx('bad');
+    if (c === 'r' && !leftOf('r')) { say(bT('Das war Rots letzter Begriff.', 'That was Red’s last word.')); return lose(); }
+    say(c === 'r' ? bT('Das gehört Rot.', 'That’s Red’s.') : bT('Neutral – Runde vorbei.', 'Neutral – turn over.'));
+    render(); setTimeout(redTurn, 700);
+  }
+  async function redTurn() {
+    if (over || run.dead) return;
+    clue = null; busy = true; render();
+    await sleep(700); if (run.dead) return;
+    const k = d === 'l' ? (round % 2 ? 1 : 0) : d === 's' && rr() < .4 ? 2 : 1;
+    for (let j = 0; j < k; j++) {
+      const opts = deal.col.map((c, i) => c === 'r' && !rev[i] ? i : -1).filter(i => i >= 0);
+      if (!opts.length) break;
+      const i = pick(rr, opts); rev[i] = true; brSfx('tick');
+      say(bT(`Rot findet „${deal.words[i]}“.`, `Red finds “${deal.words[i]}”.`)); render();
+      if (!leftOf('r')) { busy = false; return lose(); }
+      await sleep(650); if (run.dead) return;
+    }
+    if (!k) say(bT('Rot findet diesmal nichts.', 'Red finds nothing this time.'));
+    busy = false;
+    giveClue();
+  }
+  function showAll() { deal.col.forEach((_, i) => rev[i] = true); render(); }
+  function win() {
+    over = true;
+    const pts = 150 + leftOf('r') * 25 + Math.max(0, 9 - round) * 25;
+    showAll(); brBurst(...brCenter(grid), 60); brSfx('win');
+    setTimeout(() => finish(fullKey('codenames', d), { s: pts, extra: bT(`Alle blauen Begriffe in ${round} Runden gefunden`, `Found all blue words in ${round} rounds`) }, seed), 1300);
+  }
+  function lose() { over = true; busy = false; showAll(); wrap.append(brEndCard(bT('Verloren!', 'You lost!'), () => cnGame(newSeed(), d), bT('Schwarz = Attentäter, Rot = Gegner, Beige = neutral.', 'Black = assassin, red = opponent, beige = neutral.'))); }
+  stage.replaceChildren(wrap);
+  giveClue();
+}
+
+// ---- Party: ein Gerät für das Spielfeld, Spielleiter sehen die Karte über den Code ----
+function cnPartySetup() {
+  openPlay(bT('Codenames · Party', 'Codenames · Party'), null);
+  document.onkeydown = null;
+  const inp = h('input', { class: 'cn-inp', maxlength: 4, placeholder: 'ABCD', autocomplete: 'off', 'aria-label': bT('Partie-Code', 'Game code') });
+  const go = mode => { const c = (inp.value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 4) { inp.focus(); inp.classList.add('bad'); return; } mode === 'key' ? cnKey(c) : cnParty(c); };
+  stage.replaceChildren(h('div', { class: 'br-setup' },
+    h('div', { class: 'prompt' }, h('div', { class: 'sub' }, bT('Zwei Teams, ein Gerät', 'Two teams, one device')), h('p', { class: 'q' }, 'Codenames')),
+    h('p', { class: 'note' }, bT('Teilt euch in Blau und Rot, jedes Team hat einen Spielleiter. Das Spielfeld läuft auf diesem Gerät (am besten Beamer oder Tablet). Die Spielleiter öffnen auf ihrem Handy Brainix → Codenames → „Spielleiter-Karte“ und geben den Code ein. Sie sagen pro Runde ein Wort und eine Zahl, ihr Team tippt die Begriffe an.',
+      'Split into Blue and Red, each team has a spymaster. The board runs on this device. Spymasters open Brainix → Codenames → “Spymaster key” on their phone and enter the code. They give one word and a number per turn, their team taps the words.')),
+    h('div', { class: 'actions' }, h('button', { class: 'btn main', type: 'button', onclick: () => cnParty(cnCode()) }, bT('Neue Partie', 'New game'))),
+    h('p', { class: 'note' }, bT('Oder Code eingeben:', 'Or enter a code:')), inp,
+    h('div', { class: 'actions' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => go('board') }, bT('Spielfeld öffnen', 'Open board')),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => go('key') }, bT('Spielleiter-Karte', 'Spymaster key')))));
+}
+function cnParty(code) {
+  openPlay(bT('Codenames · Party', 'Codenames · Party'), null);
+  const deal = cnDeal(cnSeed(code));
+  const rev = Array(25).fill(false);
+  let team = deal.start, over = false;
+  const grid = h('div', { class: 'cn-grid' });
+  const head = h('div', { class: 'cn-top' });
+  const msg = h('div', { class: 'uno-msg cn-msg' });
+  const wrap = h('div', { class: 'cn-wrap party' }, head, grid, h('div', { class: 'cn-bot' }, msg,
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => { if (over) return; team = team === 'b' ? 'r' : 'b'; render(); kSay(msg, tName(team) + bT(' ist dran.', ' to play.')); } }, bT('Zug beenden', 'End turn')),
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => cnKey(code, true) }, bT('Karte zeigen', 'Show key'))));
+  const tName = t => t === 'b' ? bT('Blau', 'Blue') : bT('Rot', 'Red');
+  const leftOf = c => deal.col.filter((x, i) => x === c && !rev[i]).length;
+  function render() {
+    head.replaceChildren(h('div', { class: 'cn-clue' }, h('small', {}, bT('Partie-Code für die Spielleiter', 'Code for the spymasters')), h('div', { class: 'cn-code' }, code)),
+      h('div', { class: 'cn-info' }, h('span', { class: 'cn-cnt b' + (team === 'b' && !over ? ' on' : '') }, bT('Blau ', 'Blue '), h('b', {}, leftOf('b'))),
+        h('span', { class: 'cn-cnt r' + (team === 'r' && !over ? ' on' : '') }, bT('Rot ', 'Red '), h('b', {}, leftOf('r')))));
+    grid.replaceChildren(...deal.words.map((w, i) => cnCardEl(w, deal.col[i], rev[i], false, over ? null : () => tap(i))));
+    wrap.style.setProperty('--team', CN_C[team]);
+  }
+  function tap(i) {
+    if (over || rev[i]) return;
+    rev[i] = true; const c = deal.col[i];
+    if (c === 'a') { over = true; brSfx('lose'); render(); return kSay(msg, bT(`Attentäter! ${tName(team === 'b' ? 'r' : 'b')} gewinnt.`, `Assassin! ${tName(team === 'b' ? 'r' : 'b')} wins.`)); }
+    if (!leftOf(c) && c !== 'n') { over = true; brSfx('win'); render(); brBurst(...brCenter(grid), 50); return kSay(msg, bT(`${tName(c)} gewinnt!`, `${tName(c)} wins!`)); }
+    if (c === team) { brSfx('ok'); kSay(msg, bT('Richtig – weiter raten oder Zug beenden.', 'Correct – keep guessing or end the turn.')); }
+    else { brSfx('bad'); team = team === 'b' ? 'r' : 'b'; kSay(msg, (c === 'n' ? bT('Neutral. ', 'Neutral. ') : bT('Falsches Team! ', 'Wrong team! ')) + tName(team) + bT(' ist dran.', ' to play.')); }
+    render();
+  }
+  stage.replaceChildren(wrap); render();
+  kSay(msg, bT(`${tName(team)} beginnt (9 Begriffe).`, `${tName(team)} starts (9 words).`));
+}
+function cnKey(code, back) {
+  const deal = cnDeal(cnSeed(code));
+  const box = h('div', { class: 'cn-wrap key' },
+    h('div', { class: 'cn-top' }, h('div', { class: 'cn-clue' }, h('small', {}, bT('Spielleiter-Karte · nur für die Spielleiter!', 'Spymaster key · spymasters only!')), h('div', { class: 'cn-code' }, code)),
+      h('div', { class: 'cn-info' }, h('span', { class: 'cn-cnt ' + deal.start }, bT(`${deal.start === 'b' ? 'Blau' : 'Rot'} beginnt`, `${deal.start === 'b' ? 'Blue' : 'Red'} starts`)))),
+    h('div', { class: 'cn-grid' }, ...deal.words.map((w, i) => cnCardEl(w, deal.col[i], false, true, null))),
+    h('p', { class: 'note' }, bT('Blau = Team Blau, Rot = Team Rot, Beige = neutral, Schwarz = Attentäter (nie antippen lassen!).', 'Blue = team blue, red = team red, beige = neutral, black = assassin (never let them tap it!).')));
+  if (back) { const ov = h('div', { class: 'br-over cn-fix' }, h('div', { class: 'br-over-card cn-keycard' }, box, h('div', { class: 'actions' }, h('button', { class: 'btn main', type: 'button', onclick: () => ov.remove() }, bT('Schließen', 'Close'))))); stage.firstChild.append(ov); return; }
+  openPlay(bT('Codenames · Spielleiter', 'Codenames · Spymaster'), null);
+  stage.replaceChildren(box);
+}
+
+// ---------- Registrierung ----------
+{
+  Object.assign(KEYS, { skipbo: { label: 'Skip-Bo', unit: 'Punkte' }, skyjo: { label: 'Skyjo', unit: 'Punkte' }, scrabble: { label: 'Scrabble', unit: 'Punkte' }, codenames: { label: 'Codenames', unit: 'Punkte' } });
+  Object.assign(MODES, { skipbo: (s, d) => sbGame(s, d, { n: 2, stock: 20 }), skyjo: (s, d) => skyjoGame(s, d, { n: 3 }), scrabble: (s, d) => scrabbleGame(s, d), codenames: (s, d) => cnGame(s, d) });
+  ICO.skipbo = '<rect x="3" y="6" width="10" height="14" rx="2"/><rect x="11" y="4" width="10" height="14" rx="2"/><path d="M14.5 9h3M16 9v5"/>';
+  ICO.skyjo = '<rect x="3" y="4" width="5" height="7" rx="1"/><rect x="9.5" y="4" width="5" height="7" rx="1"/><rect x="16" y="4" width="5" height="7" rx="1"/><rect x="3" y="13" width="5" height="7" rx="1"/><rect x="9.5" y="13" width="5" height="7" rx="1"/><rect x="16" y="13" width="5" height="7" rx="1"/>';
+  ICO.scrabble = '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M5.5 9l1.5-4 1.5 4M6 7.6h2"/>';
+  ICO.codenames = '<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/>';
+  Object.assign(GAME_ICO, { 'Skip-Bo': 'skipbo', Skyjo: 'skyjo', Scrabble: 'scrabble', Codenames: 'codenames' });
+  const N = [
+    ['Skip-Bo', 'Karten von 1 bis 12 der Reihe nach ablegen, Joker clever nutzen und als Erster den eigenen Stapel leeren – gegen 1 bis 3 Computer.',
+      [['skipbo', bT('Gegen 1 Computer', 'Against 1 computer'), bT('Stapel 20', 'Stock 20')], [() => sbSetup(S.diff), bT('Einstellen', 'Custom'), bT('2–4 Spieler', '2–4 players')]],
+      () => h('span', { class: 'k-art-sb' }, h('i', {}, '1'), h('i', {}, '7'), h('b', {}, 'SB')), 'Brett- & Duellspiele'],
+    ['Skyjo', 'Zwölf verdeckte Karten, möglichst wenig Punkte: tauschen, aufdecken und Spalten mit drei gleichen Zahlen abräumen.',
+      [['skyjo', bT('Eine Runde', 'One round'), bT('3 Spieler', '3 players')], [() => sjSetup(S.diff), bT('Einstellen', 'Custom'), bT('Bis 100 Punkte', 'To 100 points')]],
+      () => h('span', { class: 'k-art-sj' }, h('i', { style: '--sc:#4B4FC4' }, '-2'), h('i', { style: '--sc:#2E9E5B' }, '3'), h('i', { style: '--sc:#E2AE00' }, '7'), h('i', { style: '--sc:#E5484D' }, '12')), 'Brett- & Duellspiele'],
+    ['Scrabble', 'Wörter aus sieben Buchstaben legen, Prämienfelder nutzen und den Computer „Robo“ schlagen. Mit deutscher Buchstabenverteilung und Wörterbuch.',
+      [['scrabble', bT('Gegen Robo', 'Against Robo')]],
+      () => h('span', { class: 'k-art-sc' }, h('i', {}, 'W', h('small', {}, '3')), h('i', {}, 'O', h('small', {}, '2')), h('i', {}, 'R', h('small', {}, '1'))), 'Sprache & Wörter'],
+    ['Codenames', 'Der Spielleiter gibt ein Wort und eine Zahl – welche Begriffe sind gemeint? Solo gegen den Computer oder als Party mit zwei Teams.',
+      [['codenames', bT('Solo', 'Solo'), bT('Computer gibt Hinweise', 'Computer gives clues')], [() => cnPartySetup(), 'Party', bT('2 Teams, Spielleiter-Code', '2 teams, spymaster code')]],
+      () => h('span', { class: 'k-art-cn' }, ...['b', 'n', 'r', 'r', 'b', 'n', 'a', 'b', 'n'].map(c => h('i', { style: `--cc:${CN_C[c]}` }))), 'Sprache & Wörter'],
+  ];
+  for (const [t, p, modes, art, catName] of N) {
+    if (GAMES.some(g => g.t === t)) continue;
+    GAMES.push({ t, p, art, modes });
+    (OR_CATS[catName] || OR_CATS['Brett- & Duellspiele']).push(t);
+    try { BRX_NEW.add(t); } catch (e) {}
+  }
+  renderCards();
+}
+/*/BRX:karten*/
 /*BRX:frisch*/
 // ==================================================================
 //  Etappe 28: Mehr Abwechslung (26.11.2026)
