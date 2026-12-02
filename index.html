@@ -3120,6 +3120,20 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .k-art-wt i.red { color: #D93A3A; }
 @media (max-width: 480px) { .wt-hand .sn-card, .wt-slot .sn-card { width: 52px; height: 74px; } .wt-hand { gap: 6px; } .wt-mid { gap: 18px; } }
 /*/BRX:watten*/
+/*BRX:cnonline*/
+.cn-card.rev.c-g { background: #2e9e6b; color: #fff; border-color: transparent; animation: kFlip .4s; }
+.cn-card.rev.c-a { background: #1d2229; color: #fff; border-color: transparent; }
+.cn-card.kg:not(.rev) { box-shadow: inset 0 0 0 3px #2e9e6b; }
+.cn-card.ka:not(.rev) { background: #1d2229; color: #fff; border-color: transparent; }
+.cn-card.mk:not(.rev) { background: color-mix(in srgb, #C9B48A 45%, var(--card)); }
+.cn-card.mk:not(.rev).ka { background: #1d2229; }
+.cn-cnt.cno-g { background: #2e9e6b; } .cn-cnt.cno-t { background: #6b7280; }
+.cn-inp.cno-w { width: min(240px, 60vw); letter-spacing: .02em; text-transform: none; font-size: 1.15rem; }
+.cn-inp.cno-n { width: 74px; letter-spacing: 0; font-size: 1.15rem; }
+.cno-hist { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: .8rem; color: var(--muted); }
+.cno-hist span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--edge); }
+.cno-err:empty { display: none; }
+/*/BRX:cnonline*/
 /*BRX:effekte*/
 /* ===== Etappe 29: Effekte für alle Spiele (bei „Weniger Animation“ aus) ===== */
 :root:not(.fx-off) .prompt { animation: fxIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -13260,11 +13274,11 @@ function mpTurnRender() {
   const pl = T.names.map((n, i) => h('span', { class: 'mp-pl' + (tn === i && !stt.over ? ' on' : '') }, G.piece(i), n + (!T.local && T.p[i] === MP.me.id ? ' (du)' : '')));
   let msg;
   if (gone) msg = `${T.names[opp]} hat den Raum verlassen – du gewinnst!`;
-  else if (stt.over) msg = stt.win < 0 ? 'Unentschieden!' + (stt.txt ? ' ' + stt.txt : '') : `${T.names[stt.win]} gewinnt!${stt.txt ? ' ' + stt.txt : ''}`;
+  else if (stt.over) msg = stt.coop ? stt.txt : stt.win < 0 ? 'Unentschieden!' + (stt.txt ? ' ' + stt.txt : '') : `${T.names[stt.win]} gewinnt!${stt.txt ? ' ' + stt.txt : ''}`;
   else msg = T.local ? `${T.names[tn]} ist dran` : T.me < 0 ? `${T.names[tn]} ist dran (du schaust zu)` : tn === T.me ? 'Du bist dran!' + (stt.txt ? ' ' + stt.txt : '') : `${T.names[tn]} ist dran …` + (stt.txt ? ' ' + stt.txt : '');
   const kids = [h('div', { class: 'mp-players mp-turnbar' }, ...pl), h('p', { class: 'mp-msg' + (can && !T.local ? ' go' : ''), 'aria-live': 'polite' }, msg), board];
   if (stt.over || gone) {
-    if (!T.local && T.me >= 0) { const win = gone || stt.win === T.me; const xp = mpReward(win, stt.win < 0); if (xp) kids.push(xpLine(xp)); }
+    if (!T.local && T.me >= 0) { const win = gone || stt.win === T.me || !!stt.coopWin; const xp = mpReward(win, stt.win < 0 && !stt.coop); if (xp) kids.push(xpLine(xp)); }
     kids.push(T.local ? h('div', { class: 'actions' }, h('button', { class: 'btn main', type: 'button', onclick: () => mpLocalTurnStart(T.g, [T.names[1], T.names[0]]) }, 'Revanche'), h('button', { class: 'btn ghost', type: 'button', onclick: mpLocalSetup }, 'Anderes Spiel')) : mpEndButtons());
   } else if (!T.local) kids.push(h('div', { class: 'actions' }, MP.host ? h('button', { class: 'btn ghost', type: 'button', onclick: () => confirm('Spiel abbrechen und zurück zur Lobby?') && mpToLobby() }, 'Spiel abbrechen') : null,
     h('button', { class: 'btn ghost', type: 'button', onclick: () => confirm('Raum verlassen? Das Spiel ist dann verloren.') && mpLeave() }, 'Raum verlassen')));
@@ -22132,6 +22146,123 @@ function wattenGame(seed, d = 'm', opt = {}) {
   renderCards();
 }
 /*/BRX:watten*/
+/*BRX:cnonline*/
+// ==================================================================
+//  Etappe 42: Codenames Duett – online (und reihum) zu zweit, kooperativ
+//  Jeder sieht nur seinen eigenen Schlüssel. Hinweis geben, Partner rät, 10 Runden Zeit.
+// ==================================================================
+const CNO_TOKENS = 10;
+let cnoDraft = { w: '', k: 1 };
+
+function cnoKeys(seed) {
+  const deal = cnDeal(seed, 'b');
+  const r = rng((Number(seed) || 0) + 13);
+  const p = shuffle(r, [...Array(25).keys()]);
+  const ka = Array(25).fill('n'), kb = Array(25).fill('n');
+  for (let k = 0; k < 3; k++) { ka[p[k]] = 'g'; kb[p[k]] = 'g'; }
+  for (let k = 3; k <= 8; k++) ka[p[k]] = 'g';
+  for (let k = 9; k <= 14; k++) kb[p[k]] = 'g';
+  ka[p[15]] = 'a'; kb[p[15]] = 'a';
+  ka[p[9]] = 'a'; kb[p[3]] = 'a'; ka[p[16]] = 'a'; kb[p[17]] = 'a';
+  return { words: deal.words, keys: [ka, kb] };
+}
+function cnoGreen(s, j) { return s.k[0][j] === 'g' || s.k[1][j] === 'g'; }
+function cnoEnd(s) {
+  s.tok--; s.clue = null; s.ph = 'clue'; s.t = 1 - s.t; s.g = 0;
+  if (s.tok <= 0) s.out = { win: false, why: 't' };
+}
+function cnoAvail(s) { return s.w.some((_, i) => !s.rev[i] && !s.mk[s.t][i]); }
+
+TG.cn = {
+  init(seed) {
+    const d = cnoKeys(seed);
+    return { w: d.words, k: d.keys, rev: Array(25).fill(0), mk: [Array(25).fill(0), Array(25).fill(0)], t: 0, ph: 'clue', clue: null, left: 0, tok: CNO_TOKENS, g: 0, hist: [], out: null };
+  },
+  turn: s => s.ph === 'clue' ? s.t : 1 - s.t,
+  apply(s, m, idx) {
+    if (s.out) return false;
+    if (s.ph === 'clue') {
+      if (idx !== s.t) return false;
+      const w = String((m && m.w) || '').trim().slice(0, 24), k = (m && m.k) | 0;
+      if (!w || k < 1 || k > 9) return false;
+      const L = w.toLowerCase();
+      if (s.w.some((x, i) => !s.rev[i] && x.toLowerCase() === L)) return false;
+      s.clue = { w, k }; s.left = k + 1; s.ph = 'guess'; s.g = 0; s.hist.push({ by: idx, w, k });
+      return true;
+    }
+    if (idx !== 1 - s.t) return false;
+    if (m && m.pass) { if (!s.g && cnoAvail(s)) return false; cnoEnd(s); return true; }
+    const i = m && m.i;
+    if (!(i >= 0 && i < 25) || s.rev[i] || s.mk[s.t][i]) return false;
+    const c = s.k[s.t][i];
+    if (c === 'a') { s.rev[i] = 3; s.out = { win: false, why: 'a' }; return true; }
+    if (c === 'g') {
+      s.rev[i] = 1; s.g++; s.left--;
+      if (s.w.every((_, j) => !cnoGreen(s, j) || s.rev[j] === 1)) { s.out = { win: true }; return true; }
+      if (s.left <= 0) cnoEnd(s);
+      return true;
+    }
+    s.mk[s.t][i] = 1; cnoEnd(s); return true;
+  },
+  status(s) {
+    const found = s.rev.filter(x => x === 1).length;
+    if (!s.out) return { over: false, txt: `Gefunden: ${found}/15 · Runden übrig: ${s.tok}` };
+    const txt = s.out.win ? `Geschafft! Alle 15 Begriffe gefunden (${CNO_TOKENS - s.tok} Runden).` : s.out.why === 'a' ? 'Ein Attentäter! Verloren.' : `Die Zeit ist abgelaufen (${found}/15). Verloren.`;
+    return { over: true, win: -1, coop: true, coopWin: s.out.win, txt };
+  },
+  render(s, ctx) {
+    const me = ctx.me, over = !!s.out;
+    const myKey = me >= 0 ? s.k[me] : null;
+    const canGuess = ctx.can && s.ph === 'guess';
+    const grid = h('div', { class: 'cn-grid cno', role: 'grid', 'aria-label': 'Codenames-Spielfeld' });
+    s.w.forEach((w, i) => {
+      let cls = 'cn-card';
+      if (s.rev[i] === 1) cls += ' rev c-g';
+      else if (s.rev[i] === 3) cls += ' rev c-a';
+      else {
+        if (s.mk[0][i] || s.mk[1][i]) cls += ' mk';
+        const kk = over ? (s.k[0][i] === 'a' || s.k[1][i] === 'a' ? 'a' : cnoGreen(s, i) ? 'g' : 'n') : myKey ? myKey[i] : 'n';
+        if (kk === 'g') cls += ' kg'; else if (kk === 'a') cls += ' ka';
+      }
+      grid.append(h('button', { type: 'button', class: cls, disabled: !canGuess || !!s.rev[i] || !!s.mk[s.t][i], onclick: () => ctx.move({ i }) }, h('span', {}, w), s.rev[i] === 3 ? h('i', {}, '☠') : null));
+    });
+    const giverName = ctx.names[s.t], guessName = ctx.names[1 - s.t];
+    const found = s.rev.filter(x => x === 1).length;
+    const top = h('div', { class: 'cn-top' },
+      h('div', { class: 'cn-clue' }, s.clue
+        ? h('div', {}, h('small', {}, `Hinweis von ${giverName}`), h('div', { class: 'cn-word' }, s.clue.w, h('b', {}, s.clue.k)), h('small', {}, `Noch ${s.left} Tipp${s.left === 1 ? '' : 's'}`))
+        : h('small', {}, over ? 'Spiel beendet' : `${giverName} gibt gleich einen Hinweis …`)),
+      h('div', { class: 'cn-info' }, h('span', { class: 'cn-cnt cno-g' }, 'Gefunden ', h('b', {}, found + '/15')), h('span', { class: 'cn-cnt cno-t' }, 'Runden ', h('b', {}, s.tok))));
+    const kids = [top, grid];
+    if (!over && me >= 0) {
+      let role;
+      if (s.ph === 'clue') role = me === s.t ? 'Du gibst den Hinweis. Grün = Begriffe, die dein Partner finden soll, schwarz = Attentäter.' : `${giverName} überlegt sich einen Hinweis …`;
+      else role = me === s.t ? `${guessName} rät. Deine Karte siehst du unten markiert.` : 'Rate die Begriffe zum Hinweis. Grün/schwarz zeigt deine eigene Karte.';
+      kids.push(h('p', { class: 'note' }, role));
+      if (ctx.can && s.ph === 'clue') {
+        const note = h('p', { class: 'note cno-err' }, '');
+        const inp = h('input', { class: 'cn-inp cno-w', maxlength: 24, placeholder: 'Hinweiswort', value: cnoDraft.w, autocomplete: 'off', 'aria-label': 'Hinweiswort', oninput: e => { cnoDraft.w = e.target.value; } });
+        const num = h('input', { class: 'cn-inp cno-n', type: 'number', min: 1, max: 9, value: cnoDraft.k, 'aria-label': 'Anzahl', oninput: e => { cnoDraft.k = e.target.value; } });
+        const send = () => {
+          const w = inp.value.trim(), k = parseInt(num.value, 10), L = w.toLowerCase();
+          if (!w) { inp.classList.add('bad'); inp.focus(); return; }
+          if (!(k >= 1 && k <= 9)) { num.classList.add('bad'); return; }
+          if (s.w.some((x, i) => !s.rev[i] && x.toLowerCase() === L)) { inp.classList.add('bad'); note.textContent = 'Das Wort liegt auf dem Spielfeld – nimm ein anderes.'; return; }
+          cnoDraft = { w: '', k: 1 };
+          ctx.move({ w, k });
+        };
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+        kids.push(h('div', { class: 'cn-bot' }, inp, num, h('button', { class: 'btn main', type: 'button', onclick: send }, 'Hinweis geben')), note);
+      }
+      if (canGuess) kids.push(h('div', { class: 'cn-bot' }, h('button', { class: 'btn ghost', type: 'button', disabled: !s.g && cnoAvail(s), onclick: () => ctx.move({ pass: 1 }) }, 'Runde beenden')));
+    }
+    if (s.hist.length) kids.push(h('div', { class: 'cno-hist' }, ...s.hist.slice(-6).map(x => h('span', {}, `${ctx.names[x.by]}: ${x.w} ${x.k}`))));
+    return h('div', { class: 'cn-wrap' }, ...kids);
+  },
+  piece: i => h('i', { class: 'mp-dot p' + (i + 1) }),
+};
+MP_TURN.cn = 'Codenames Duett';
+/*/BRX:cnonline*/
 /*BRX:frisch*/
 // ==================================================================
 //  Etappe 28: Mehr Abwechslung (26.11.2026)
