@@ -3064,6 +3064,9 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 /*/BRX:party*/
 /*BRX:rummi*/
 /* Etappe 39: Rummikub */
+.br-ghost { position: fixed; z-index: 9999; pointer-events: none; margin: 0; opacity: .92; transform: scale(1.12) rotate(4deg); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+.br-dragging { opacity: .3; }
+.rk-t, .sc-rb { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .rk-table { display: flex; flex-direction: column; gap: 10px; max-width: 760px; margin: 0 auto; position: relative; }
 .rk-table { width: 100%; box-sizing: border-box; min-width: 0; }
 .rk-table > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
@@ -19744,6 +19747,33 @@ function scAI(B, rack, first, d) {
   return lo[Math.floor(Math.random() * lo.length)] || moves[moves.length - 1];
 }
 
+// Ziehen und Ablegen per Maus oder Touch (Touch startet nach kurzem Halten, damit Scrollen geht)
+let brNoClick = 0;
+function brDrag(e, el, onDrop) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const sx = e.clientX, sy = e.clientY, touch = e.pointerType === 'touch';
+  let ghost = null, active = false, timer = null;
+  const tm = ev => { if (active) ev.preventDefault(); };
+  const place = (x, y) => { ghost.style.left = x - ghost.offsetWidth / 2 + 'px'; ghost.style.top = y - ghost.offsetHeight / 2 + 'px'; };
+  const begin = () => {
+    active = true; ghost = el.cloneNode(true); ghost.classList.add('br-ghost');
+    const r0 = el.getBoundingClientRect(); ghost.style.width = r0.width + 'px'; ghost.style.height = r0.height + 'px';
+    document.body.append(ghost); place(sx, sy); el.classList.add('br-dragging'); document.addEventListener('touchmove', tm, { passive: false });
+    try { navigator.vibrate && navigator.vibrate(8); } catch (x) {}
+  };
+  const cleanup = () => {
+    clearTimeout(timer); document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', cn); document.removeEventListener('touchmove', tm);
+    if (ghost) ghost.remove(); el.classList.remove('br-dragging');
+  };
+  const mv = ev => {
+    if (!active) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { if (touch) return cleanup(); begin(); } else return; }
+    place(ev.clientX, ev.clientY);
+  };
+  const up = ev => { const was = active; cleanup(); if (was) { brNoClick = Date.now() + 150; onDrop(document.elementFromPoint(ev.clientX, ev.clientY)); } };
+  const cn = () => cleanup();
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', cn);
+  if (touch) timer = setTimeout(begin, 230);
+}
 function scSetup(d) {
   kSetup('Scrabble', d, bT('Gegen den Computer', 'Against the computer'), [
     { k: 'n', v: 3, q: bT('Wie viele Spieler?', 'How many players?'), o: [[2, '2'], [3, '3'], [4, '4']] },
@@ -19791,7 +19821,7 @@ function scrabbleGame(seed, d = 'm', opt = {}) {
   function drawRack() {
     const used = new Set(pend.map(p => p.ri));
     rackEl.replaceChildren(...racks[0].map((l, k) => used.has(k) ? h('span', { class: 'sc-slot' }) :
-      h('button', { type: 'button', class: 'sc-rb' + (sel === k ? ' sel' : '') + (swapSel.has(k) ? ' swap' : ''), disabled: cur !== 0 || over || busy, onclick: () => rackClick(k) }, tile(l, false))));
+      h('button', { type: 'button', class: 'sc-rb' + (sel === k ? ' sel' : '') + (swapSel.has(k) ? ' swap' : ''), disabled: cur !== 0 || over || busy, onclick: () => rackClick(k), onpointerdown: ev => { if (cur === 0 && !over && !busy && !swapMode) brDrag(ev, ev.currentTarget, under => { const c = under && under.closest('.sc-cell'); if (c) { sel = k; cellClick(cells.indexOf(c)); } }); } }, tile(l, false))));
   }
   function drawSide() {
     side.replaceChildren(
@@ -19834,7 +19864,7 @@ function scrabbleGame(seed, d = 'm', opt = {}) {
     prev.replaceChildren(res.err ? h('span', { class: 'bad' }, res.err) : h('span', {}, ...res.words.map(x => h('b', { class: dict.has(x.w) ? 'ok' : 'unk' }, x.w + ' ')), `= ${res.score} ${bT('Punkte', 'points')}` + (res.bingo ? ' (+50 Bingo!)' : '')));
   }
   function rackClick(k) {
-    if (cur !== 0 || over || busy) return;
+    if (cur !== 0 || over || busy || Date.now() < brNoClick) return;
     if (swapMode) { swapSel.has(k) ? swapSel.delete(k) : swapSel.add(k); return drawAll(); }
     sel = sel === k ? -1 : k; brSfx('click'); drawAll();
   }
@@ -21713,14 +21743,14 @@ function rummikubGame(seed, d = 'm', opt = {}) {
   const val = t => t.j ? 30 : t.n;
   const handPts = p => P[p].hand.reduce((a, t) => a + val(t), 0);
   function tileEl(t, o = {}) {
-    return h('button', { type: 'button', class: 'rk-t ' + (t.j ? 'joker' : 'c' + t.c) + (o.sel ? ' sel' : '') + (o.lock ? ' lock' : '') + (o.nw ? ' nw' : ''), disabled: !!o.dis, onclick: o.on,
+    return h('button', { type: 'button', class: 'rk-t ' + (t.j ? 'joker' : 'c' + t.c) + (o.sel ? ' sel' : '') + (o.lock ? ' lock' : '') + (o.nw ? ' nw' : ''), disabled: !!o.dis, onclick: o.on, onpointerdown: o.pd,
       'aria-label': t.j ? 'Joker' : RK_NAMES[t.c] + ' ' + t.n }, h('b', {}, t.j ? '★' : t.n), h('i', {}));
   }
   function render() {
     const my = myTurn(), sets = my ? work : board;
     const info = sets.map(s => rkAnalyze(s));
     boardEl.replaceChildren(...(sets.length ? info.map((a, si) => h('div', { class: 'rk-set' + (a.ok ? '' : ' bad') },
-      ...a.tiles.map(t => { const lock = my && !P[0].met && orig.has(t.id); return tileEl(t, { sel: sel.has(t.id), lock, dis: !my || lock, nw: lastNew.has(t.id), on: () => toggle(t.id) }); }),
+      ...a.tiles.map(t => { const lock = my && !P[0].met && orig.has(t.id); return tileEl(t, { sel: sel.has(t.id), lock, dis: !my || lock, nw: lastNew.has(t.id), on: () => toggle(t.id), pd: my && !lock ? ev => dragTile(ev, t.id) : null }); }),
       my && sel.size ? h('button', { type: 'button', class: 'rk-add', 'aria-label': bT('Hierher legen', 'Put here'), onclick: () => moveTo(si) }, '+') : null))
       : [h('div', { class: 'rk-empty' }, bT('Noch keine Reihen auf dem Tisch.', 'No sets on the table yet.'))]));
     const hs = (my ? wh : P[0].hand).slice().sort((x, y) => (x.j - y.j) || (sortMode ? (x.n - y.n || x.c - y.c) : (x.c - y.c || x.n - y.n)));
@@ -21731,7 +21761,7 @@ function rummikubGame(seed, d = 'm', opt = {}) {
         h('div', { class: 'rk-bag' }, bT(`Beutel: ${bag.length}`, `Bag: ${bag.length}`))),
       boardEl, msg,
       h('div', { class: 'sn-name' }, h('b', {}, bT('Deine Steine', 'Your tiles')), h('span', {}, ` ${(my ? wh : P[0].hand).length}${P[0].met ? '' : ' · ' + bT('Eröffnung: 30 Punkte', 'Opening: 30 points')}`)),
-      h('div', { class: 'rk-hand' }, ...hs.map(t => tileEl(t, { sel: sel.has(t.id), dis: !my, on: () => toggle(t.id) }))),
+      h('div', { class: 'rk-hand' }, ...hs.map(t => tileEl(t, { sel: sel.has(t.id), dis: !my, on: () => toggle(t.id), pd: my ? ev => dragTile(ev, t.id) : null }))),
       h('div', { class: 'rk-btns' },
         h('button', { type: 'button', class: 'btn ghost', disabled: !my || !sel.size, onclick: () => moveTo(-1) }, bT('Neue Reihe', 'New set')),
         h('button', { type: 'button', class: 'btn main', disabled: !my || !changed, onclick: commit }, bT('Fertig', 'Done')),
@@ -21741,14 +21771,29 @@ function rummikubGame(seed, d = 'm', opt = {}) {
         h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: () => { sortMode = 1 - sortMode; render(); } }, sortMode ? '123' : bT('Farbe', 'Colour'))));
     box.classList.toggle('myturn', my);
   }
-  function toggle(id) { if (!myTurn()) return; sel.has(id) ? sel.delete(id) : sel.add(id); brSfx('click'); render(); }
-  function moveTo(si) {
-    if (!myTurn() || !sel.size) return;
+  function toggle(id) { if (!myTurn() || Date.now() < brNoClick) return; sel.has(id) ? sel.delete(id) : sel.add(id); brSfx('click'); render(); }
+  function moveTo(si) { moveIds(sel, si); }
+  // si: Index einer Reihe, -1 = neue Reihe, -2 = zurueck auf die Hand (nur selbst gelegte Steine)
+  function moveIds(ids, si) {
+    if (!myTurn() || !ids.size) return;
+    if (si === -2) ids = new Set([...ids].filter(id => !orig.has(id)));
+    if (!ids.size) return render();
     const tgt = si >= 0 ? work[si] : null, moved = [];
-    const take = arr => { for (let i = arr.length - 1; i >= 0; i--) if (sel.has(arr[i].id)) moved.unshift(arr.splice(i, 1)[0]); };
+    const take = arr => { for (let i = arr.length - 1; i >= 0; i--) if (ids.has(arr[i].id)) moved.unshift(arr.splice(i, 1)[0]); };
     take(wh); work.forEach(take);
-    if (tgt) tgt.push(...moved); else work.push(moved);
+    if (si === -2) wh.push(...moved); else if (tgt) tgt.push(...moved); else work.push(moved);
     work = work.filter(s => s.length); sel.clear(); brSfx('tick'); render();
+  }
+  function dragTile(ev, id) {
+    if (!myTurn()) return;
+    brDrag(ev, ev.currentTarget, under => {
+      const ids = sel.has(id) ? new Set(sel) : new Set([id]);
+      const setEl = under && under.closest('.rk-set'), handEl = under && under.closest('.rk-hand'), bEl = under && under.closest('.rk-board');
+      if (setEl) moveIds(ids, [...boardEl.children].indexOf(setEl));
+      else if (handEl) moveIds(ids, -2);
+      else if (bEl) moveIds(ids, -1);
+      else render();
+    });
   }
   function resetWork() { work = board.map(s => s.slice()); wh = P[0].hand.slice(); sel.clear(); }
   function startMyTurn() {
