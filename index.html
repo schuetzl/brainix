@@ -3095,6 +3095,31 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .k-art-rk i { width: 20px; height: 28px; border-radius: 5px; background: #f7f2e6; border: 1px solid #c9bf9f; font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
 .k-art-rk i.c0 { color: #1f2937; } .k-art-rk i.c1 { color: #2563eb; } .k-art-rk i.c2 { color: #dc2626; }
 /*/BRX:rummi*/
+/*BRX:watten*/
+/* Etappe 41: Watten */
+.wt-table { display: flex; flex-direction: column; gap: 10px; max-width: 640px; width: 100%; box-sizing: border-box; margin: 0 auto; position: relative; }
+.wt-table > * { min-width: 0; max-width: 100%; }
+.wt-info { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.wt-info .tb-chip.red { color: #D93A3A; }
+.wt-opp { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.wt-opp .sn-card { width: 34px; height: 48px; }
+.wt-mid { display: flex; justify-content: center; gap: 28px; padding: 6px 0 12px; }
+.wt-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 70px; }
+.wt-slot small { color: var(--muted); font-size: .75rem; }
+.wt-msg { text-align: center; min-height: 1.4em; }
+.wt-pick { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.wt-pick small { width: 100%; text-align: center; color: var(--muted); }
+.wt-pick .btn.red { color: #D93A3A; }
+.wt-hand { justify-content: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; }
+.wt-hand .sn-card, .wt-slot .sn-card { width: 58px; height: 82px; }
+.sn-card[data-k]::after { content: attr(data-k); position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); font-size: .56rem; font-weight: 700; padding: 1px 6px; border-radius: 7px; background: var(--accent); color: #fff; white-space: nowrap; }
+.sn-card.wt-weli { box-shadow: 0 0 0 2px #D4A017 inset, 0 1px 3px rgba(0,0,0,.14); }
+.sn-card.wt-weli .sn-c.br { font-size: .6rem; }
+.k-art-wt { display: flex; gap: 4px; }
+.k-art-wt i { width: 24px; height: 34px; border-radius: 6px; background: #fff; color: #1d1d1f; border: 1px solid #cfd4da; font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.k-art-wt i.red { color: #D93A3A; }
+@media (max-width: 480px) { .wt-hand .sn-card, .wt-slot .sn-card { width: 52px; height: 74px; } .wt-hand { gap: 6px; } .wt-mid { gap: 18px; } }
+/*/BRX:watten*/
 /*BRX:effekte*/
 /* ===== Etappe 29: Effekte für alle Spiele (bei „Weniger Animation“ aus) ===== */
 :root:not(.fx-off) .prompt { animation: fxIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -21893,6 +21918,220 @@ function rummikubGame(seed, d = 'm', opt = {}) {
   renderCards();
 }
 /*/BRX:rummi*/
+/*BRX:watten*/
+// ==================================================================
+//  Etappe 41: Watten (zu zweit, Südtiroler/Kärntner Art: 33 Karten mit Weli)
+//  Rang: Guate > Rechter > Blinde > Trümpfe > Rest (nur in der Farbe des Ausspielers)
+// ==================================================================
+const WT_RL = ['7', '8', '9', '10', 'Unter', 'Ober', 'König', 'Ass'], WT_RE = ['7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace'];
+const WT_SN = ['Herz', 'Schellen', 'Laub', 'Eichel'], WT_SE = ['Hearts', 'Bells', 'Leaves', 'Acorns'];
+function wtDeck() { const d = []; for (let s = 0; s < 4; s++) for (let r = 0; r < 8; r++) d.push({ s, r }); d.push({ s: 1, r: -1, w: true }); return d; }
+const wtRv = c => c.w ? 0 : c.r + 1;
+// Staerke einer Karte bei Schlag rs und Trumpffarbe tr
+function wtStr(c, rs, tr) {
+  if (!c.w && c.s === tr && c.r === (rs + 1) % 8) return 1000;   // Guate
+  if (!c.w && c.s === tr && c.r === rs) return 900;              // Rechter
+  if (!c.w && c.r === rs) return 800;                            // Blinde
+  if (c.s === tr) return 100 + wtRv(c);                          // Trumpf (Weli kleinster)
+  return 0;
+}
+// true, wenn b (Antwort) die Karte a (Ausspiel) sticht
+function wtBeats(a, b, rs, tr) {
+  const sa = wtStr(a, rs, tr), sb = wtStr(b, rs, tr);
+  if (sa || sb) return sa === 800 && sb === 800 ? false : sb > sa;
+  return b.s === a.s && wtRv(b) > wtRv(a);
+}
+function wtScore(hand, rs, tr) {
+  return hand.reduce((a, c) => { const s = wtStr(c, rs, tr); return a + (s === 1000 ? 3 : s === 900 ? 2.5 : s === 800 ? 2 : s >= 107 ? 1.5 : s >= 100 ? 1 : .2); }, 0);
+}
+function wtCard(c, cls = '', k) {
+  if (!c) return h('div', { class: 'sn-card empty ' + cls });
+  let e;
+  if (c.w) e = h('div', { class: 'sn-card red wt-weli ' + cls }, h('span', { class: 'sn-c' }, '6', h('br'), SN_S[1]), h('b', {}, SN_S[1]), h('span', { class: 'sn-c br' }, 'Weli'));
+  else { e = mmCard(c, cls); }
+  if (k) e.setAttribute('data-k', k);
+  return e;
+}
+function wtSetup(d) {
+  kSetup('Watten', d, bT('Gegen den Computer', 'Against the computer'), [
+    { k: 'target', v: 11, q: bT('Spiel bis', 'Play to'), o: [[7, '7'], [11, bT('11 (Kärnten)', '11')], [15, '15']] },
+  ], bT('Zu zweit, 5 Karten. Der Nicht-Geber sagt den Schlag (Zahl) an, der Geber die Trumpffarbe. Rang: Guate (eine Stufe über dem Schlag in Trumpf) > Rechter (Schlag in Trumpf) > Blinde (Schlag in anderen Farben) > Trümpfe > Rest (nur in der Farbe des Ausspielers). Ohne Farbzwang, nur gegen Trumpf musst du Trumpf zugeben. Wer drei Stiche hat, bekommt 2 Punkte. Mit „Gehst?“ erhöhst du den Wert um 1: der andere geht mit oder gibt auf. Ab 2 Punkten vor dem Ziel bist du „gespannt“ und darfst nicht mehr steigern.',
+    'Two players, 5 cards. The non-dealer names the rank (Schlag), the dealer the trump suit. Order: Guate (one rank above Schlag in trump) > Rechter (Schlag in trump) > Blinde (Schlag in other suits) > trumps > rest (only in the leader’s suit). No obligation to follow suit, only against a trump you must play a trump. Three tricks win 2 points. “Gehst?” raises the value by 1: the other goes along or gives up. Two points before the target you are “gespannt” and may not raise.'),
+  bT('Karten geben', 'Deal'), st => wattenGame(newSeed(), d, st));
+}
+function wattenGame(seed, d = 'm', opt = {}) {
+  const target = opt.target || 11, run = openPlay('Watten', d), r = rng(seed);
+  document.onkeydown = null;
+  const pts = [0, 0], NM = ['Du', 'Robo'];
+  let dealer = 0, hands = [[], []], rs = null, tr = null, val = 2, lastRaiser = -1, tricks = [0, 0], lead = 0, played = [null, null];
+  let turn = 0, phase = 'idle', over = false, busy = false, hn = 0, lastTrick = '';
+  const box = h('div', { class: 'wt-table' }), msg = h('div', { class: 'uno-msg wt-msg' }), say = t => kSay(msg, t);
+  const gesp = p => pts[p] >= target - 2, anyG = () => gesp(0) || gesp(1);
+  const str = c => wtStr(c, rs, tr);
+  const lab = c => { const s = str(c); return s === 1000 ? 'Guate' : s === 900 ? 'Rechter' : s === 800 ? bT('Blinde', 'Blind') : s >= 100 ? bT('Trumpf', 'Trump') : null; };
+  const canRaise = p => phase === 'play' && val < 6 && lastRaiser !== p && !gesp(p) && !played[p];
+  function legalFor(p) {
+    const hd = hands[p], lc = played[1 - p];
+    if (!lc || str(lc) < 100) return hd.slice();
+    const plain = hd.filter(c => { const s = str(c); return s >= 100 && s < 800; });
+    return plain.length ? hd.filter(c => str(c) >= 100) : hd.slice();
+  }
+  function render() {
+    const my = phase === 'play' && turn === 0 && !busy && !over, lg = my ? legalFor(0) : [];
+    const sorted = hands[0].slice().sort((a, b) => (rs == null ? 0 : str(b) - str(a)) || a.s - b.s || b.r - a.r);
+    const vor = 1 - dealer;
+    box.replaceChildren(
+      h('div', { class: 'tb-score' }, h('span', { class: pts[0] >= pts[1] ? 'on' : '' }, bT('Du ', 'You '), pts[0], gesp(0) ? ' ⚡' : ''), h('span', { class: pts[1] > pts[0] ? 'on' : '' }, 'Robo ', pts[1], gesp(1) ? ' ⚡' : ''), h('span', {}, bT(`bis ${target}`, `to ${target}`))),
+      h('div', { class: 'wt-info' },
+        rs != null ? h('span', { class: 'tb-chip' }, bT('Schlag: ', 'Schlag: '), bT(WT_RL[rs], WT_RE[rs])) : null,
+        tr != null ? h('span', { class: 'tb-chip' + (tr < 2 ? ' red' : '') }, bT('Trumpf: ', 'Trump: '), SN_S[tr], ' ', bT(WT_SN[tr], WT_SE[tr])) : null,
+        phase === 'play' ? h('span', { class: 'tb-chip' }, bT(`Spiel zählt ${val}`, `Hand worth ${val}`)) : null,
+        phase === 'play' ? h('span', { class: 'tb-chip' }, bT(`Stiche ${tricks[0]} : ${tricks[1]}`, `Tricks ${tricks[0]} : ${tricks[1]}`)) : null),
+      h('div', { class: 'sn-backs wt-opp' }, h('b', {}, 'Robo '), ...hands[1].map(() => h('div', { class: 'sn-card back' }))),
+      h('div', { class: 'wt-mid' },
+        h('div', { class: 'wt-slot' }, h('small', {}, 'Robo'), wtCard(played[1], '', played[1] && rs != null ? lab(played[1]) : null)),
+        h('div', { class: 'wt-slot' }, h('small', {}, bT('Du', 'You')), wtCard(played[0], '', played[0] && rs != null ? lab(played[0]) : null))),
+      msg,
+      phase === 'schlag' && vor === 0 ? h('div', { class: 'wt-pick' }, h('small', {}, bT('Sag den Schlag an:', 'Name the Schlag:')), ...WT_RL.map((x, i) => h('button', { type: 'button', class: 'btn ghost', onclick: () => setSchlag(i) }, bT(x, WT_RE[i])))) : null,
+      phase === 'farbe' && dealer === 0 ? h('div', { class: 'wt-pick' }, h('small', {}, bT('Sag die Trumpffarbe an:', 'Name the trump suit:')), ...[0, 1, 2, 3].map(s => h('button', { type: 'button', class: 'btn ghost' + (s < 2 ? ' red' : ''), onclick: () => setFarbe(s) }, SN_S[s] + ' ' + bT(WT_SN[s], WT_SE[s])))) : null,
+      phase === 'respond' ? h('div', { class: 'wt-pick' }, h('button', { type: 'button', class: 'btn main', onclick: () => respond(true) }, bT(`Mitgehen (${val})`, `Go along (${val})`)), h('button', { type: 'button', class: 'btn ghost', onclick: () => respond(false) }, bT(`Aufgeben (Robo +${val - 1})`, `Give up (Robo +${val - 1})`))) : null,
+      h('div', { class: 'sn-hand wt-hand' }, ...sorted.map(c => h('button', { type: 'button', class: 'sn-hc' + (my && lg.includes(c) ? ' can' : ''), disabled: !my || !lg.includes(c), onclick: () => playCard(0, c) }, wtCard(c, '', rs != null && tr != null ? lab(c) : null)))),
+      h('div', { class: 'sn-acts' },
+        h('button', { type: 'button', class: 'btn ghost', disabled: !(my && canRaise(0)), onclick: () => raise(0) }, bT('Gehst?', 'Raise')),
+        gesp(0) ? h('button', { type: 'button', class: 'btn ghost', disabled: !(my && !tricks[0] && !tricks[1] && !played[0] && !played[1] && hands[0].length === 5), onclick: () => handEnd(1, 2, bT('Du gibst auf.', 'You give up.')) }, bT('Aufgeben (Robo +2)', 'Give up (Robo +2)')) : null));
+    box.classList.toggle('myturn', my);
+  }
+  function newHand() {
+    if (over || run.dead) return;
+    hn++; dealer = hn === 1 ? 1 : 1 - dealer;
+    const dk = shuffle(r, wtDeck()); hands = [dk.splice(0, 5), dk.splice(0, 5)];
+    tricks = [0, 0]; played = [null, null]; lastRaiser = -1; rs = tr = null; val = anyG() ? 3 : 2; busy = false; phase = 'schlag';
+    render();
+    if (1 - dealer === 1) {
+      busy = true; say(bT('Robo sagt den Schlag an …', 'Robo names the Schlag …'));
+      setTimeout(() => { if (run.dead || over) return; busy = false; setSchlag(roboSchlag()); }, 1000);
+    } else say(bT('Du hast die Vorhand: Sag den Schlag an.', 'You are forehand: name the Schlag.'));
+  }
+  function roboSchlag() {
+    const hd = hands[1]; if (d === 'l') return pick(r, hd.filter(c => !c.w)).r;
+    const sc = Array(8).fill(0); hd.forEach(c => { if (!c.w) sc[c.r] += 3 + c.r * .1; });
+    return sc.indexOf(Math.max(...sc));
+  }
+  function roboFarbe() {
+    const hd = hands[1]; if (d === 'l') return pick(r, [0, 1, 2, 3]);
+    const sc = [0, 1, 2, 3].map(t => wtScore(hd, rs, t)); return sc.indexOf(Math.max(...sc));
+  }
+  function setSchlag(x) {
+    rs = x; phase = 'farbe'; brSfx('click');
+    if (dealer === 1) { busy = true; render(); say(bT(`Schlag: ${WT_RL[rs]}. Robo sagt die Trumpffarbe an …`, `Schlag: ${WT_RE[rs]}. Robo names the trump suit …`)); setTimeout(() => { if (run.dead || over) return; busy = false; setFarbe(roboFarbe()); }, 1000); }
+    else { render(); say(bT(`Schlag: ${WT_RL[rs]}. Du bist Geber: Sag die Trumpffarbe an.`, `Schlag: ${WT_RE[rs]}. You deal: name the trump suit.`)); }
+  }
+  function setFarbe(t) {
+    tr = t; phase = 'play'; brSfx('click'); lead = 1 - dealer; turn = lead;
+    if (gesp(1) && !gesp(0) && d !== 'l' && wtScore(hands[1], rs, tr) < 1.2) return handEnd(0, 2, bT('Robo gibt auf (gespannt).', 'Robo gives up (gespannt).'));
+    turnStart();
+  }
+  function turnStart() {
+    if (over || run.dead) return;
+    if (turn === 0) { busy = false; render(); return say(played[1] ? bT('Du bist dran – bediene oder stich.', 'Your turn – answer or trump.') : bT('Du spielst aus.', 'You lead.')); }
+    busy = true; render(); setTimeout(roboTurn, 900);
+  }
+  function roboWantsRaise() {
+    if (d === 'l' || !canRaise(1)) return false;
+    const sc = wtScore(hands[1], rs, tr), need = 3 - tricks[1];
+    return (sc >= (d === 's' ? 4.5 : 5.5) && need <= 2) || (tricks[1] >= 2 && sc >= 2.5) || (r() < .05 && tricks[1] > tricks[0]);
+  }
+  function roboTurn() {
+    if (run.dead || over) return;
+    if (roboWantsRaise()) return raise(1);
+    roboPlay();
+  }
+  function roboPlay() {
+    if (run.dead || over) return;
+    const lg = legalFor(1), lc = played[0], hd = hands[1];
+    const low = (a, b) => str(a) - str(b) || wtRv(a) - wtRv(b);
+    let c;
+    if (lc) {
+      const win = lg.filter(x => wtBeats(lc, x, rs, tr)).sort(low);
+      c = win.length ? (d === 'l' ? pick(r, win) : win[0]) : lg.slice().sort(low)[0];
+    } else {
+      const need = 3 - tricks[1], strong = hd.filter(x => str(x) >= 100).length, byStr = hd.slice().sort(low);
+      if (d === 'l') c = pick(r, hd);
+      else if (need >= hd.length || tricks[0] === 2 || strong < need) c = byStr[byStr.length - 1];
+      else c = byStr[0];
+    }
+    playCard(1, c);
+  }
+  function raise(p) {
+    val++; lastRaiser = p; brSfx('click');
+    if (p === 0) {
+      busy = true; render(); say(bT(`Du: „Gehst?“ – Spiel zählt jetzt ${val}.`, `You: “Raise?” – hand now worth ${val}.`));
+      setTimeout(() => {
+        if (run.dead || over) return;
+        const sc = wtScore(hands[1], rs, tr), ok = d === 'l' ? r() < .5 : sc >= (d === 's' ? 3.2 : 4) || (tricks[1] > tricks[0] && sc >= 2);
+        if (ok) { busy = false; render(); say(bT('Robo geht mit.', 'Robo goes along.')); } else handEnd(0, val - 1, bT('Robo gibt auf.', 'Robo gives up.'));
+      }, 1100);
+    } else { phase = 'respond'; busy = false; render(); say(bT(`Robo: „Gehst?“ – Spiel zählt dann ${val}.`, `Robo: “Raise?” – hand then worth ${val}.`)); }
+  }
+  function respond(ok) {
+    if (phase !== 'respond') return;
+    if (!ok) { phase = 'play'; return handEnd(1, val - 1, bT('Du gibst auf.', 'You give up.')); }
+    phase = 'play'; busy = true; render(); say(bT('Du gehst mit.', 'You go along.'));
+    setTimeout(roboPlay, 800);
+  }
+  function playCard(p, c) {
+    if (over) return;
+    hands[p].splice(hands[p].indexOf(c), 1); played[p] = c; brSfx('click');
+    if (played[1 - p]) { busy = true; render(); return setTimeout(resolve, 900); }
+    turn = 1 - p; turnStart();
+  }
+  function resolve() {
+    if (run.dead || over) return;
+    const l = lead, a = played[l], b = played[1 - l];
+    const w = wtBeats(a, b, rs, tr) ? 1 - l : l;
+    tricks[w]++; brSfx(w === 0 ? 'ok' : 'tick'); render();
+    say(w === 0 ? bT('Du stichst.', 'You win the trick.') : bT('Robo sticht.', 'Robo wins the trick.'));
+    if (tricks[w] >= 3) return setTimeout(() => handEnd(w, val), 700);
+    setTimeout(() => { if (run.dead || over) return; played = [null, null]; lead = w; turn = w; turnStart(); }, 900);
+  }
+  function handEnd(w, v, why) {
+    if (over) return;
+    pts[w] += v; busy = true; phase = 'idle'; render();
+    say((why ? why + ' ' : '') + (w === 0 ? bT(`Du gewinnst das Spiel: +${v}.`, `You win the hand: +${v}.`) : bT(`Robo gewinnt das Spiel: +${v}.`, `Robo wins the hand: +${v}.`)));
+    if (pts[w] >= target) return setTimeout(() => end(w), 1300);
+    setTimeout(newHand, 1900);
+  }
+  function end(w) {
+    over = true; render();
+    if (w === 0) {
+      const s = 50 + (target - pts[1]) * 10 + hn * 0; brSfx('ok');
+      return !run.dead && finish(fullKey('watten', d), { s, extra: bT(`${pts[0]} : ${pts[1]} in ${hn} Spielen`, `${pts[0]} : ${pts[1]} in ${hn} hands`) }, seed);
+    }
+    brSfx('lose');
+    klEnd(box, brEndCard(bT('Robo hat gewonnen.', 'Robo won.'), () => wattenGame(newSeed(), d, opt), `${pts[0]} : ${pts[1]}`));
+  }
+  stage.replaceChildren(box); newHand();
+}
+
+// ==================================================================
+//  Registrierung
+// ==================================================================
+{
+  Object.assign(KEYS, { watten: { label: 'Watten', unit: 'Punkte' } });
+  Object.assign(MODES, { watten: (s, d) => wattenGame(s, d, { target: 11 }) });
+  ICO.watten = '<rect x="3" y="5" width="9" height="14" rx="2" transform="rotate(-12 7 12)"/><rect x="12" y="5" width="9" height="14" rx="2" transform="rotate(12 17 12)"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1L12 13.8 10.1 14.8l.4-2.1L9 11.3l2-.3z"/>';
+  Object.assign(GAME_ICO, { Watten: 'watten' });
+  const t = 'Watten';
+  if (!GAMES.some(g => g.t === t)) {
+    GAMES.push({ t, p: 'Das Kärntner und Tiroler Kartenspiel zu zweit: Schlag und Trumpf, Guate, Rechter und Weli. Drei Stiche gewinnen, mit „Gehst?“ den Einsatz erhöhen und bluffen.',
+      art: () => h('span', { class: 'k-art-wt' }, h('i', {}, '6'), h('i', { class: 'red' }, 'W')),
+      modes: [['watten', bT('Bis 11', 'To 11'), bT('gegen Robo', 'vs Robo')], [() => wtSetup(S.diff), bT('Einstellen', 'Custom'), bT('Bis 7, 11 oder 15', 'To 7, 11 or 15')]] });
+    (OR_CATS['Brett- & Duellspiele'] || Object.values(OR_CATS)[0]).push(t);
+    try { BRX_NEW.add(t); } catch (e) {}
+  }
+  renderCards();
+}
+/*/BRX:watten*/
 /*BRX:frisch*/
 // ==================================================================
 //  Etappe 28: Mehr Abwechslung (26.11.2026)
