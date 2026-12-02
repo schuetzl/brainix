@@ -3062,6 +3062,36 @@ button.bs2-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -
 .k-art-we i { width: 20px; height: 24px; border-radius: 6px; background: var(--card2); border: 2px solid var(--edge2); box-sizing: border-box; }
 .k-art-we i:nth-child(2) { background: var(--accent); border-color: var(--accent); }
 /*/BRX:party*/
+/*BRX:rummi*/
+/* Etappe 39: Rummikub */
+.rk-table { display: flex; flex-direction: column; gap: 10px; max-width: 760px; margin: 0 auto; position: relative; }
+.rk-table { width: 100%; box-sizing: border-box; min-width: 0; }
+.rk-table > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.rk-table .sb-opps { flex-wrap: wrap; }
+.rk-set { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+.rk-board { overflow-x: hidden; }
+.rk-bag { margin-left: auto; align-self: center; color: var(--muted); font-size: .85rem; }
+.rk-msg { text-align: center; min-height: 1.4em; }
+.rk-board { min-height: 120px; padding: 10px; border-radius: 16px; border: 1px solid var(--edge); background: var(--card2); display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; max-height: 46vh; overflow: auto; }
+.rk-empty { color: var(--muted); margin: auto; }
+.rk-set { display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); border: 1px solid var(--edge2); align-items: center; }
+.rk-set.bad { border: 2px dashed #E5484D; background: color-mix(in srgb, #E5484D 10%, var(--card)); }
+.rk-hand { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-radius: 14px; border: 1px solid var(--edge); background: var(--card); min-height: 62px; }
+.rk-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.rk-t { position: relative; width: 34px; height: 46px; padding: 0; border-radius: 7px; border: 1px solid #c9bf9f; background: #f7f2e6; box-shadow: 0 2px 0 #c9bf9f; cursor: pointer; font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; transition: transform .1s; }
+.rk-t b { font-weight: 800; }
+.rk-t i { position: absolute; bottom: 4px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: currentColor; opacity: .55; }
+.rk-t.c0 { color: #1f2937; } .rk-t.c1 { color: #2563eb; } .rk-t.c2 { color: #dc2626; } .rk-t.c3 { color: #d97706; } .rk-t.joker { color: #7c3aed; }
+.rk-t:disabled { cursor: default; }
+.rk-t.lock { opacity: .8; filter: saturate(.6); }
+.rk-t.sel { transform: translateY(-5px); outline: 3px solid var(--accent); }
+.rk-t.nw { animation: kLand .4s ease; box-shadow: 0 0 0 2px var(--accent), 0 2px 0 #c9bf9f; }
+.rk-add { width: 30px; height: 46px; border-radius: 7px; border: 2px dashed var(--accent); background: transparent; color: var(--accent); font-size: 1.4rem; cursor: pointer; }
+@media (max-width: 480px) { .rk-t { width: 24px; height: 36px; font-size: .95rem; } .rk-t i { bottom: 3px; width: 5px; height: 5px; } .rk-add { width: 26px; height: 40px; } .rk-board { max-height: 40vh; } }
+.k-art-rk { display: flex; gap: 3px; }
+.k-art-rk i { width: 20px; height: 28px; border-radius: 5px; background: #f7f2e6; border: 1px solid #c9bf9f; font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+.k-art-rk i.c0 { color: #1f2937; } .k-art-rk i.c1 { color: #2563eb; } .k-art-rk i.c2 { color: #dc2626; }
+/*/BRX:rummi*/
 /*BRX:effekte*/
 /* ===== Etappe 29: Effekte für alle Spiele (bei „Weniger Animation“ aus) ===== */
 :root:not(.fx-off) .prompt { animation: fxIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -19714,16 +19744,24 @@ function scAI(B, rack, first, d) {
   return lo[Math.floor(Math.random() * lo.length)] || moves[moves.length - 1];
 }
 
-function scrabbleGame(seed, d = 'm') {
+function scSetup(d) {
+  kSetup('Scrabble', d, bT('Gegen den Computer', 'Against the computer'), [
+    { k: 'n', v: 3, q: bT('Wie viele Spieler?', 'How many players?'), o: [[2, '2'], [3, '3'], [4, '4']] },
+  ], bT('Lege Wörter aus deinen Steinen aufs Brett. Mit „Tipp“ schlägt dir Brainix das beste Wort vor. Wer am Ende die meisten Punkte hat, gewinnt.',
+    'Place words from your tiles on the board. “Hint” suggests the best word. Most points wins.'),
+  bT('Los geht’s', 'Start'), st => scrabbleGame(newSeed(), d, st));
+}
+function scrabbleGame(seed, d = 'm', opt = {}) {
+  const nP = opt.n || 2, NM = ['Du', 'Robo', 'Luna', 'Max'];
   const run = openPlay('Scrabble', d), r = rng(seed);
   document.onkeydown = null;
   const dict = scDict();
   let bag = scBag(r);
   const B = Array(225).fill(null);
-  const racks = [[], []], score = [0, 0];
+  const racks = Array.from({ length: nP }, () => []), score = Array(nP).fill(0);
   let pend = [], sel = -1, cur = 0, over = false, busy = false, passes = 0, swapMode = false, swapSel = new Set(), lastIdx = new Set();
   const refill = p => { while (racks[p].length < 7 && bag.length) racks[p].push(bag.pop()); };
-  refill(0); refill(1);
+  racks.forEach((_, q) => refill(q));
   const first = () => !B[112];
   const boardEl = h('div', { class: 'sc-board' });
   const rackEl = h('div', { class: 'sc-rack' });
@@ -19758,8 +19796,8 @@ function scrabbleGame(seed, d = 'm') {
   function drawSide() {
     side.replaceChildren(
       h('div', { class: 'sc-score' + (cur === 0 && !over ? ' on' : '') }, h('span', {}, bT('Du', 'You')), h('b', {}, score[0])),
-      h('div', { class: 'sc-score' + (cur === 1 && !over ? ' on' : '') }, h('span', {}, 'Robo 🤖'), h('b', {}, score[1])),
-      h('div', { class: 'sc-bag' }, bT(`Im Beutel: ${bag.length}`, `In the bag: ${bag.length}`), h('small', {}, bT(` · Robo hat ${racks[1].length} Steine`, ` · Robo has ${racks[1].length} tiles`))),
+      ...racks.slice(1).map((_, q) => h('div', { class: 'sc-score' + (cur === q + 1 && !over ? ' on' : '') }, h('span', {}, NM[q + 1] + ' \uD83E\uDD16'), h('b', {}, score[q + 1]))),
+      h('div', { class: 'sc-bag' }, bT(`Im Beutel: ${bag.length}`, `In the bag: ${bag.length}`), h('small', {}, racks.slice(1).map((rk, q) => ` \u00b7 ${NM[q + 1]} ${rk.length}`).join(''))),
       h('div', { class: 'sc-log' }, h('b', {}, bT('Letzte Züge', 'Last moves')), ...log.slice(-7).reverse().map(x => h('div', {}, x))));
   }
   function drawBtns() {
@@ -19836,9 +19874,9 @@ function scrabbleGame(seed, d = 'm') {
     lastIdx = new Set(pl.map(x => x.i));
     pl.forEach(x => B[x.i] = { l: x.l, blank: !!x.blank });
     if (p === 0) { const used = new Set(pend.map(x => x.ri)); racks[0] = racks[0].filter((_, k) => !used.has(k)); pend = []; }
-    else pl.forEach(x => racks[1].splice(racks[1].indexOf(x.blank ? '?' : x.l), 1));
+    else pl.forEach(x => racks[p].splice(racks[p].indexOf(x.blank ? '?' : x.l), 1));
     score[p] += res.score;
-    log.push(`${p ? 'Robo' : bT('Du', 'You')}: ${res.words.map(x => x.w).join(', ')} +${res.score}`);
+    log.push(`${p ? NM[p] : bT('Du', 'You')}: ${res.words.map(x => x.w).join(', ')} +${res.score}`);
     refill(p);
   }
   async function submit() {
@@ -19865,41 +19903,41 @@ function scrabbleGame(seed, d = 'm') {
   function endTurn(p, pts) {
     passes = pts ? 0 : passes + 1;
     if (!racks[p].length && !bag.length) return end(p);
-    if (passes >= 4) return end(-1);
-    cur = 1 - p; drawAll();
-    if (cur === 1) setTimeout(aiTurn, 450);
+    if (passes >= nP * 2) return end(-1);
+    cur = (p + 1) % nP; drawAll();
+    if (cur !== 0) setTimeout(aiTurn, 450);
   }
   async function aiTurn() {
     if (run.dead || over) return;
-    busy = true; say(bT('Robo überlegt …', 'Robo is thinking …')); drawAll();
+    busy = true; say(bT(NM[cur] + ' überlegt …', NM[cur] + ' is thinking …')); drawAll();
     await sleep(500); if (run.dead) return;
-    const mv = scAI(B, racks[1], first(), d);
+    const mv = scAI(B, racks[cur], first(), d);
     if (mv) {
       const res = scEval(B, mv.pl, first());
-      commit(1, mv.pl, res); busy = false;
-      say(bT(`Robo legt ${res.words.map(x => x.w).join(', ')} für ${res.score} Punkte.`, `Robo plays ${res.words.map(x => x.w).join(', ')} for ${res.score} points.`));
+      commit(cur, mv.pl, res); busy = false;
+      say(bT(`${NM[cur]} legt ${res.words.map(x => x.w).join(', ')} für ${res.score} Punkte.`, `${NM[cur]} plays ${res.words.map(x => x.w).join(', ')} for ${res.score} points.`));
       brSfx('click');
-      return endTurn(1, res.score);
+      return endTurn(cur, res.score);
     }
     busy = false;
     if (bag.length >= 7) {
-      const out = racks[1].filter(l => SC_VAL[l] >= 4 || 'Q X Y'.includes(l)).slice(0, 4); if (!out.length) out.push(...racks[1].slice(0, 3));
-      out.forEach(l => racks[1].splice(racks[1].indexOf(l), 1)); refill(1); bag = shuffle(r, bag.concat(out));
-      log.push(bT(`Robo: ${out.length} getauscht`, `Robo: swapped ${out.length}`)); say(bT('Robo tauscht Steine.', 'Robo swaps tiles.'));
-    } else { log.push(bT('Robo: gepasst', 'Robo: pass')); say(bT('Robo passt.', 'Robo passes.')); }
-    endTurn(1, 0);
+      const out = racks[cur].filter(l => SC_VAL[l] >= 4 || 'Q X Y'.includes(l)).slice(0, 4); if (!out.length) out.push(...racks[cur].slice(0, 3));
+      out.forEach(l => racks[cur].splice(racks[cur].indexOf(l), 1)); refill(cur); bag = shuffle(r, bag.concat(out));
+      log.push(bT(`${NM[cur]}: ${out.length} getauscht`, `${NM[cur]}: swapped ${out.length}`)); say(bT(NM[cur] + ' tauscht Steine.', NM[cur] + ' swaps tiles.'));
+    } else { log.push(bT(NM[cur] + ': gepasst', NM[cur] + ': pass')); say(bT(NM[cur] + ' passt.', NM[cur] + ' passes.')); }
+    endTurn(cur, 0);
   }
   function end(p) {
     over = true;
     const rest = racks.map(rk => rk.reduce((a, l) => a + SC_VAL[l], 0));
-    if (p >= 0) { score[p] += rest[1 - p]; score[1 - p] -= rest[1 - p]; } else { score[0] -= rest[0]; score[1] -= rest[1]; }
+    if (p >= 0) rest.forEach((x, q) => { if (q !== p) { score[p] += x; score[q] -= x; } }); else rest.forEach((x, q) => { score[q] -= x; });
     drawAll();
-    if (score[0] > score[1]) {
+    if (score.every((x, q) => q === 0 || score[0] > x)) {
       brBurst(...brCenter(boardEl), 60); brSfx('win');
-      return setTimeout(() => finish(fullKey('scrabble', d), { s: Math.max(1, score[0]), extra: bT(`${score[0]} : ${score[1]} gegen Robo`, `${score[0]} : ${score[1]} against Robo`) }, seed), 1200);
+      return setTimeout(() => finish(fullKey('scrabble', d), { s: Math.max(1, score[0]), extra: bT(`${score.join(' : ')} gegen ${nP > 2 ? (nP - 1) + ' Gegner' : 'Robo'}`, `${score.join(' : ')} against ${nP > 2 ? (nP - 1) + ' opponents' : 'Robo'}`) }, seed), 1200);
     }
     brSfx('lose');
-    wrap.append(brEndCard(score[0] === score[1] ? bT('Unentschieden!', 'A draw!') : bT('Robo hat gewonnen.', 'Robo won.'), () => scrabbleGame(newSeed(), d), `${score[0]} : ${score[1]}`));
+    wrap.append(brEndCard(Math.max(...score.slice(1)) === score[0] ? bT('Unentschieden!', 'A draw!') : bT(NM[score.indexOf(Math.max(...score))] + ' hat gewonnen.', NM[score.indexOf(Math.max(...score))] + ' won.'), () => scrabbleGame(newSeed(), d, opt), score.join(' : ')));
   }
   document.onkeydown = e => {
     if (cur !== 0 || over || busy || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -20181,7 +20219,7 @@ function cnKey(code, back) {
       [['skyjo', bT('Eine Runde', 'One round'), bT('3 Spieler', '3 players')], [() => sjSetup(S.diff), bT('Einstellen', 'Custom'), bT('Bis 100 Punkte', 'To 100 points')]],
       () => h('span', { class: 'k-art-sj' }, h('i', { style: '--sc:#4B4FC4' }, '-2'), h('i', { style: '--sc:#2E9E5B' }, '3'), h('i', { style: '--sc:#E2AE00' }, '7'), h('i', { style: '--sc:#E5484D' }, '12')), 'Brett- & Duellspiele'],
     ['Scrabble', 'Wörter aus sieben Buchstaben legen, Prämienfelder nutzen und den Computer „Robo“ schlagen. Mit deutscher Buchstabenverteilung und Wörterbuch.',
-      [['scrabble', bT('Gegen Robo', 'Against Robo')]],
+      [['scrabble', bT('Gegen Robo', 'Against Robo')], [() => scSetup(S.diff), bT('Einstellen', 'Custom'), bT('2-4 Spieler', '2-4 players')]],
       () => h('span', { class: 'k-art-sc' }, h('i', {}, 'W', h('small', {}, '3')), h('i', {}, 'O', h('small', {}, '2')), h('i', {}, 'R', h('small', {}, '1'))), 'Sprache & Wörter'],
     ['Codenames', 'Der Spielleiter gibt ein Wort und eine Zahl – welche Begriffe sind gemeint? Solo gegen den Computer oder als Party mit zwei Teams.',
       [['codenames', bT('Solo', 'Solo'), bT('Computer gibt Hinweise', 'Computer gives clues')], [() => cnPartySetup(), 'Party', bT('2 Teams, Spielleiter-Code', '2 teams, spymaster code')]],
@@ -21569,6 +21607,247 @@ function mmGame(seed, d = 'm', opt = {}) {
   renderCards();
 }
 /*/BRX:party*/
+/*BRX:rummi*/
+// ==================================================================
+//  Etappe 39: Rummikub (2-4 Spieler, gegen Robo & Co.)
+// ==================================================================
+const RK_NAMES = ['Schwarz', 'Blau', 'Rot', 'Orange'];
+function rkDeck(r) {
+  const t = []; let id = 0;
+  for (let k = 0; k < 2; k++) for (let c = 0; c < 4; c++) for (let n = 1; n <= 13; n++) t.push({ id: id++, c, n, j: false });
+  t.push({ id: id++, c: -1, n: 0, j: true }, { id: id++, c: -1, n: 0, j: true });
+  return shuffle(r, t);
+}
+const rkLoose = set => set.slice().sort((a, b) => (a.j - b.j) || (a.c - b.c) || (a.n - b.n));
+const rkKey = set => set.map(t => t.id).sort((a, b) => a - b).join(',');
+// Prueft eine Reihe/Gruppe. Liefert { ok, tiles (sortiert, Joker eingesetzt), pts }
+function rkAnalyze(set) {
+  const js = set.filter(t => t.j), ns = set.filter(t => !t.j), k = js.length, L = set.length;
+  const bad = { ok: false, tiles: rkLoose(set), pts: 0 };
+  if (L < 3 || !ns.length) return bad;
+  if (ns.every(t => t.n === ns[0].n) && new Set(ns.map(t => t.c)).size === ns.length && L <= 4)
+    return { ok: true, type: 'g', tiles: [...ns.slice().sort((a, b) => a.c - b.c), ...js], pts: ns[0].n * L };
+  if (ns.every(t => t.c === ns[0].c) && L <= 13) {
+    const so = ns.slice().sort((a, b) => a.n - b.n);
+    if (new Set(so.map(t => t.n)).size !== so.length) return bad;
+    let start = so[0].n, end = so[so.length - 1].n, rest = k - (end - start + 1 - so.length);
+    if (rest < 0) return bad;
+    while (rest > 0 && end < 13) { end++; rest--; }
+    while (rest > 0 && start > 1) { start--; rest--; }
+    if (rest > 0) return bad;
+    const out = []; let ji = 0, pts = 0;
+    for (let n = start; n <= end; n++) { const t = so.find(x => x.n === n); out.push(t || js[ji++]); pts += n; }
+    return { ok: true, type: 'r', tiles: out, pts };
+  }
+  return bad;
+}
+// Beste Auswahl neuer Reihen aus der Hand (Suche ueber Zaehler)
+function rkPlan(hand, met) {
+  const cnt = Array.from({ length: 4 }, () => Array(14).fill(0)); let jk = 0;
+  hand.forEach(t => t.j ? jk++ : cnt[t.c][t.n]++);
+  const cand = [];
+  for (let c = 0; c < 4; c++) for (let s = 1; s <= 11; s++) for (let e = s + 2; e <= 13; e++) {
+    let miss = 0, ok = true, pts = 0; const need = [];
+    for (let n = s; n <= e; n++) { pts += n; if (cnt[c][n]) need.push([c, n]); else { if (++miss > 1) { ok = false; break; } need.push('J'); } }
+    if (ok && need.length - miss >= 2) cand.push({ need, j: miss, pts });
+  }
+  for (let n = 1; n <= 13; n++) for (let m = 1; m < 16; m++) {
+    const sub = [0, 1, 2, 3].filter(c => m >> c & 1); if (sub.length < 2 || sub.some(c => !cnt[c][n])) continue;
+    cand.push({ need: sub.length >= 3 ? sub.map(c => [c, n]) : [...sub.map(c => [c, n]), 'J'], j: sub.length >= 3 ? 0 : 1, pts: n * Math.max(3, sub.length) });
+  }
+  cand.sort((a, b) => b.need.length - a.need.length || b.pts - a.pts);
+  let best = null, nodes = 0; const plan = [];
+  (function dfs(from, used, jl, pts) {
+    if (++nodes > 25000) return;
+    if ((met || pts >= 30) && (!best || used > best.used || (used === best.used && pts > best.pts))) best = { used, pts, plan: plan.slice() };
+    for (let i = from; i < cand.length; i++) {
+      const cd = cand[i]; if (cd.j > jl) continue;
+      if (!cd.need.every(x => x === 'J' || cnt[x[0]][x[1]] > 0)) continue;
+      cd.need.forEach(x => { if (x !== 'J') cnt[x[0]][x[1]]--; });
+      plan.push(cd); dfs(i, used + cd.need.length, jl - cd.j, pts + cd.pts); plan.pop();
+      cd.need.forEach(x => { if (x !== 'J') cnt[x[0]][x[1]]++; });
+    }
+  })(0, 0, jk, 0);
+  if (!best || !best.plan.length) return null;
+  const pool = hand.slice();
+  const takeT = x => pool.splice(pool.findIndex(t => x === 'J' ? t.j : (!t.j && t.c === x[0] && t.n === x[1])), 1)[0];
+  return { sets: best.plan.map(cd => cd.need.map(takeT)), pts: best.pts };
+}
+// Kompletter Computerzug: neue Reihen + Steine an vorhandene Reihen anlegen
+function rkAiMove(hand, board, met, ext = true) {
+  const plan = rkPlan(hand, met);
+  let h2 = hand.slice(), bd = board.map(s => s.slice()), played = 0, metNow = met; const newIds = new Set();
+  if (plan) { plan.sets.forEach(s => { bd.push(s); s.forEach(t => { h2 = h2.filter(x => x !== t); newIds.add(t.id); played++; }); }); metNow = true; }
+  if (!metNow) return null;
+  let again = ext;
+  while (again && h2.length) {
+    again = false;
+    for (const t of h2) {
+      if (t.j) continue;
+      const si = bd.findIndex(s => rkAnalyze([...s, t]).ok);
+      if (si >= 0) { bd[si].push(t); h2 = h2.filter(x => x !== t); newIds.add(t.id); played++; again = true; break; }
+    }
+  }
+  if (!played) return null;
+  return { board: bd.map(s => rkAnalyze(s).tiles), hand: h2, played, newIds };
+}
+function rkSetup(d) {
+  kSetup('Rummikub', d, bT('Gegen den Computer', 'Against the computer'), [
+    { k: 'n', v: 2, q: bT('Wie viele Spieler?', 'How many players?'), o: [[2, '2'], [3, '3'], [4, '4']] },
+  ], bT('Lege Reihen (3+ aufeinanderfolgende Zahlen einer Farbe) oder Gruppen (3-4 gleiche Zahlen in verschiedenen Farben). Die erste Runde brauchst du 30 Punkte aus eigenen Steinen. Danach darfst du den Tisch umbauen, solange am Ende alles gültig ist. Joker ersetzen jeden Stein. Wer zuerst alle Steine los ist, gewinnt.',
+    'Make runs (3+ consecutive numbers of one colour) or groups (3-4 equal numbers in different colours). Your first move needs 30 points from your own tiles. After that you may rearrange the table as long as everything is valid at the end. Jokers replace any tile. First to empty the rack wins.'),
+  bT('Steine verteilen', 'Deal'), st => rummikubGame(newSeed(), d, st));
+}
+function rummikubGame(seed, d = 'm', opt = {}) {
+  const n = opt.n || 2, run = openPlay('Rummikub', d), r = rng(seed);
+  document.onkeydown = null;
+  const bag = rkDeck(r);
+  const P = Array.from({ length: n }, () => ({ hand: [], met: false }));
+  P.forEach(p => { for (let i = 0; i < 14; i++) p.hand.push(bag.pop()); });
+  const NM = ['Du', 'Robo', 'Luna', 'Max'];
+  let board = [], work = [], wh = [], orig = new Set(), origKeys = [];
+  let sel = new Set(), cur = 0, over = false, busy = false, passes = 0, sortMode = 0, turns = 1, lastNew = new Set();
+  const msg = h('div', { class: 'uno-msg rk-msg' }), say = t => kSay(msg, t);
+  const box = h('div', { class: 'rk-table' }), boardEl = h('div', { class: 'rk-board' });
+  const myTurn = () => cur === 0 && !busy && !over;
+  const val = t => t.j ? 30 : t.n;
+  const handPts = p => P[p].hand.reduce((a, t) => a + val(t), 0);
+  function tileEl(t, o = {}) {
+    return h('button', { type: 'button', class: 'rk-t ' + (t.j ? 'joker' : 'c' + t.c) + (o.sel ? ' sel' : '') + (o.lock ? ' lock' : '') + (o.nw ? ' nw' : ''), disabled: !!o.dis, onclick: o.on,
+      'aria-label': t.j ? 'Joker' : RK_NAMES[t.c] + ' ' + t.n }, h('b', {}, t.j ? '★' : t.n), h('i', {}));
+  }
+  function render() {
+    const my = myTurn(), sets = my ? work : board;
+    const info = sets.map(s => rkAnalyze(s));
+    boardEl.replaceChildren(...(sets.length ? info.map((a, si) => h('div', { class: 'rk-set' + (a.ok ? '' : ' bad') },
+      ...a.tiles.map(t => { const lock = my && !P[0].met && orig.has(t.id); return tileEl(t, { sel: sel.has(t.id), lock, dis: !my || lock, nw: lastNew.has(t.id), on: () => toggle(t.id) }); }),
+      my && sel.size ? h('button', { type: 'button', class: 'rk-add', 'aria-label': bT('Hierher legen', 'Put here'), onclick: () => moveTo(si) }, '+') : null))
+      : [h('div', { class: 'rk-empty' }, bT('Noch keine Reihen auf dem Tisch.', 'No sets on the table yet.'))]));
+    const hs = (my ? wh : P[0].hand).slice().sort((x, y) => (x.j - y.j) || (sortMode ? (x.n - y.n || x.c - y.c) : (x.c - y.c || x.n - y.n)));
+    const changed = my && wh.length !== P[0].hand.length;
+    box.replaceChildren(
+      h('div', { class: 'sb-opps' }, ...P.map((p, i) => i === 0 ? null : h('div', { class: 'sb-opp' + (i === cur && !over ? ' on' : '') },
+        h('div', { class: 'sb-name' }, h('b', {}, NM[i]), h('span', {}, ` ${p.hand.length} ${bT('Steine', 'tiles')}${p.met ? ' · ' + bT('eröffnet', 'opened') : ''}`)))).filter(Boolean),
+        h('div', { class: 'rk-bag' }, bT(`Beutel: ${bag.length}`, `Bag: ${bag.length}`))),
+      boardEl, msg,
+      h('div', { class: 'sn-name' }, h('b', {}, bT('Deine Steine', 'Your tiles')), h('span', {}, ` ${(my ? wh : P[0].hand).length}${P[0].met ? '' : ' · ' + bT('Eröffnung: 30 Punkte', 'Opening: 30 points')}`)),
+      h('div', { class: 'rk-hand' }, ...hs.map(t => tileEl(t, { sel: sel.has(t.id), dis: !my, on: () => toggle(t.id) }))),
+      h('div', { class: 'rk-btns' },
+        h('button', { type: 'button', class: 'btn ghost', disabled: !my || !sel.size, onclick: () => moveTo(-1) }, bT('Neue Reihe', 'New set')),
+        h('button', { type: 'button', class: 'btn main', disabled: !my || !changed, onclick: commit }, bT('Fertig', 'Done')),
+        h('button', { type: 'button', class: 'btn ghost', disabled: !my || !changed, onclick: () => { resetWork(); render(); } }, bT('Zurück', 'Undo')),
+        h('button', { type: 'button', class: 'btn ghost', disabled: !my || changed, onclick: humanDraw }, bag.length ? bT('Ziehen', 'Draw') : bT('Passen', 'Pass')),
+        h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: tipp }, bT('Tipp', 'Hint')),
+        h('button', { type: 'button', class: 'btn ghost', disabled: !my, onclick: () => { sortMode = 1 - sortMode; render(); } }, sortMode ? '123' : bT('Farbe', 'Colour'))));
+    box.classList.toggle('myturn', my);
+  }
+  function toggle(id) { if (!myTurn()) return; sel.has(id) ? sel.delete(id) : sel.add(id); brSfx('click'); render(); }
+  function moveTo(si) {
+    if (!myTurn() || !sel.size) return;
+    const tgt = si >= 0 ? work[si] : null, moved = [];
+    const take = arr => { for (let i = arr.length - 1; i >= 0; i--) if (sel.has(arr[i].id)) moved.unshift(arr.splice(i, 1)[0]); };
+    take(wh); work.forEach(take);
+    if (tgt) tgt.push(...moved); else work.push(moved);
+    work = work.filter(s => s.length); sel.clear(); brSfx('tick'); render();
+  }
+  function resetWork() { work = board.map(s => s.slice()); wh = P[0].hand.slice(); sel.clear(); }
+  function startMyTurn() {
+    resetWork(); orig = new Set(board.flat().map(t => t.id)); origKeys = board.map(rkKey); busy = false; render();
+    say(P[0].met ? bT('Du bist dran: Steine antippen, dann „Neue Reihe“ oder „+“ an einer Reihe.', 'Your turn: tap tiles, then “New set” or “+” on a set.')
+      : bT('Du bist dran: Eröffne mit Reihen oder Gruppen im Wert von mindestens 30 Punkten.', 'Your turn: open with sets worth at least 30 points.'));
+  }
+  function tipp() {
+    if (!myTurn()) return;
+    const mv = rkAiMove(P[0].hand, board, P[0].met);
+    resetWork();
+    if (!mv) { render(); return say(bT('Tipp: Kein Zug möglich' + (P[0].met ? '' : ' (30 Punkte reichen noch nicht)') + ' – ziehe einen Stein.', 'Hint: no move' + (P[0].met ? '' : ' (not enough for 30 points)') + ' – draw a tile.')); }
+    work = mv.board.map(s => s.slice()); wh = mv.hand.slice(); brSfx('click'); render();
+    say(bT(`Tipp: ${mv.played} Steine legen. Mit „Fertig“ bestätigen.`, `Hint: play ${mv.played} tiles. Confirm with “Done”.`));
+  }
+  function commit() {
+    if (!myTurn()) return;
+    if (wh.length === P[0].hand.length) return say(bT('Lege mindestens einen Stein oder ziehe.', 'Play at least one tile or draw.'));
+    const info = work.map(rkAnalyze);
+    if (info.some(a => !a.ok)) { brSfx('bad'); return say(bT('Nicht alle Reihen sind gültig (rot markiert).', 'Not every set is valid (marked red).')); }
+    if (!P[0].met) {
+      const keys = work.map(rkKey);
+      if (!origKeys.every(k => keys.includes(k))) { brSfx('bad'); return say(bT('Vor der Eröffnung darfst du den Tisch nicht umbauen.', 'You may not rearrange the table before opening.')); }
+      const sum = info.reduce((a, x, i) => a + (origKeys.includes(keys[i]) ? 0 : x.pts), 0);
+      if (sum < 30) { brSfx('bad'); return say(bT(`Eröffnung: mindestens 30 Punkte (du hast ${sum}).`, `Opening needs 30 points (you have ${sum}).`)); }
+    }
+    const before = new Set(P[0].hand.map(t => t.id)), after = new Set(wh.map(t => t.id));
+    lastNew = new Set([...before].filter(id => !after.has(id)));
+    board = info.map(a => a.tiles); P[0].hand = wh.slice(); P[0].met = true; passes = 0; sel.clear(); brSfx('ok');
+    if (!P[0].hand.length) return end(0);
+    advance();
+  }
+  function humanDraw() {
+    if (!myTurn()) return;
+    resetWork(); lastNew = new Set();
+    const t = bag.pop(); if (t) { P[0].hand.push(t); passes = 0; brSfx('tick'); } else passes++;
+    advance(t ? bT('Du ziehst einen Stein.', 'You draw a tile.') : bT('Du passt.', 'You pass.'));
+  }
+  function advance(note) {
+    if (passes >= n) return stale();
+    cur = (cur + 1) % n; if (cur === 0) { turns++; return startMyTurn(); }
+    busy = true; render(); if (note) say(note);
+    setTimeout(aiTurn, 900);
+  }
+  function aiTurn() {
+    if (run.dead || over) return;
+    const p = cur, pl = P[p];
+    const mv = d === 'l' && r() < .35 ? null : rkAiMove(pl.hand, board, pl.met, d !== 'l');
+    let note;
+    if (mv) {
+      board = mv.board; pl.hand = mv.hand; pl.met = true; lastNew = mv.newIds; passes = 0; brSfx('click');
+      note = bT(`${NM[p]} legt ${mv.played} Steine.`, `${NM[p]} plays ${mv.played} tiles.`);
+      if (!pl.hand.length) { render(); return end(p); }
+    } else {
+      lastNew = new Set(); const t = bag.pop();
+      if (t) { pl.hand.push(t); passes = 0; note = bT(`${NM[p]} zieht einen Stein.`, `${NM[p]} draws a tile.`); } else { passes++; note = bT(`${NM[p]} passt.`, `${NM[p]} passes.`); }
+    }
+    if (passes >= n) return stale();
+    cur = (cur + 1) % n; render(); say(note);
+    if (cur === 0) { turns++; return setTimeout(() => !run.dead && !over && startMyTurn(), 700); }
+    setTimeout(aiTurn, 900);
+  }
+  function stale() {
+    const sums = P.map((_, i) => handPts(i)), low = Math.min(...sums), w = sums.indexOf(low);
+    if (sums.filter(x => x === low).length > 1) { over = true; render(); return klEnd(box, brEndCard(bT('Unentschieden!', 'A draw!'), () => rummikubGame(newSeed(), d, opt), bT('Der Beutel ist leer und niemand kann mehr legen.', 'The bag is empty and nobody can play.'))); }
+    end(w);
+  }
+  function end(p) {
+    over = true; busy = true; render();
+    if (p === 0) {
+      const opp = P.slice(1).reduce((a, x, i) => a + handPts(i + 1), 0), s = Math.max(10, 50 + opp * 2 + Math.max(0, 200 - turns * 5));
+      say(bT('Rummikub! Gewonnen!', 'Rummikub! You won!')); brSfx('ok');
+      return setTimeout(() => !run.dead && finish(fullKey('rummikub', d), { s, extra: bT(`Gewonnen in ${turns} Runden gegen ${n - 1} Gegner`, `Won in ${turns} rounds against ${n - 1} opponents`) }, seed), 1200);
+    }
+    brSfx('lose');
+    klEnd(box, brEndCard(bT(`${NM[p]} hat gewonnen.`, `${NM[p]} won.`), () => rummikubGame(newSeed(), d, opt), bT(`Du hattest noch ${handPts(0)} Punkte auf der Hand.`, `You still had ${handPts(0)} points in hand.`)));
+  }
+  stage.replaceChildren(box); startMyTurn();
+}
+
+// ==================================================================
+//  Registrierung
+// ==================================================================
+{
+  Object.assign(KEYS, { rummikub: { label: 'Rummikub', unit: 'Punkte' } });
+  Object.assign(MODES, { rummikub: (s, d) => rummikubGame(s, d, { n: 2 }) });
+  ICO.rummikub = '<rect x="3" y="6" width="8" height="12" rx="2"/><rect x="13" y="6" width="8" height="12" rx="2"/><path d="M7 10v4M17 10v4"/>';
+  Object.assign(GAME_ICO, { Rummikub: 'rummikub' });
+  const t = 'Rummikub';
+  if (!GAMES.some(g => g.t === t)) {
+    GAMES.push({ t, p: 'Reihen und Gruppen aus Zahlensteinen legen, den Tisch umbauen und als Erster alle Steine loswerden - gegen 1 bis 3 Computer. Mit Tipp und Joker.',
+      art: () => h('span', { class: 'k-art-rk' }, h('i', { class: 'c0' }, '7'), h('i', { class: 'c1' }, '8'), h('i', { class: 'c2' }, '9')),
+      modes: [['rummikub', bT('2 Spieler', '2 players'), bT('gegen Robo', 'vs Robo')], [() => rkSetup(S.diff), bT('Einstellen', 'Custom'), bT('2-4 Spieler', '2-4 players')]] });
+    (OR_CATS['Brett- & Duellspiele'] || Object.values(OR_CATS)[0]).push(t);
+    try { BRX_NEW.add(t); } catch (e) {}
+  }
+  renderCards();
+}
+/*/BRX:rummi*/
 /*BRX:frisch*/
 // ==================================================================
 //  Etappe 28: Mehr Abwechslung (26.11.2026)
